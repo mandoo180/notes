@@ -16,24 +16,24 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbe19700">1. Overview</a></li>
-<li><a href="#orgf648e52">2. Setup and Configuration</a></li>
-<li><a href="#org00367e4">3. Keybindings</a></li>
-<li><a href="#orga0c7e12">4. Features</a>
+<li><a href="#org9cdbf7c">1. Overview</a></li>
+<li><a href="#orgd898fe1">2. Setup and Configuration</a></li>
+<li><a href="#org802581b">3. Keybindings</a></li>
+<li><a href="#orgf72406b">4. Features</a>
 <ul>
-<li><a href="#org9334e8e">4.1. File Navigation</a></li>
-<li><a href="#org0f37299">4.2. Help and Documentation</a></li>
-<li><a href="#orgc0edd82">4.3. Navigation Aids</a></li>
-<li><a href="#orge5920f2">4.4. LSP Integration</a></li>
-<li><a href="#orgc9f24ff">4.5. Custom Mappings</a></li>
+<li><a href="#orgc40a83d">4.1. File Navigation</a></li>
+<li><a href="#orgf27005d">4.2. Help and Documentation</a></li>
+<li><a href="#orgc3bdff9">4.3. Navigation Aids</a></li>
+<li><a href="#org288ea27">4.4. LSP Integration</a></li>
+<li><a href="#orgdadf61a">4.5. Custom Mappings</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-orgbe19700" class="outline-2">
-<h2 id="orgbe19700"><span class="section-number-2">1.</span> Overview</h2>
+<div id="outline-container-org9cdbf7c" class="outline-2">
+<h2 id="org9cdbf7c"><span class="section-number-2">1.</span> Overview</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Telescope is a highly extendable fuzzy finder for Neovim, providing fast file navigation, grep search, and LSP integration.
@@ -41,8 +41,8 @@ Telescope is a highly extendable fuzzy finder for Neovim, providing fast file na
 </div>
 </div>
 
-<div id="outline-container-orgf648e52" class="outline-2">
-<h2 id="orgf648e52"><span class="section-number-2">2.</span> Setup and Configuration</h2>
+<div id="outline-container-orgd898fe1" class="outline-2">
+<h2 id="orgd898fe1"><span class="section-number-2">2.</span> Setup and Configuration</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
 <pre class="src src-lua">local telescope = require("telescope")
@@ -63,8 +63,8 @@ telescope.setup {
 </div>
 </div>
 
-<div id="outline-container-org00367e4" class="outline-2">
-<h2 id="org00367e4"><span class="section-number-2">3.</span> Keybindings</h2>
+<div id="outline-container-org802581b" class="outline-2">
+<h2 id="org802581b"><span class="section-number-2">3.</span> Keybindings</h2>
 <div class="outline-text-2" id="text-3">
 <div class="org-src-container">
 <pre class="src src-lua">local builtin = require("telescope.builtin")
@@ -89,12 +89,12 @@ vim.keymap.set("n", "&lt;leader&gt;fc", builtin.commands, { desc = "Find command
 </div>
 </div>
 
-<div id="outline-container-orga0c7e12" class="outline-2">
-<h2 id="orga0c7e12"><span class="section-number-2">4.</span> Features</h2>
+<div id="outline-container-orgf72406b" class="outline-2">
+<h2 id="orgf72406b"><span class="section-number-2">4.</span> Features</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org9334e8e" class="outline-3">
-<h3 id="org9334e8e"><span class="section-number-3">4.1.</span> File Navigation</h3>
+<div id="outline-container-orgc40a83d" class="outline-3">
+<h3 id="orgc40a83d"><span class="section-number-3">4.1.</span> File Navigation</h3>
 <div class="outline-text-3" id="text-4-1">
 <ul class="org-ul">
 <li><code>&lt;leader&gt;ff</code> - Find files in the current directory</li>
@@ -104,8 +104,8 @@ vim.keymap.set("n", "&lt;leader&gt;fc", builtin.commands, { desc = "Find command
 </div>
 </div>
 
-<div id="outline-container-org0f37299" class="outline-3">
-<h3 id="org0f37299"><span class="section-number-3">4.2.</span> Help and Documentation</h3>
+<div id="outline-container-orgf27005d" class="outline-3">
+<h3 id="orgf27005d"><span class="section-number-3">4.2.</span> Help and Documentation</h3>
 <div class="outline-text-3" id="text-4-2">
 <ul class="org-ul">
 <li><code>&lt;leader&gt;fh</code> - Search help tags</li>
@@ -114,8 +114,8 @@ vim.keymap.set("n", "&lt;leader&gt;fc", builtin.commands, { desc = "Find command
 </div>
 </div>
 
-<div id="outline-container-orgc0edd82" class="outline-3">
-<h3 id="orgc0edd82"><span class="section-number-3">4.3.</span> Navigation Aids</h3>
+<div id="outline-container-orgc3bdff9" class="outline-3">
+<h3 id="orgc3bdff9"><span class="section-number-3">4.3.</span> Navigation Aids</h3>
 <div class="outline-text-3" id="text-4-3">
 <ul class="org-ul">
 <li><code>&lt;leader&gt;fm</code> - Browse marks</li>
@@ -124,8 +124,8 @@ vim.keymap.set("n", "&lt;leader&gt;fc", builtin.commands, { desc = "Find command
 </div>
 </div>
 
-<div id="outline-container-orge5920f2" class="outline-3">
-<h3 id="orge5920f2"><span class="section-number-3">4.4.</span> LSP Integration</h3>
+<div id="outline-container-org288ea27" class="outline-3">
+<h3 id="org288ea27"><span class="section-number-3">4.4.</span> LSP Integration</h3>
 <div class="outline-text-3" id="text-4-4">
 <ul class="org-ul">
 <li><code>&lt;leader&gt;fs</code> - Find symbols in current document</li>
@@ -139,8 +139,8 @@ vim.keymap.set("n", "&lt;leader&gt;fc", builtin.commands, { desc = "Find command
 </div>
 </div>
 
-<div id="outline-container-orgc9f24ff" class="outline-3">
-<h3 id="orgc9f24ff"><span class="section-number-3">4.5.</span> Custom Mappings</h3>
+<div id="outline-container-orgdadf61a" class="outline-3">
+<h3 id="orgdadf61a"><span class="section-number-3">4.5.</span> Custom Mappings</h3>
 <div class="outline-text-3" id="text-4-5">
 <ul class="org-ul">
 <li><code>&lt;C-g&gt;</code> - Close telescope window (both insert and normal mode)</li>

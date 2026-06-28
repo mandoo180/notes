@@ -16,52 +16,52 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4d4809f">1. Introduction</a>
+<li><a href="#org901be13">1. Introduction</a>
 <ul>
-<li><a href="#orgf8a7e3a">1.1. How Skills Work</a></li>
-<li><a href="#org85c0555">1.2. Skill Structure</a></li>
-<li><a href="#org3e12e41">1.3. Frontmatter Format</a></li>
-<li><a href="#org3fd3b44">1.4. Writing Good Descriptions</a></li>
+<li><a href="#orgecaa946">1.1. How Skills Work</a></li>
+<li><a href="#org6394c77">1.2. Skill Structure</a></li>
+<li><a href="#org0c6d9a6">1.3. Frontmatter Format</a></li>
+<li><a href="#orgaf72921">1.4. Writing Good Descriptions</a></li>
 </ul>
 </li>
-<li><a href="#org5326b41">2. Skill Categories</a>
+<li><a href="#org11d4a3a">2. Skill Categories</a>
 <ul>
-<li><a href="#org2528006">2.1. JavaScript/TypeScript Development Skills</a></li>
-<li><a href="#org1d53906">2.2. Rails Development Skills</a></li>
-<li><a href="#org1ec9893">2.3. Python Development Skills</a></li>
-<li><a href="#org79e2004">2.4. Emacs Integration Skills</a></li>
-<li><a href="#orge08538f">2.5. Documentation Skills</a></li>
+<li><a href="#org5229f9f">2.1. JavaScript/TypeScript Development Skills</a></li>
+<li><a href="#org877ee3b">2.2. Rails Development Skills</a></li>
+<li><a href="#org75d186d">2.3. Python Development Skills</a></li>
+<li><a href="#orgeb479ee">2.4. Emacs Integration Skills</a></li>
+<li><a href="#orgffee02b">2.5. Documentation Skills</a></li>
 </ul>
 </li>
-<li><a href="#orgceb6156">3. Best Practices for Skills</a>
+<li><a href="#orgba60605">3. Best Practices for Skills</a>
 <ul>
-<li><a href="#orgc0c7f47">3.1. Skill Design Principles</a></li>
-<li><a href="#org8bd87be">3.2. Writing Effective Skills</a></li>
+<li><a href="#orgc78a847">3.1. Skill Design Principles</a></li>
+<li><a href="#orge0781e1">3.2. Writing Effective Skills</a></li>
 </ul>
 </li>
-<li><a href="#org55da75b">4. Related Configuration</a></li>
-<li><a href="#org760d753">5. Resources</a>
+<li><a href="#orgb3cbaf0">4. Related Configuration</a></li>
+<li><a href="#org4e36c1f">5. Resources</a>
 <ul>
-<li><a href="#org2135a51">5.1. General Skills</a></li>
-<li><a href="#orge3328f2">5.2. JavaScript/TypeScript Development</a></li>
-<li><a href="#orgc45c97d">5.3. Python Development</a></li>
-<li><a href="#org483a773">5.4. Rails Development</a></li>
+<li><a href="#orge8eebf1">5.1. General Skills</a></li>
+<li><a href="#orgb1b165a">5.2. JavaScript/TypeScript Development</a></li>
+<li><a href="#org7325031">5.3. Python Development</a></li>
+<li><a href="#org300085f">5.4. Rails Development</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org4d4809f" class="outline-2">
-<h2 id="org4d4809f"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-org901be13" class="outline-2">
+<h2 id="org901be13"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Skills are model-invoked capabilities that Claude autonomously uses based on context. Unlike slash commands (user-invoked), skills are automatically activated when relevant to the current situation.
 </p>
 </div>
 
-<div id="outline-container-orgf8a7e3a" class="outline-3">
-<h3 id="orgf8a7e3a"><span class="section-number-3">1.1.</span> How Skills Work</h3>
+<div id="outline-container-orgecaa946" class="outline-3">
+<h3 id="orgecaa946"><span class="section-number-3">1.1.</span> How Skills Work</h3>
 <div class="outline-text-3" id="text-1-1">
 <ol class="org-ol">
 <li><b>Discovery</b>: Claude discovers skills from <code>.claude/skills/*/SKILL.md</code> directories</li>
@@ -72,14 +72,14 @@ Skills are model-invoked capabilities that Claude autonomously uses based on con
 </div>
 </div>
 
-<div id="outline-container-org85c0555" class="outline-3">
-<h3 id="org85c0555"><span class="section-number-3">1.2.</span> Skill Structure</h3>
+<div id="outline-container-org6394c77" class="outline-3">
+<h3 id="org6394c77"><span class="section-number-3">1.2.</span> Skill Structure</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Each skill is a directory containing <code>SKILL.md</code>:
 </p>
 
-<pre class="example" id="org43d0729">
+<pre class="example" id="org7e1eb67">
 .claude/skills/
 ├── typescript-types/
 │   └── SKILL.md
@@ -91,10 +91,10 @@ Each skill is a directory containing <code>SKILL.md</code>:
 </div>
 </div>
 
-<div id="outline-container-org3e12e41" class="outline-3">
-<h3 id="org3e12e41"><span class="section-number-3">1.3.</span> Frontmatter Format</h3>
+<div id="outline-container-org0c6d9a6" class="outline-3">
+<h3 id="org0c6d9a6"><span class="section-number-3">1.3.</span> Frontmatter Format</h3>
 <div class="outline-text-3" id="text-1-3">
-<pre class="example" id="org617787f">
+<pre class="example" id="org6529a9b">
 ---
 name: Skill Display Name
 description: Clear description of when and how this skill activates
@@ -108,8 +108,8 @@ model: "sonnet"  # Optional model override
 </div>
 </div>
 
-<div id="outline-container-org3fd3b44" class="outline-3">
-<h3 id="org3fd3b44"><span class="section-number-3">1.4.</span> Writing Good Descriptions</h3>
+<div id="outline-container-orgaf72921" class="outline-3">
+<h3 id="orgaf72921"><span class="section-number-3">1.4.</span> Writing Good Descriptions</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 The <code>description</code> is crucial - it determines when the skill activates.
@@ -134,16 +134,16 @@ The <code>description</code> is crucial - it determines when the skill activates
 </div>
 </div>
 
-<div id="outline-container-org5326b41" class="outline-2">
-<h2 id="org5326b41"><span class="section-number-2">2.</span> Skill Categories</h2>
+<div id="outline-container-org11d4a3a" class="outline-2">
+<h2 id="org11d4a3a"><span class="section-number-2">2.</span> Skill Categories</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 This directory contains skills organized by category. Each category has its own file for better navigation and maintenance.
 </p>
 </div>
 
-<div id="outline-container-org2528006" class="outline-3">
-<h3 id="org2528006"><span class="section-number-3">2.1.</span> <a href="03-skills-javascript.html">JavaScript/TypeScript Development Skills</a></h3>
+<div id="outline-container-org5229f9f" class="outline-3">
+<h3 id="org5229f9f"><span class="section-number-3">2.1.</span> <a href="03-skills-javascript.html">JavaScript/TypeScript Development Skills</a></h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 JavaScript and TypeScript development skills for modern syntax, type safety, security, and testing.
@@ -160,8 +160,8 @@ JavaScript and TypeScript development skills for modern syntax, type safety, sec
 </div>
 </div>
 
-<div id="outline-container-org1d53906" class="outline-3">
-<h3 id="org1d53906"><span class="section-number-3">2.2.</span> <a href="03-skills-rails.html">Rails Development Skills</a></h3>
+<div id="outline-container-org877ee3b" class="outline-3">
+<h3 id="org877ee3b"><span class="section-number-3">2.2.</span> <a href="03-skills-rails.html">Rails Development Skills</a></h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Ruby on Rails specific skills for conventions, security, performance, and testing.
@@ -181,8 +181,8 @@ Ruby on Rails specific skills for conventions, security, performance, and testin
 </div>
 </div>
 
-<div id="outline-container-org1ec9893" class="outline-3">
-<h3 id="org1ec9893"><span class="section-number-3">2.3.</span> <a href="03-skills-python.html">Python Development Skills</a></h3>
+<div id="outline-container-org75d186d" class="outline-3">
+<h3 id="org75d186d"><span class="section-number-3">2.3.</span> <a href="03-skills-python.html">Python Development Skills</a></h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Python development skills for PEP 8, type safety, testing, security, and common pitfalls.
@@ -201,8 +201,8 @@ Python development skills for PEP 8, type safety, testing, security, and common 
 </div>
 </div>
 
-<div id="outline-container-org79e2004" class="outline-3">
-<h3 id="org79e2004"><span class="section-number-3">2.4.</span> <a href="03-skills-emacs.html">Emacs Integration Skills</a></h3>
+<div id="outline-container-orgeb479ee" class="outline-3">
+<h3 id="orgeb479ee"><span class="section-number-3">2.4.</span> <a href="03-skills-emacs.html">Emacs Integration Skills</a></h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Skills that leverage the Emacs MCP server for enhanced context-aware assistance.
@@ -217,8 +217,8 @@ Skills that leverage the Emacs MCP server for enhanced context-aware assistance.
 </div>
 </div>
 
-<div id="outline-container-orge08538f" class="outline-3">
-<h3 id="orge08538f"><span class="section-number-3">2.5.</span> <a href="03-skills-documentation.html">Documentation Skills</a></h3>
+<div id="outline-container-orgffee02b" class="outline-3">
+<h3 id="orgffee02b"><span class="section-number-3">2.5.</span> <a href="03-skills-documentation.html">Documentation Skills</a></h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 Skills for maintaining and improving documentation quality.
@@ -234,16 +234,16 @@ Skills for maintaining and improving documentation quality.
 </div>
 </div>
 
-<div id="outline-container-orgceb6156" class="outline-2">
-<h2 id="orgceb6156"><span class="section-number-2">3.</span> Best Practices for Skills</h2>
+<div id="outline-container-orgba60605" class="outline-2">
+<h2 id="orgba60605"><span class="section-number-2">3.</span> Best Practices for Skills</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgc0c7f47" class="outline-3">
-<h3 id="orgc0c7f47"><span class="section-number-3">3.1.</span> Skill Design Principles</h3>
+<div id="outline-container-orgc78a847" class="outline-3">
+<h3 id="orgc78a847"><span class="section-number-3">3.1.</span> Skill Design Principles</h3>
 <div class="outline-text-3" id="text-3-1">
 </div>
-<div id="outline-container-org077dc32" class="outline-4">
-<h4 id="org077dc32"><span class="section-number-4">3.1.1.</span> Clear Activation Conditions</h4>
+<div id="outline-container-org5e07dd8" class="outline-4">
+<h4 id="org5e07dd8"><span class="section-number-4">3.1.1.</span> Clear Activation Conditions</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <p>
 The <code>description</code> should clearly state when to activate:
@@ -256,8 +256,8 @@ The <code>description</code> should clearly state when to activate:
 </div>
 </div>
 
-<div id="outline-container-orgbd2fc00" class="outline-4">
-<h4 id="orgbd2fc00"><span class="section-number-4">3.1.2.</span> Appropriate Tool Access</h4>
+<div id="outline-container-org84972f0" class="outline-4">
+<h4 id="org84972f0"><span class="section-number-4">3.1.2.</span> Appropriate Tool Access</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <p>
 Only request tools the skill actually needs:
@@ -270,8 +270,8 @@ Only request tools the skill actually needs:
 </div>
 </div>
 
-<div id="outline-container-orgd83bc2e" class="outline-4">
-<h4 id="orgd83bc2e"><span class="section-number-4">3.1.3.</span> Complementary to Commands</h4>
+<div id="outline-container-org52c5257" class="outline-4">
+<h4 id="org52c5257"><span class="section-number-4">3.1.3.</span> Complementary to Commands</h4>
 <div class="outline-text-4" id="text-3-1-3">
 <p>
 Skills and commands should work together:
@@ -286,12 +286,12 @@ Skills and commands should work together:
 </div>
 </div>
 
-<div id="outline-container-org8bd87be" class="outline-3">
-<h3 id="org8bd87be"><span class="section-number-3">3.2.</span> Writing Effective Skills</h3>
+<div id="outline-container-orge0781e1" class="outline-3">
+<h3 id="orge0781e1"><span class="section-number-3">3.2.</span> Writing Effective Skills</h3>
 <div class="outline-text-3" id="text-3-2">
 </div>
-<div id="outline-container-orgb69ea79" class="outline-4">
-<h4 id="orgb69ea79"><span class="section-number-4">3.2.1.</span> Be Proactive But Not Pushy</h4>
+<div id="outline-container-orgd4a1006" class="outline-4">
+<h4 id="orgd4a1006"><span class="section-number-4">3.2.1.</span> Be Proactive But Not Pushy</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <p>
 <b><b>Good:</b></b>
@@ -311,8 +311,8 @@ Skills and commands should work together:
 </div>
 </div>
 
-<div id="outline-container-orgbabcb5e" class="outline-4">
-<h4 id="orgbabcb5e"><span class="section-number-4">3.2.2.</span> Provide Value Automatically</h4>
+<div id="outline-container-org8ca1d97" class="outline-4">
+<h4 id="org8ca1d97"><span class="section-number-4">3.2.2.</span> Provide Value Automatically</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <p>
 Skills should:
@@ -326,8 +326,8 @@ Skills should:
 </div>
 </div>
 
-<div id="outline-container-org216ddf3" class="outline-4">
-<h4 id="org216ddf3"><span class="section-number-4">3.2.3.</span> Respect User Intent</h4>
+<div id="outline-container-orgcd60211" class="outline-4">
+<h4 id="orgcd60211"><span class="section-number-4">3.2.3.</span> Respect User Intent</h4>
 <div class="outline-text-4" id="text-3-2-3">
 <p>
 Don't:
@@ -401,8 +401,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org55da75b" class="outline-2">
-<h2 id="org55da75b"><span class="section-number-2">4.</span> Related Configuration</h2>
+<div id="outline-container-orgb3cbaf0" class="outline-2">
+<h2 id="orgb3cbaf0"><span class="section-number-2">4.</span> Related Configuration</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li><a href="01-settings.html">Settings</a> - Configure tool permissions for skills</li>
@@ -412,12 +412,12 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org760d753" class="outline-2">
-<h2 id="org760d753"><span class="section-number-2">5.</span> Resources</h2>
+<div id="outline-container-org4e36c1f" class="outline-2">
+<h2 id="org4e36c1f"><span class="section-number-2">5.</span> Resources</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org2135a51" class="outline-3">
-<h3 id="org2135a51"><span class="section-number-3">5.1.</span> General Skills</h3>
+<div id="outline-container-orge8eebf1" class="outline-3">
+<h3 id="orge8eebf1"><span class="section-number-3">5.1.</span> General Skills</h3>
 <div class="outline-text-3" id="text-5-1">
 <ul class="org-ul">
 <li><a href="https://code.anthropic.com/docs/skills">Skills Documentation</a></li>
@@ -425,12 +425,12 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orge3328f2" class="outline-3">
-<h3 id="orge3328f2"><span class="section-number-3">5.2.</span> JavaScript/TypeScript Development</h3>
+<div id="outline-container-orgb1b165a" class="outline-3">
+<h3 id="orgb1b165a"><span class="section-number-3">5.2.</span> JavaScript/TypeScript Development</h3>
 <div class="outline-text-3" id="text-5-2">
 </div>
-<div id="outline-container-org6749d34" class="outline-4">
-<h4 id="org6749d34"><span class="section-number-4">5.2.1.</span> Official Documentation</h4>
+<div id="outline-container-orgef26d25" class="outline-4">
+<h4 id="orgef26d25"><span class="section-number-4">5.2.1.</span> Official Documentation</h4>
 <div class="outline-text-4" id="text-5-2-1">
 <ul class="org-ul">
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">MDN JavaScript Documentation</a> - Comprehensive JavaScript reference</li>
@@ -440,8 +440,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orga504b1e" class="outline-4">
-<h4 id="orga504b1e"><span class="section-number-4">5.2.2.</span> TypeScript &amp; Type Safety</h4>
+<div id="outline-container-org23acaf8" class="outline-4">
+<h4 id="org23acaf8"><span class="section-number-4">5.2.2.</span> TypeScript &amp; Type Safety</h4>
 <div class="outline-text-4" id="text-5-2-2">
 <ul class="org-ul">
 <li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a> - Complete TypeScript guide</li>
@@ -452,8 +452,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgc958fb8" class="outline-4">
-<h4 id="orgc958fb8"><span class="section-number-4">5.2.3.</span> JavaScript/TypeScript Testing</h4>
+<div id="outline-container-orgbab53c8" class="outline-4">
+<h4 id="orgbab53c8"><span class="section-number-4">5.2.3.</span> JavaScript/TypeScript Testing</h4>
 <div class="outline-text-4" id="text-5-2-3">
 <ul class="org-ul">
 <li><a href="https://jestjs.io/">Jest</a> - JavaScript testing framework</li>
@@ -464,8 +464,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgcd2d2d7" class="outline-4">
-<h4 id="orgcd2d2d7"><span class="section-number-4">5.2.4.</span> JavaScript/TypeScript Security</h4>
+<div id="outline-container-org0338877" class="outline-4">
+<h4 id="org0338877"><span class="section-number-4">5.2.4.</span> JavaScript/TypeScript Security</h4>
 <div class="outline-text-4" id="text-5-2-4">
 <ul class="org-ul">
 <li><a href="https://eslint.org/docs/latest/rules/">ESLint Security Rules</a> - Linting for security</li>
@@ -476,8 +476,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org71587ab" class="outline-4">
-<h4 id="org71587ab"><span class="section-number-4">5.2.5.</span> Code Quality &amp; Formatting</h4>
+<div id="outline-container-org4915937" class="outline-4">
+<h4 id="org4915937"><span class="section-number-4">5.2.5.</span> Code Quality &amp; Formatting</h4>
 <div class="outline-text-4" id="text-5-2-5">
 <ul class="org-ul">
 <li><a href="https://eslint.org/">ESLint</a> - JavaScript/TypeScript linter</li>
@@ -488,8 +488,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org9097969" class="outline-4">
-<h4 id="org9097969"><span class="section-number-4">5.2.6.</span> Frameworks &amp; Libraries</h4>
+<div id="outline-container-org99665af" class="outline-4">
+<h4 id="org99665af"><span class="section-number-4">5.2.6.</span> Frameworks &amp; Libraries</h4>
 <div class="outline-text-4" id="text-5-2-6">
 <ul class="org-ul">
 <li><a href="https://react.dev/">React Documentation</a> - Official React docs</li>
@@ -501,12 +501,12 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgc45c97d" class="outline-3">
-<h3 id="orgc45c97d"><span class="section-number-3">5.3.</span> Python Development</h3>
+<div id="outline-container-org7325031" class="outline-3">
+<h3 id="org7325031"><span class="section-number-3">5.3.</span> Python Development</h3>
 <div class="outline-text-3" id="text-5-3">
 </div>
-<div id="outline-container-org138e745" class="outline-4">
-<h4 id="org138e745"><span class="section-number-4">5.3.1.</span> Official Python Documentation</h4>
+<div id="outline-container-orga663ccf" class="outline-4">
+<h4 id="orga663ccf"><span class="section-number-4">5.3.1.</span> Official Python Documentation</h4>
 <div class="outline-text-4" id="text-5-3-1">
 <ul class="org-ul">
 <li><a href="https://docs.python.org/3/">Python 3 Documentation</a> - Official comprehensive documentation</li>
@@ -518,8 +518,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org6669004" class="outline-4">
-<h4 id="org6669004"><span class="section-number-4">5.3.2.</span> Python Testing</h4>
+<div id="outline-container-org55c28e7" class="outline-4">
+<h4 id="org55c28e7"><span class="section-number-4">5.3.2.</span> Python Testing</h4>
 <div class="outline-text-4" id="text-5-3-2">
 <ul class="org-ul">
 <li><a href="https://docs.pytest.org/">pytest Documentation</a> - Popular testing framework</li>
@@ -531,8 +531,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgbc54884" class="outline-4">
-<h4 id="orgbc54884"><span class="section-number-4">5.3.3.</span> Python Security</h4>
+<div id="outline-container-orgca31f10" class="outline-4">
+<h4 id="orgca31f10"><span class="section-number-4">5.3.3.</span> Python Security</h4>
 <div class="outline-text-4" id="text-5-3-3">
 <ul class="org-ul">
 <li><a href="https://bandit.readthedocs.io/">Bandit</a> - Python security linter</li>
@@ -544,8 +544,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgefd3a24" class="outline-4">
-<h4 id="orgefd3a24"><span class="section-number-4">5.3.4.</span> Python Code Quality</h4>
+<div id="outline-container-org60ff226" class="outline-4">
+<h4 id="org60ff226"><span class="section-number-4">5.3.4.</span> Python Code Quality</h4>
 <div class="outline-text-4" id="text-5-3-4">
 <ul class="org-ul">
 <li><a href="https://black.readthedocs.io/">Black</a> - Code formatter</li>
@@ -557,8 +557,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org0f319a3" class="outline-4">
-<h4 id="org0f319a3"><span class="section-number-4">5.3.5.</span> Python Type Hints</h4>
+<div id="outline-container-org68eca6e" class="outline-4">
+<h4 id="org68eca6e"><span class="section-number-4">5.3.5.</span> Python Type Hints</h4>
 <div class="outline-text-4" id="text-5-3-5">
 <ul class="org-ul">
 <li><a href="https://mypy.readthedocs.io/">mypy Documentation</a> - Type checking</li>
@@ -570,12 +570,12 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org483a773" class="outline-3">
-<h3 id="org483a773"><span class="section-number-3">5.4.</span> Rails Development</h3>
+<div id="outline-container-org300085f" class="outline-3">
+<h3 id="org300085f"><span class="section-number-3">5.4.</span> Rails Development</h3>
 <div class="outline-text-3" id="text-5-4">
 </div>
-<div id="outline-container-org00f8036" class="outline-4">
-<h4 id="org00f8036"><span class="section-number-4">5.4.1.</span> Official Rails Documentation</h4>
+<div id="outline-container-org33b3ef4" class="outline-4">
+<h4 id="org33b3ef4"><span class="section-number-4">5.4.1.</span> Official Rails Documentation</h4>
 <div class="outline-text-4" id="text-5-4-1">
 <ul class="org-ul">
 <li><a href="https://guides.rubyonrails.org/">Rails Guides</a> - Official comprehensive guides</li>
@@ -587,8 +587,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org875defc" class="outline-4">
-<h4 id="org875defc"><span class="section-number-4">5.4.2.</span> Rails Security</h4>
+<div id="outline-container-orgbbda6c7" class="outline-4">
+<h4 id="orgbbda6c7"><span class="section-number-4">5.4.2.</span> Rails Security</h4>
 <div class="outline-text-4" id="text-5-4-2">
 <ul class="org-ul">
 <li><a href="https://github.com/presidentbeef/brakeman">Brakeman</a> - Static security analyzer for Rails</li>
@@ -599,8 +599,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org32d51b3" class="outline-4">
-<h4 id="org32d51b3"><span class="section-number-4">5.4.3.</span> Rails Performance</h4>
+<div id="outline-container-orgd01d51c" class="outline-4">
+<h4 id="orgd01d51c"><span class="section-number-4">5.4.3.</span> Rails Performance</h4>
 <div class="outline-text-4" id="text-5-4-3">
 <ul class="org-ul">
 <li><a href="https://github.com/flyerhzm/bullet">Bullet gem</a> - N+1 query detector</li>
@@ -611,8 +611,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org4f99ddb" class="outline-4">
-<h4 id="org4f99ddb"><span class="section-number-4">5.4.4.</span> Rails Migration Safety</h4>
+<div id="outline-container-org73e8961" class="outline-4">
+<h4 id="org73e8961"><span class="section-number-4">5.4.4.</span> Rails Migration Safety</h4>
 <div class="outline-text-4" id="text-5-4-4">
 <ul class="org-ul">
 <li><a href="https://github.com/ankane/strong_migrations">strong<sub>migrations</sub> gem</a> - Catch unsafe migrations</li>
@@ -622,8 +622,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-orgb52bc61" class="outline-4">
-<h4 id="orgb52bc61"><span class="section-number-4">5.4.5.</span> Rails Testing</h4>
+<div id="outline-container-org04d0532" class="outline-4">
+<h4 id="org04d0532"><span class="section-number-4">5.4.5.</span> Rails Testing</h4>
 <div class="outline-text-4" id="text-5-4-5">
 <ul class="org-ul">
 <li><a href="https://rspec.info/">RSpec</a> - Behavior-driven testing framework</li>
@@ -634,8 +634,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org99e9407" class="outline-4">
-<h4 id="org99e9407"><span class="section-number-4">5.4.6.</span> Rails Conventions</h4>
+<div id="outline-container-org4dee0bf" class="outline-4">
+<h4 id="org4dee0bf"><span class="section-number-4">5.4.6.</span> Rails Conventions</h4>
 <div class="outline-text-4" id="text-5-4-6">
 <ul class="org-ul">
 <li><a href="https://rails.rubystyle.guide/">Rails Style Guide</a> - Community-driven style guide</li>
@@ -645,8 +645,8 @@ Example: Test Coverage
 </div>
 </div>
 
-<div id="outline-container-org280ece6" class="outline-4">
-<h4 id="org280ece6"><span class="section-number-4">5.4.7.</span> Rails Upgrade Resources</h4>
+<div id="outline-container-org8c5332c" class="outline-4">
+<h4 id="org8c5332c"><span class="section-number-4">5.4.7.</span> Rails Upgrade Resources</h4>
 <div class="outline-text-4" id="text-5-4-7">
 <ul class="org-ul">
 <li><a href="https://railsdiff.org">RailsDiff.org</a> - Compare Rails versions side-by-side</li>

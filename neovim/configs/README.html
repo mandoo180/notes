@@ -16,27 +16,27 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org91f3249">1. Overview</a></li>
-<li><a href="#org4d42d5c">2. File Structure</a></li>
-<li><a href="#org76c07ec">3. Configuration Architecture</a></li>
-<li><a href="#org2cb4932">4. Usage</a></li>
-<li><a href="#orge5c4efc">5. Features</a>
+<li><a href="#org6b0c089">1. Overview</a></li>
+<li><a href="#orgb1b8832">2. File Structure</a></li>
+<li><a href="#orgbca7e67">3. Configuration Architecture</a></li>
+<li><a href="#org51dc7ec">4. Usage</a></li>
+<li><a href="#org4d210a3">5. Features</a>
 <ul>
-<li><a href="#org0114cc3">5.1. Core Features</a></li>
-<li><a href="#orgec43ea7">5.2. Key Mappings</a></li>
-<li><a href="#org72a8092">5.3. Language Support (via LSP)</a></li>
-<li><a href="#orga40d78f">5.4. Plugin Ecosystem</a></li>
+<li><a href="#orgcc1f0f2">5.1. Core Features</a></li>
+<li><a href="#org7de3919">5.2. Key Mappings</a></li>
+<li><a href="#org69181ff">5.3. Language Support (via LSP)</a></li>
+<li><a href="#orgc3a918e">5.4. Plugin Ecosystem</a></li>
 </ul>
 </li>
-<li><a href="#org644f742">6. Dependencies</a></li>
-<li><a href="#orgefe7e10">7. Directory Structure</a></li>
-<li><a href="#orgc329197">8. Notes</a></li>
+<li><a href="#orgf36445f">6. Dependencies</a></li>
+<li><a href="#org6d1e823">7. Directory Structure</a></li>
+<li><a href="#orgdd42e23">8. Notes</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org91f3249" class="outline-2">
-<h2 id="org91f3249"><span class="section-number-2">1.</span> Overview</h2>
+<div id="outline-container-org6b0c089" class="outline-2">
+<h2 id="org6b0c089"><span class="section-number-2">1.</span> Overview</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This directory contains modular Neovim configuration files, organized from a single <code>init.lua</code> configuration into structured Org-mode files for better documentation and maintainability.
@@ -44,8 +44,8 @@ This directory contains modular Neovim configuration files, organized from a sin
 </div>
 </div>
 
-<div id="outline-container-org4d42d5c" class="outline-2">
-<h2 id="org4d42d5c"><span class="section-number-2">2.</span> File Structure</h2>
+<div id="outline-container-orgb1b8832" class="outline-2">
+<h2 id="orgb1b8832"><span class="section-number-2">2.</span> File Structure</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Each configuration module is a separate Org file:
@@ -85,8 +85,8 @@ Each configuration module is a separate Org file:
 </div>
 </div>
 
-<div id="outline-container-org76c07ec" class="outline-2">
-<h2 id="org76c07ec"><span class="section-number-2">3.</span> Configuration Architecture</h2>
+<div id="outline-container-orgbca7e67" class="outline-2">
+<h2 id="orgbca7e67"><span class="section-number-2">3.</span> Configuration Architecture</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The configuration is structured to follow Neovim's Lua-based configuration approach:
@@ -102,8 +102,8 @@ The configuration is structured to follow Neovim's Lua-based configuration appro
 </div>
 </div>
 
-<div id="outline-container-org2cb4932" class="outline-2">
-<h2 id="org2cb4932"><span class="section-number-2">4.</span> Usage</h2>
+<div id="outline-container-org51dc7ec" class="outline-2">
+<h2 id="org51dc7ec"><span class="section-number-2">4.</span> Usage</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 To tangle these configuration files into your Neovim config:
@@ -121,12 +121,12 @@ Alternatively, you can tangle all files at once using a script or batch command.
 </div>
 </div>
 
-<div id="outline-container-orge5c4efc" class="outline-2">
-<h2 id="orge5c4efc"><span class="section-number-2">5.</span> Features</h2>
+<div id="outline-container-org4d210a3" class="outline-2">
+<h2 id="org4d210a3"><span class="section-number-2">5.</span> Features</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org0114cc3" class="outline-3">
-<h3 id="org0114cc3"><span class="section-number-3">5.1.</span> Core Features</h3>
+<div id="outline-container-orgcc1f0f2" class="outline-3">
+<h3 id="orgcc1f0f2"><span class="section-number-3">5.1.</span> Core Features</h3>
 <div class="outline-text-3" id="text-5-1">
 <ul class="org-ul">
 <li>Suckless philosophy: minimal, efficient configuration</li>
@@ -138,8 +138,8 @@ Alternatively, you can tangle all files at once using a script or batch command.
 </div>
 </div>
 
-<div id="outline-container-orgec43ea7" class="outline-3">
-<h3 id="orgec43ea7"><span class="section-number-3">5.2.</span> Key Mappings</h3>
+<div id="outline-container-org7de3919" class="outline-3">
+<h3 id="org7de3919"><span class="section-number-3">5.2.</span> Key Mappings</h3>
 <div class="outline-text-3" id="text-5-2">
 <ul class="org-ul">
 <li>Space as leader key</li>
@@ -150,8 +150,8 @@ Alternatively, you can tangle all files at once using a script or batch command.
 </div>
 </div>
 
-<div id="outline-container-org72a8092" class="outline-3">
-<h3 id="org72a8092"><span class="section-number-3">5.3.</span> Language Support (via LSP)</h3>
+<div id="outline-container-org69181ff" class="outline-3">
+<h3 id="org69181ff"><span class="section-number-3">5.3.</span> Language Support (via LSP)</h3>
 <div class="outline-text-3" id="text-5-3">
 <ul class="org-ul">
 <li>Lua (lua-language-server)</li>
@@ -165,8 +165,8 @@ Alternatively, you can tangle all files at once using a script or batch command.
 </div>
 </div>
 
-<div id="outline-container-orga40d78f" class="outline-3">
-<h3 id="orga40d78f"><span class="section-number-3">5.4.</span> Plugin Ecosystem</h3>
+<div id="outline-container-orgc3a918e" class="outline-3">
+<h3 id="orgc3a918e"><span class="section-number-3">5.4.</span> Plugin Ecosystem</h3>
 <div class="outline-text-3" id="text-5-4">
 <ul class="org-ul">
 <li>Telescope for fuzzy finding</li>
@@ -179,8 +179,8 @@ Alternatively, you can tangle all files at once using a script or batch command.
 </div>
 </div>
 
-<div id="outline-container-org644f742" class="outline-2">
-<h2 id="org644f742"><span class="section-number-2">6.</span> Dependencies</h2>
+<div id="outline-container-orgf36445f" class="outline-2">
+<h2 id="orgf36445f"><span class="section-number-2">6.</span> Dependencies</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 External tools needed for full functionality:
@@ -202,10 +202,10 @@ Install these via your package manager or the recommended installation method fo
 </div>
 </div>
 
-<div id="outline-container-orgefe7e10" class="outline-2">
-<h2 id="orgefe7e10"><span class="section-number-2">7.</span> Directory Structure</h2>
+<div id="outline-container-org6d1e823" class="outline-2">
+<h2 id="org6d1e823"><span class="section-number-2">7.</span> Directory Structure</h2>
 <div class="outline-text-2" id="text-7">
-<pre class="example" id="org5bbd585">
+<pre class="example" id="org08c2b7e">
 ~/.config/nvim/
 ├── init.lua                 # Main configuration file
 ├── lua/
@@ -225,8 +225,8 @@ Install these via your package manager or the recommended installation method fo
 </div>
 </div>
 
-<div id="outline-container-orgc329197" class="outline-2">
-<h2 id="orgc329197"><span class="section-number-2">8.</span> Notes</h2>
+<div id="outline-container-orgdd42e23" class="outline-2">
+<h2 id="orgdd42e23"><span class="section-number-2">8.</span> Notes</h2>
 <div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li>The configuration uses <code>vim.pack.add</code> for native package management</li>

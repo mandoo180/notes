@@ -16,79 +16,79 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4cdbf61">1. Introduction</a>
+<li><a href="#orgeeaa24f">1. Introduction</a>
 <ul>
-<li><a href="#orgae639c0">1.1. What Are Subagents?</a></li>
-<li><a href="#org16e630b">1.2. Difference from Skills</a></li>
-<li><a href="#org5361045">1.3. Expected Structure</a></li>
+<li><a href="#orgb9ead35">1.1. What Are Subagents?</a></li>
+<li><a href="#org9936a26">1.2. Difference from Skills</a></li>
+<li><a href="#org8915185">1.3. Expected Structure</a></li>
 </ul>
 </li>
-<li><a href="#orga722abe">2. Planned Use Cases</a>
+<li><a href="#org9e584f9">2. Planned Use Cases</a>
 <ul>
-<li><a href="#orga148624">2.1. Code Review Agent</a></li>
-<li><a href="#org6eb155d">2.2. Documentation Agent</a></li>
-<li><a href="#org32504d4">2.3. Test Generation Agent</a></li>
-<li><a href="#org2ed3949">2.4. Refactoring Agent</a></li>
-<li><a href="#org698b9de">2.5. Database Migration Agent</a></li>
+<li><a href="#org9f42533">2.1. Code Review Agent</a></li>
+<li><a href="#orgbb2336f">2.2. Documentation Agent</a></li>
+<li><a href="#org19a9f2f">2.3. Test Generation Agent</a></li>
+<li><a href="#orgddf7a42">2.4. Refactoring Agent</a></li>
+<li><a href="#org4a8011b">2.5. Database Migration Agent</a></li>
 </ul>
 </li>
-<li><a href="#org39cd2d4">3. Configuration Concepts</a>
+<li><a href="#orgc166d62">3. Configuration Concepts</a>
 <ul>
-<li><a href="#orgc69017c">3.1. Agent Definition</a></li>
-<li><a href="#orge71e3a0">3.2. Workflow Definition</a></li>
-<li><a href="#orgbebccea">3.3. Tool Restrictions</a></li>
+<li><a href="#org3594fd4">3.1. Agent Definition</a></li>
+<li><a href="#orgca1dae5">3.2. Workflow Definition</a></li>
+<li><a href="#org48c76e7">3.3. Tool Restrictions</a></li>
 </ul>
 </li>
-<li><a href="#orgc5b3ed3">4. Future Updates</a>
+<li><a href="#orgb49a1e1">4. Future Updates</a>
 <ul>
-<li><a href="#orgf30c40c">4.1. Tracking Progress</a></li>
+<li><a href="#orge0541fc">4.1. Tracking Progress</a></li>
 </ul>
 </li>
-<li><a href="#org85411e5">5. Current Alternatives</a>
+<li><a href="#orgccec818">5. Current Alternatives</a>
 <ul>
-<li><a href="#org55205d3">5.1. Built-in Subagents</a></li>
-<li><a href="#orgc90e040">5.2. Skills (Automatic)</a></li>
-<li><a href="#org644292c">5.3. Slash Commands (Manual)</a></li>
-<li><a href="#orga924285">5.4. MCP Servers (External Tools)</a></li>
+<li><a href="#orgd0dad76">5.1. Built-in Subagents</a></li>
+<li><a href="#orgd791ed5">5.2. Skills (Automatic)</a></li>
+<li><a href="#org2759c6e">5.3. Slash Commands (Manual)</a></li>
+<li><a href="#org6793e88">5.4. MCP Servers (External Tools)</a></li>
 </ul>
 </li>
-<li><a href="#orge1da9a7">6. Design Considerations</a>
+<li><a href="#orga50da3b">6. Design Considerations</a>
 <ul>
-<li><a href="#org3e6457b">6.1. Specialization Depth</a></li>
-<li><a href="#orgb00bb16">6.2. Workflow Clarity</a></li>
-<li><a href="#org0430d3f">6.3. Tool Access</a></li>
-<li><a href="#org1395d17">6.4. Integration</a></li>
+<li><a href="#org8f606b3">6.1. Specialization Depth</a></li>
+<li><a href="#org1612a5a">6.2. Workflow Clarity</a></li>
+<li><a href="#org98b672b">6.3. Tool Access</a></li>
+<li><a href="#org2a170a3">6.4. Integration</a></li>
 </ul>
 </li>
-<li><a href="#org0b73c60">7. Examples from Community</a>
+<li><a href="#org283dc14">7. Examples from Community</a>
 <ul>
-<li><a href="#org28c150b">7.1. Agentic Workflows</a></li>
-<li><a href="#orga8b1c1e">7.2. Chain of Thought Prompts</a></li>
-<li><a href="#org0f837e1">7.3. Specialized Skills</a></li>
+<li><a href="#org9447d88">7.1. Agentic Workflows</a></li>
+<li><a href="#org03b358e">7.2. Chain of Thought Prompts</a></li>
+<li><a href="#orgbacc803">7.3. Specialized Skills</a></li>
 </ul>
 </li>
-<li><a href="#org9e40dd9">8. Related Configuration</a></li>
-<li><a href="#org1fee780">9. Resources</a>
+<li><a href="#org36cc8e5">8. Related Configuration</a></li>
+<li><a href="#org10bb4f6">9. Resources</a>
 <ul>
-<li><a href="#org8270835">9.1. Official Sources</a></li>
-<li><a href="#orgafc3d7b">9.2. Community</a></li>
-<li><a href="#org7942797">9.3. Similar Concepts</a></li>
+<li><a href="#org5ef8d18">9.1. Official Sources</a></li>
+<li><a href="#orge1a4471">9.2. Community</a></li>
+<li><a href="#orgd467092">9.3. Similar Concepts</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org4cdbf61" class="outline-2">
-<h2 id="org4cdbf61"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-orgeeaa24f" class="outline-2">
+<h2 id="orgeeaa24f"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Custom subagents are specialized AI agents for specific workflows and domains. This feature is under active development in Claude Code and documentation will be expanded when it becomes fully available.
 </p>
 </div>
 
-<div id="outline-container-orgae639c0" class="outline-3">
-<h3 id="orgae639c0"><span class="section-number-3">1.1.</span> What Are Subagents?</h3>
+<div id="outline-container-orgb9ead35" class="outline-3">
+<h3 id="orgb9ead35"><span class="section-number-3">1.1.</span> What Are Subagents?</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Subagents are specialized instances of Claude with:
@@ -102,8 +102,8 @@ Subagents are specialized instances of Claude with:
 </div>
 </div>
 
-<div id="outline-container-org16e630b" class="outline-3">
-<h3 id="org16e630b"><span class="section-number-3">1.2.</span> Difference from Skills</h3>
+<div id="outline-container-org9936a26" class="outline-3">
+<h3 id="org9936a26"><span class="section-number-3">1.2.</span> Difference from Skills</h3>
 <div class="outline-text-3" id="text-1-2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -157,8 +157,8 @@ Subagents are specialized instances of Claude with:
 </div>
 </div>
 
-<div id="outline-container-org5361045" class="outline-3">
-<h3 id="org5361045"><span class="section-number-3">1.3.</span> Expected Structure</h3>
+<div id="outline-container-org8915185" class="outline-3">
+<h3 id="org8915185"><span class="section-number-3">1.3.</span> Expected Structure</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 Based on early documentation, custom subagents will likely be configured in:
@@ -172,16 +172,16 @@ Based on early documentation, custom subagents will likely be configured in:
 </div>
 </div>
 
-<div id="outline-container-orga722abe" class="outline-2">
-<h2 id="orga722abe"><span class="section-number-2">2.</span> Planned Use Cases</h2>
+<div id="outline-container-org9e584f9" class="outline-2">
+<h2 id="org9e584f9"><span class="section-number-2">2.</span> Planned Use Cases</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 While the exact implementation is pending, here are potential use cases for custom subagents:
 </p>
 </div>
 
-<div id="outline-container-orga148624" class="outline-3">
-<h3 id="orga148624"><span class="section-number-3">2.1.</span> Code Review Agent</h3>
+<div id="outline-container-org9f42533" class="outline-3">
+<h3 id="org9f42533"><span class="section-number-3">2.1.</span> Code Review Agent</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 A specialized agent focused entirely on code review with:
@@ -207,8 +207,8 @@ A specialized agent focused entirely on code review with:
 </div>
 </div>
 
-<div id="outline-container-org6eb155d" class="outline-3">
-<h3 id="org6eb155d"><span class="section-number-3">2.2.</span> Documentation Agent</h3>
+<div id="outline-container-orgbb2336f" class="outline-3">
+<h3 id="orgbb2336f"><span class="section-number-3">2.2.</span> Documentation Agent</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 An agent specialized in creating and maintaining documentation:
@@ -234,8 +234,8 @@ An agent specialized in creating and maintaining documentation:
 </div>
 </div>
 
-<div id="outline-container-org32504d4" class="outline-3">
-<h3 id="org32504d4"><span class="section-number-3">2.3.</span> Test Generation Agent</h3>
+<div id="outline-container-org19a9f2f" class="outline-3">
+<h3 id="org19a9f2f"><span class="section-number-3">2.3.</span> Test Generation Agent</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Focused on comprehensive test creation:
@@ -262,8 +262,8 @@ Focused on comprehensive test creation:
 </div>
 </div>
 
-<div id="outline-container-org2ed3949" class="outline-3">
-<h3 id="org2ed3949"><span class="section-number-3">2.4.</span> Refactoring Agent</h3>
+<div id="outline-container-orgddf7a42" class="outline-3">
+<h3 id="orgddf7a42"><span class="section-number-3">2.4.</span> Refactoring Agent</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Specialized in code quality improvement:
@@ -289,8 +289,8 @@ Specialized in code quality improvement:
 </div>
 </div>
 
-<div id="outline-container-org698b9de" class="outline-3">
-<h3 id="org698b9de"><span class="section-number-3">2.5.</span> Database Migration Agent</h3>
+<div id="outline-container-org4a8011b" class="outline-3">
+<h3 id="org4a8011b"><span class="section-number-3">2.5.</span> Database Migration Agent</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 Expert in database schema evolution:
@@ -317,18 +317,18 @@ Expert in database schema evolution:
 </div>
 </div>
 
-<div id="outline-container-org39cd2d4" class="outline-2">
-<h2 id="org39cd2d4"><span class="section-number-2">3.</span> Configuration Concepts</h2>
+<div id="outline-container-orgc166d62" class="outline-2">
+<h2 id="orgc166d62"><span class="section-number-2">3.</span> Configuration Concepts</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 While the exact format is TBD, configuration might include:
 </p>
 </div>
 
-<div id="outline-container-orgc69017c" class="outline-3">
-<h3 id="orgc69017c"><span class="section-number-3">3.1.</span> Agent Definition</h3>
+<div id="outline-container-org3594fd4" class="outline-3">
+<h3 id="org3594fd4"><span class="section-number-3">3.1.</span> Agent Definition</h3>
 <div class="outline-text-3" id="text-3-1">
-<pre class="example" id="org4c61b50">
+<pre class="example" id="org1815dc8">
 name: Code Review Agent
 description: Specialized agent for comprehensive code reviews
 expertise:
@@ -350,10 +350,10 @@ system_prompt: |
 </div>
 </div>
 
-<div id="outline-container-orge71e3a0" class="outline-3">
-<h3 id="orge71e3a0"><span class="section-number-3">3.2.</span> Workflow Definition</h3>
+<div id="outline-container-orgca1dae5" class="outline-3">
+<h3 id="orgca1dae5"><span class="section-number-3">3.2.</span> Workflow Definition</h3>
 <div class="outline-text-3" id="text-3-2">
-<pre class="example" id="orge4f274a">
+<pre class="example" id="org4a2f95e">
 workflow:
   - step: analyze_changes
     description: Review all changed files
@@ -367,10 +367,10 @@ workflow:
 </div>
 </div>
 
-<div id="outline-container-orgbebccea" class="outline-3">
-<h3 id="orgbebccea"><span class="section-number-3">3.3.</span> Tool Restrictions</h3>
+<div id="outline-container-org48c76e7" class="outline-3">
+<h3 id="org48c76e7"><span class="section-number-3">3.3.</span> Tool Restrictions</h3>
 <div class="outline-text-3" id="text-3-3">
-<pre class="example" id="orgde9a52d">
+<pre class="example" id="org80d2b85">
 allowed_tools:
   - Read
   - Grep
@@ -384,8 +384,8 @@ denied_tools:
 </div>
 </div>
 
-<div id="outline-container-orgc5b3ed3" class="outline-2">
-<h2 id="orgc5b3ed3"><span class="section-number-2">4.</span> Future Updates</h2>
+<div id="outline-container-orgb49a1e1" class="outline-2">
+<h2 id="orgb49a1e1"><span class="section-number-2">4.</span> Future Updates</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 This file will be updated when:
@@ -398,8 +398,8 @@ This file will be updated when:
 </ol>
 </div>
 
-<div id="outline-container-orgf30c40c" class="outline-3">
-<h3 id="orgf30c40c"><span class="section-number-3">4.1.</span> Tracking Progress</h3>
+<div id="outline-container-orge0541fc" class="outline-3">
+<h3 id="orge0541fc"><span class="section-number-3">4.1.</span> Tracking Progress</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Follow Claude Code development:
@@ -414,16 +414,16 @@ Follow Claude Code development:
 </div>
 </div>
 
-<div id="outline-container-org85411e5" class="outline-2">
-<h2 id="org85411e5"><span class="section-number-2">5.</span> Current Alternatives</h2>
+<div id="outline-container-orgccec818" class="outline-2">
+<h2 id="orgccec818"><span class="section-number-2">5.</span> Current Alternatives</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 While waiting for custom subagents, use:
 </p>
 </div>
 
-<div id="outline-container-org55205d3" class="outline-3">
-<h3 id="org55205d3"><span class="section-number-3">5.1.</span> Built-in Subagents</h3>
+<div id="outline-container-orgd0dad76" class="outline-3">
+<h3 id="orgd0dad76"><span class="section-number-3">5.1.</span> Built-in Subagents</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 Claude Code has built-in subagents accessible via the Task tool:
@@ -437,14 +437,14 @@ Claude Code has built-in subagents accessible via the Task tool:
 <p>
 <b>Usage:</b>
 </p>
-<pre class="example" id="orgfec1b0f">
+<pre class="example" id="orgbf84ce2">
 Claude, use the Explore agent to find all authentication code
 </pre>
 </div>
 </div>
 
-<div id="outline-container-orgc90e040" class="outline-3">
-<h3 id="orgc90e040"><span class="section-number-3">5.2.</span> Skills (Automatic)</h3>
+<div id="outline-container-orgd791ed5" class="outline-3">
+<h3 id="orgd791ed5"><span class="section-number-3">5.2.</span> Skills (Automatic)</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 Create skills for automatic activation:
@@ -457,8 +457,8 @@ Create skills for automatic activation:
 </div>
 </div>
 
-<div id="outline-container-org644292c" class="outline-3">
-<h3 id="org644292c"><span class="section-number-3">5.3.</span> Slash Commands (Manual)</h3>
+<div id="outline-container-org2759c6e" class="outline-3">
+<h3 id="org2759c6e"><span class="section-number-3">5.3.</span> Slash Commands (Manual)</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
 Create commands for explicit invocation:
@@ -471,8 +471,8 @@ Create commands for explicit invocation:
 </div>
 </div>
 
-<div id="outline-container-orga924285" class="outline-3">
-<h3 id="orga924285"><span class="section-number-3">5.4.</span> MCP Servers (External Tools)</h3>
+<div id="outline-container-org6793e88" class="outline-3">
+<h3 id="org6793e88"><span class="section-number-3">5.4.</span> MCP Servers (External Tools)</h3>
 <div class="outline-text-3" id="text-5-4">
 <p>
 Extend capabilities with MCP:
@@ -486,16 +486,16 @@ Extend capabilities with MCP:
 </div>
 </div>
 
-<div id="outline-container-orge1da9a7" class="outline-2">
-<h2 id="orge1da9a7"><span class="section-number-2">6.</span> Design Considerations</h2>
+<div id="outline-container-orga50da3b" class="outline-2">
+<h2 id="orga50da3b"><span class="section-number-2">6.</span> Design Considerations</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 If/when designing custom subagents, consider:
 </p>
 </div>
 
-<div id="outline-container-org3e6457b" class="outline-3">
-<h3 id="org3e6457b"><span class="section-number-3">6.1.</span> Specialization Depth</h3>
+<div id="outline-container-org8f606b3" class="outline-3">
+<h3 id="org8f606b3"><span class="section-number-3">6.1.</span> Specialization Depth</h3>
 <div class="outline-text-3" id="text-6-1">
 <ul class="org-ul">
 <li><b>Narrow focus</b>: Expert in one specific domain</li>
@@ -505,8 +505,8 @@ If/when designing custom subagents, consider:
 </div>
 </div>
 
-<div id="outline-container-orgb00bb16" class="outline-3">
-<h3 id="orgb00bb16"><span class="section-number-3">6.2.</span> Workflow Clarity</h3>
+<div id="outline-container-org1612a5a" class="outline-3">
+<h3 id="org1612a5a"><span class="section-number-3">6.2.</span> Workflow Clarity</h3>
 <div class="outline-text-3" id="text-6-2">
 <ul class="org-ul">
 <li><b>Clear entry point</b>: When should this agent be used?</li>
@@ -516,8 +516,8 @@ If/when designing custom subagents, consider:
 </div>
 </div>
 
-<div id="outline-container-org0430d3f" class="outline-3">
-<h3 id="org0430d3f"><span class="section-number-3">6.3.</span> Tool Access</h3>
+<div id="outline-container-org98b672b" class="outline-3">
+<h3 id="org98b672b"><span class="section-number-3">6.3.</span> Tool Access</h3>
 <div class="outline-text-3" id="text-6-3">
 <ul class="org-ul">
 <li><b>Minimum necessary</b>: Only tools needed for the task</li>
@@ -527,8 +527,8 @@ If/when designing custom subagents, consider:
 </div>
 </div>
 
-<div id="outline-container-org1395d17" class="outline-3">
-<h3 id="org1395d17"><span class="section-number-3">6.4.</span> Integration</h3>
+<div id="outline-container-org2a170a3" class="outline-3">
+<h3 id="org2a170a3"><span class="section-number-3">6.4.</span> Integration</h3>
 <div class="outline-text-3" id="text-6-4">
 <ul class="org-ul">
 <li><b>Composable</b>: Can work with other agents</li>
@@ -539,21 +539,21 @@ If/when designing custom subagents, consider:
 </div>
 </div>
 
-<div id="outline-container-org0b73c60" class="outline-2">
-<h2 id="org0b73c60"><span class="section-number-2">7.</span> Examples from Community</h2>
+<div id="outline-container-org283dc14" class="outline-2">
+<h2 id="org283dc14"><span class="section-number-2">7.</span> Examples from Community</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 While official custom subagents are pending, the community has explored similar concepts:
 </p>
 </div>
 
-<div id="outline-container-org28c150b" class="outline-3">
-<h3 id="org28c150b"><span class="section-number-3">7.1.</span> Agentic Workflows</h3>
+<div id="outline-container-org9447d88" class="outline-3">
+<h3 id="org9447d88"><span class="section-number-3">7.1.</span> Agentic Workflows</h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 Using the Task tool to create multi-step workflows:
 </p>
-<pre class="example" id="orgc8841e0">
+<pre class="example" id="org09d36cc">
 Task(
   subagent_type="general-purpose",
   prompt="First, analyze the codebase. Then, identify issues. Finally, propose fixes."
@@ -562,13 +562,13 @@ Task(
 </div>
 </div>
 
-<div id="outline-container-orga8b1c1e" class="outline-3">
-<h3 id="orga8b1c1e"><span class="section-number-3">7.2.</span> Chain of Thought Prompts</h3>
+<div id="outline-container-org03b358e" class="outline-3">
+<h3 id="org03b358e"><span class="section-number-3">7.2.</span> Chain of Thought Prompts</h3>
 <div class="outline-text-3" id="text-7-2">
 <p>
 Embedding complex workflows in slash commands:
 </p>
-<pre class="example" id="org3188c21">
+<pre class="example" id="orgae877a3">
 ---
 description: Multi-step code analysis
 ---
@@ -586,8 +586,8 @@ description: Multi-step code analysis
 </div>
 </div>
 
-<div id="outline-container-org0f837e1" class="outline-3">
-<h3 id="org0f837e1"><span class="section-number-3">7.3.</span> Specialized Skills</h3>
+<div id="outline-container-orgbacc803" class="outline-3">
+<h3 id="orgbacc803"><span class="section-number-3">7.3.</span> Specialized Skills</h3>
 <div class="outline-text-3" id="text-7-3">
 <p>
 Creating highly focused skills:
@@ -602,8 +602,8 @@ Creating highly focused skills:
 </div>
 </div>
 
-<div id="outline-container-org9e40dd9" class="outline-2">
-<h2 id="org9e40dd9"><span class="section-number-2">8.</span> Related Configuration</h2>
+<div id="outline-container-org36cc8e5" class="outline-2">
+<h2 id="org36cc8e5"><span class="section-number-2">8.</span> Related Configuration</h2>
 <div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li><a href="02-commands.html">Slash Commands</a> - User-invoked alternatives</li>
@@ -614,12 +614,12 @@ Creating highly focused skills:
 </div>
 </div>
 
-<div id="outline-container-org1fee780" class="outline-2">
-<h2 id="org1fee780"><span class="section-number-2">9.</span> Resources</h2>
+<div id="outline-container-org10bb4f6" class="outline-2">
+<h2 id="org10bb4f6"><span class="section-number-2">9.</span> Resources</h2>
 <div class="outline-text-2" id="text-9">
 </div>
-<div id="outline-container-org8270835" class="outline-3">
-<h3 id="org8270835"><span class="section-number-3">9.1.</span> Official Sources</h3>
+<div id="outline-container-org5ef8d18" class="outline-3">
+<h3 id="org5ef8d18"><span class="section-number-3">9.1.</span> Official Sources</h3>
 <div class="outline-text-3" id="text-9-1">
 <ul class="org-ul">
 <li><a href="https://code.anthropic.com/docs">Claude Code Documentation</a></li>
@@ -629,8 +629,8 @@ Creating highly focused skills:
 </div>
 </div>
 
-<div id="outline-container-orgafc3d7b" class="outline-3">
-<h3 id="orgafc3d7b"><span class="section-number-3">9.2.</span> Community</h3>
+<div id="outline-container-orge1a4471" class="outline-3">
+<h3 id="orge1a4471"><span class="section-number-3">9.2.</span> Community</h3>
 <div class="outline-text-3" id="text-9-2">
 <ul class="org-ul">
 <li><a href="https://github.com/anthropics/claude-code/discussions">GitHub Discussions</a></li>
@@ -639,8 +639,8 @@ Creating highly focused skills:
 </div>
 </div>
 
-<div id="outline-container-org7942797" class="outline-3">
-<h3 id="org7942797"><span class="section-number-3">9.3.</span> Similar Concepts</h3>
+<div id="outline-container-orgd467092" class="outline-3">
+<h3 id="orgd467092"><span class="section-number-3">9.3.</span> Similar Concepts</h3>
 <div class="outline-text-3" id="text-9-3">
 <ul class="org-ul">
 <li><a href="https://www.anthropic.com/research/agent-computer-use">Anthropic Agent Research</a></li>

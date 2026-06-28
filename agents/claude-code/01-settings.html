@@ -16,63 +16,63 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9e50bdc">1. Introduction</a>
+<li><a href="#org54a419b">1. Introduction</a>
 <ul>
-<li><a href="#org737b2a7">1.1. Settings Philosophy</a></li>
-<li><a href="#org67efcfc">1.2. Common Use Cases</a></li>
+<li><a href="#org70dec45">1.1. Settings Philosophy</a></li>
+<li><a href="#org0364d88">1.2. Common Use Cases</a></li>
 </ul>
 </li>
-<li><a href="#orgcc9e1df">2. Project Settings (Shared)</a>
+<li><a href="#orgd9d03f4">2. Project Settings (Shared)</a>
 <ul>
-<li><a href="#orge7dd29c">2.1. Core Configuration</a></li>
-<li><a href="#org1db98c5">2.2. Permissions Explained</a></li>
-<li><a href="#orgc011b4f">2.3. Environment Variables</a></li>
-<li><a href="#org2eb1121">2.4. MCP Server Configuration</a></li>
+<li><a href="#org41a08e0">2.1. Core Configuration</a></li>
+<li><a href="#org673042b">2.2. Permissions Explained</a></li>
+<li><a href="#org1494e8a">2.3. Environment Variables</a></li>
+<li><a href="#orgcbd789d">2.4. MCP Server Configuration</a></li>
 </ul>
 </li>
-<li><a href="#org825c7d3">3. Local Settings (Personal)</a>
+<li><a href="#org2ead250">3. Local Settings (Personal)</a>
 <ul>
-<li><a href="#orgea0e5b3">3.1. Example Configuration</a></li>
-<li><a href="#orgd96bb91">3.2. Common Local Settings</a></li>
+<li><a href="#org68d980e">3.1. Example Configuration</a></li>
+<li><a href="#org7f1e37a">3.2. Common Local Settings</a></li>
 </ul>
 </li>
-<li><a href="#orgbcb41bf">4. Advanced Configuration</a>
+<li><a href="#org42b55d6">4. Advanced Configuration</a>
 <ul>
-<li><a href="#org3d49d31">4.1. Hooks System</a></li>
-<li><a href="#orge3d3a10">4.2. Sandbox Settings</a></li>
-<li><a href="#org03707cb">4.3. Custom Tool Permissions</a></li>
+<li><a href="#orgd737165">4.1. Hooks System</a></li>
+<li><a href="#orgf01a28c">4.2. Sandbox Settings</a></li>
+<li><a href="#org88e205b">4.3. Custom Tool Permissions</a></li>
 </ul>
 </li>
-<li><a href="#org5041c23">5. Settings Hierarchy Example</a>
+<li><a href="#org69e02e7">5. Settings Hierarchy Example</a>
 <ul>
-<li><a href="#orgb331b12">5.1. User Settings (<code>~/.claude/settings.json</code>)</a></li>
-<li><a href="#orgb28f1eb">5.2. Project Settings (<code>.claude/settings.json</code>)</a></li>
-<li><a href="#org81a2cf2">5.3. Local Settings (<code>.claude/settings.local.json</code>)</a></li>
-<li><a href="#org7ed3cf5">5.4. Effective Settings</a></li>
+<li><a href="#orge5f30d2">5.1. User Settings (<code>~/.claude/settings.json</code>)</a></li>
+<li><a href="#orgd8337b1">5.2. Project Settings (<code>.claude/settings.json</code>)</a></li>
+<li><a href="#org1c76048">5.3. Local Settings (<code>.claude/settings.local.json</code>)</a></li>
+<li><a href="#org2ca6440">5.4. Effective Settings</a></li>
 </ul>
 </li>
-<li><a href="#org9643b9a">6. Best Practices</a>
+<li><a href="#org7cc2098">6. Best Practices</a>
 <ul>
-<li><a href="#org4d27da6">6.1. Do's</a></li>
-<li><a href="#orga098ef3">6.2. Don'ts</a></li>
-<li><a href="#org6deb965">6.3. Security Considerations</a></li>
+<li><a href="#org099519e">6.1. Do's</a></li>
+<li><a href="#org1a62dd5">6.2. Don'ts</a></li>
+<li><a href="#org20c5260">6.3. Security Considerations</a></li>
 </ul>
 </li>
-<li><a href="#orge4c4a0d">7. Troubleshooting</a>
+<li><a href="#orgace9cdb">7. Troubleshooting</a>
 <ul>
-<li><a href="#org579cb9e">7.1. Settings Not Taking Effect</a></li>
-<li><a href="#org08a507f">7.2. Permission Denied Errors</a></li>
-<li><a href="#orgbae6921">7.3. Hooks Not Running</a></li>
+<li><a href="#orgcd9e815">7.1. Settings Not Taking Effect</a></li>
+<li><a href="#org9c84490">7.2. Permission Denied Errors</a></li>
+<li><a href="#orgdf8561b">7.3. Hooks Not Running</a></li>
 </ul>
 </li>
-<li><a href="#org3ffcee5">8. Related Configuration</a></li>
-<li><a href="#org24b64f8">9. Resources</a></li>
+<li><a href="#org9d8252e">8. Related Configuration</a></li>
+<li><a href="#org0fed853">9. Resources</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org9e50bdc" class="outline-2">
-<h2 id="org9e50bdc"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-org54a419b" class="outline-2">
+<h2 id="org54a419b"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Claude Code uses a hierarchical settings system with multiple configuration files. Settings are merged with the following precedence (highest to lowest):
@@ -91,8 +91,8 @@ This means local settings override shared project settings, which override user 
 </p>
 </div>
 
-<div id="outline-container-org737b2a7" class="outline-3">
-<h3 id="org737b2a7"><span class="section-number-3">1.1.</span> Settings Philosophy</h3>
+<div id="outline-container-org70dec45" class="outline-3">
+<h3 id="org70dec45"><span class="section-number-3">1.1.</span> Settings Philosophy</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li><b>Project settings</b>: Version-controlled, shared with team</li>
@@ -102,8 +102,8 @@ This means local settings override shared project settings, which override user 
 </div>
 </div>
 
-<div id="outline-container-org67efcfc" class="outline-3">
-<h3 id="org67efcfc"><span class="section-number-3">1.2.</span> Common Use Cases</h3>
+<div id="outline-container-org0364d88" class="outline-3">
+<h3 id="org0364d88"><span class="section-number-3">1.2.</span> Common Use Cases</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Restrict dangerous tools (project settings)</li>
@@ -115,16 +115,16 @@ This means local settings override shared project settings, which override user 
 </div>
 </div>
 
-<div id="outline-container-orgcc9e1df" class="outline-2">
-<h2 id="orgcc9e1df"><span class="section-number-2">2.</span> Project Settings (Shared)</h2>
+<div id="outline-container-orgd9d03f4" class="outline-2">
+<h2 id="orgd9d03f4"><span class="section-number-2">2.</span> Project Settings (Shared)</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 These settings are version-controlled and shared with the team. Configure project-wide policies, permissions, and environment variables here.
 </p>
 </div>
 
-<div id="outline-container-orge7dd29c" class="outline-3">
-<h3 id="orge7dd29c"><span class="section-number-3">2.1.</span> Core Configuration</h3>
+<div id="outline-container-org41a08e0" class="outline-3">
+<h3 id="org41a08e0"><span class="section-number-3">2.1.</span> Core Configuration</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
 <pre class="src src-json">{
@@ -153,12 +153,12 @@ These settings are version-controlled and shared with the team. Configure projec
 </div>
 </div>
 
-<div id="outline-container-org1db98c5" class="outline-3">
-<h3 id="org1db98c5"><span class="section-number-3">2.2.</span> Permissions Explained</h3>
+<div id="outline-container-org673042b" class="outline-3">
+<h3 id="org673042b"><span class="section-number-3">2.2.</span> Permissions Explained</h3>
 <div class="outline-text-3" id="text-2-2">
 </div>
-<div id="outline-container-orgcc63a7c" class="outline-4">
-<h4 id="orgcc63a7c"><span class="section-number-4">2.2.1.</span> Allow List</h4>
+<div id="outline-container-org3830bba" class="outline-4">
+<h4 id="org3830bba"><span class="section-number-4">2.2.1.</span> Allow List</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <p>
 The <code>allow</code> list explicitly permits specific tools or tool patterns:
@@ -179,14 +179,14 @@ The <code>allow</code> list explicitly permits specific tools or tool patterns:
 </div>
 </div>
 
-<div id="outline-container-orgb9f9b39" class="outline-4">
-<h4 id="orgb9f9b39"><span class="section-number-4">2.2.2.</span> Deny List</h4>
+<div id="outline-container-org30874a4" class="outline-4">
+<h4 id="org30874a4"><span class="section-number-4">2.2.2.</span> Deny List</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <p>
 The <code>deny</code> list blocks specific operations. Empty by default, but you might add:
 </p>
 
-<pre class="example" id="org4dc331c">
+<pre class="example" id="orgaf1d4a0">
 "deny": [
   "Bash(rm -rf:*)",
   "Bash(dd:*)",
@@ -200,8 +200,8 @@ This prevents destructive operations that could cause data loss.
 </div>
 </div>
 
-<div id="outline-container-org2f42909" class="outline-4">
-<h4 id="org2f42909"><span class="section-number-4">2.2.3.</span> Tool Names</h4>
+<div id="outline-container-orgdd9f5f4" class="outline-4">
+<h4 id="orgdd9f5f4"><span class="section-number-4">2.2.3.</span> Tool Names</h4>
 <div class="outline-text-4" id="text-2-2-3">
 <p>
 Common tools you can allow/deny:
@@ -220,14 +220,14 @@ Common tools you can allow/deny:
 </div>
 </div>
 
-<div id="outline-container-orgc011b4f" class="outline-3">
-<h3 id="orgc011b4f"><span class="section-number-3">2.3.</span> Environment Variables</h3>
+<div id="outline-container-org1494e8a" class="outline-3">
+<h3 id="org1494e8a"><span class="section-number-3">2.3.</span> Environment Variables</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Set project-specific environment variables available to all Claude Code sessions:
 </p>
 
-<pre class="example" id="org49e6fdf">
+<pre class="example" id="org66c04ec">
 "env": {
   "PROJECT_ROOT": "/path/to/project",
   "NODE_ENV": "development",
@@ -248,14 +248,14 @@ Set project-specific environment variables available to all Claude Code sessions
 </div>
 </div>
 
-<div id="outline-container-org2eb1121" class="outline-3">
-<h3 id="org2eb1121"><span class="section-number-3">2.4.</span> MCP Server Configuration</h3>
+<div id="outline-container-orgcbd789d" class="outline-3">
+<h3 id="orgcbd789d"><span class="section-number-3">2.4.</span> MCP Server Configuration</h3>
 <div class="outline-text-3" id="text-2-4">
 </div>
-<div id="outline-container-orgcf21067" class="outline-4">
-<h4 id="orgcf21067"><span class="section-number-4">2.4.1.</span> Enable All Project Servers</h4>
+<div id="outline-container-orgac813f8" class="outline-4">
+<h4 id="orgac813f8"><span class="section-number-4">2.4.1.</span> Enable All Project Servers</h4>
 <div class="outline-text-4" id="text-2-4-1">
-<pre class="example" id="org8d9fb4d">
+<pre class="example" id="orgd83cef4">
 "enableAllProjectMcpServers": true
 </pre>
 
@@ -265,10 +265,10 @@ When <code>true</code>, all servers defined in <code>.mcp.json</code> are automa
 </div>
 </div>
 
-<div id="outline-container-org6ab571d" class="outline-4">
-<h4 id="org6ab571d"><span class="section-number-4">2.4.2.</span> Selective Server Enablement</h4>
+<div id="outline-container-org4bc9002" class="outline-4">
+<h4 id="org4bc9002"><span class="section-number-4">2.4.2.</span> Selective Server Enablement</h4>
 <div class="outline-text-4" id="text-2-4-2">
-<pre class="example" id="org77ac2d5">
+<pre class="example" id="org27ab3f4">
 "enableAllProjectMcpServers": false,
 "enabledMcpjsonServers": [
   "emacs",
@@ -284,16 +284,16 @@ Explicitly list which MCP servers to enable from <code>.mcp.json</code>.
 </div>
 </div>
 
-<div id="outline-container-org825c7d3" class="outline-2">
-<h2 id="org825c7d3"><span class="section-number-2">3.</span> Local Settings (Personal)</h2>
+<div id="outline-container-org2ead250" class="outline-2">
+<h2 id="org2ead250"><span class="section-number-2">3.</span> Local Settings (Personal)</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 These settings are git-ignored and personal to each developer. Use for preferences, experimental features, and local tools.
 </p>
 </div>
 
-<div id="outline-container-orgea0e5b3" class="outline-3">
-<h3 id="orgea0e5b3"><span class="section-number-3">3.1.</span> Example Configuration</h3>
+<div id="outline-container-org68d980e" class="outline-3">
+<h3 id="org68d980e"><span class="section-number-3">3.1.</span> Example Configuration</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-json">{
@@ -305,14 +305,14 @@ These settings are git-ignored and personal to each developer. Use for preferenc
 </div>
 </div>
 
-<div id="outline-container-orgd96bb91" class="outline-3">
-<h3 id="orgd96bb91"><span class="section-number-3">3.2.</span> Common Local Settings</h3>
+<div id="outline-container-org7f1e37a" class="outline-3">
+<h3 id="org7f1e37a"><span class="section-number-3">3.2.</span> Common Local Settings</h3>
 <div class="outline-text-3" id="text-3-2">
 </div>
-<div id="outline-container-org44ee92a" class="outline-4">
-<h4 id="org44ee92a"><span class="section-number-4">3.2.1.</span> Model Selection</h4>
+<div id="outline-container-orgb88b307" class="outline-4">
+<h4 id="orgb88b307"><span class="section-number-4">3.2.1.</span> Model Selection</h4>
 <div class="outline-text-4" id="text-3-2-1">
-<pre class="example" id="orge0a6e08">
+<pre class="example" id="org93818bb">
 {
   "model": "sonnet"  // or "opus", "haiku"
 }
@@ -324,10 +324,10 @@ Override the default model for this project.
 </div>
 </div>
 
-<div id="outline-container-org6aaebfd" class="outline-4">
-<h4 id="org6aaebfd"><span class="section-number-4">3.2.2.</span> Thinking Mode</h4>
+<div id="outline-container-org32980ba" class="outline-4">
+<h4 id="org32980ba"><span class="section-number-4">3.2.2.</span> Thinking Mode</h4>
 <div class="outline-text-4" id="text-3-2-2">
-<pre class="example" id="org16ca916">
+<pre class="example" id="org0737563">
 {
   "alwaysThinkingEnabled": false
 }
@@ -339,10 +339,10 @@ Control whether Claude shows internal reasoning by default.
 </div>
 </div>
 
-<div id="outline-container-org0985877" class="outline-4">
-<h4 id="org0985877"><span class="section-number-4">3.2.3.</span> Notification Hooks</h4>
+<div id="outline-container-org480f639" class="outline-4">
+<h4 id="org480f639"><span class="section-number-4">3.2.3.</span> Notification Hooks</h4>
 <div class="outline-text-4" id="text-3-2-3">
-<pre class="example" id="org7c1f48c">
+<pre class="example" id="orge037d71">
 {
   "hooks": {
     "Notification": [
@@ -368,22 +368,22 @@ Run system notifications when Claude needs input (macOS example).
 </div>
 </div>
 
-<div id="outline-container-orgbcb41bf" class="outline-2">
-<h2 id="orgbcb41bf"><span class="section-number-2">4.</span> Advanced Configuration</h2>
+<div id="outline-container-org42b55d6" class="outline-2">
+<h2 id="org42b55d6"><span class="section-number-2">4.</span> Advanced Configuration</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org3d49d31" class="outline-3">
-<h3 id="org3d49d31"><span class="section-number-3">4.1.</span> Hooks System</h3>
+<div id="outline-container-orgd737165" class="outline-3">
+<h3 id="orgd737165"><span class="section-number-3">4.1.</span> Hooks System</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Hooks execute commands before/after tool usage, enabling powerful workflow automation.
 </p>
 </div>
 
-<div id="outline-container-org08e224b" class="outline-4">
-<h4 id="org08e224b"><span class="section-number-4">4.1.1.</span> Hook Structure</h4>
+<div id="outline-container-org06e0a08" class="outline-4">
+<h4 id="org06e0a08"><span class="section-number-4">4.1.1.</span> Hook Structure</h4>
 <div class="outline-text-4" id="text-4-1-1">
-<pre class="example" id="orgf893d85">
+<pre class="example" id="orge343e85">
 {
   "hooks": {
     "ToolName": [
@@ -405,10 +405,10 @@ Hooks execute commands before/after tool usage, enabling powerful workflow autom
 </div>
 </div>
 
-<div id="outline-container-orgf46e6e4" class="outline-4">
-<h4 id="orgf46e6e4"><span class="section-number-4">4.1.2.</span> Example: Git Status Before Commit</h4>
+<div id="outline-container-org6d703b5" class="outline-4">
+<h4 id="org6d703b5"><span class="section-number-4">4.1.2.</span> Example: Git Status Before Commit</h4>
 <div class="outline-text-4" id="text-4-1-2">
-<pre class="example" id="org67b3059">
+<pre class="example" id="org390ba6b">
 {
   "hooks": {
     "Bash": [
@@ -434,10 +434,10 @@ Shows git status before any commit command.
 </div>
 </div>
 
-<div id="outline-container-orge9c414a" class="outline-4">
-<h4 id="orge9c414a"><span class="section-number-4">4.1.3.</span> Example: Notification on Completion</h4>
+<div id="outline-container-org2957d98" class="outline-4">
+<h4 id="org2957d98"><span class="section-number-4">4.1.3.</span> Example: Notification on Completion</h4>
 <div class="outline-text-4" id="text-4-1-3">
-<pre class="example" id="org7e1fdd2">
+<pre class="example" id="org73b70a8">
 {
   "hooks": {
     "Bash": [
@@ -462,8 +462,8 @@ Desktop notification when tests finish.
 </div>
 </div>
 
-<div id="outline-container-orgf5e985e" class="outline-4">
-<h4 id="orgf5e985e"><span class="section-number-4">4.1.4.</span> Hook Parameters</h4>
+<div id="outline-container-orgf905f07" class="outline-4">
+<h4 id="orgf905f07"><span class="section-number-4">4.1.4.</span> Hook Parameters</h4>
 <div class="outline-text-4" id="text-4-1-4">
 <ul class="org-ul">
 <li><code>matcher</code> - Pattern to match (empty string matches all)</li>
@@ -476,14 +476,14 @@ Desktop notification when tests finish.
 </div>
 </div>
 
-<div id="outline-container-orge3d3a10" class="outline-3">
-<h3 id="orge3d3a10"><span class="section-number-3">4.2.</span> Sandbox Settings</h3>
+<div id="outline-container-orgf01a28c" class="outline-3">
+<h3 id="orgf01a28c"><span class="section-number-3">4.2.</span> Sandbox Settings</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 Control sandboxing behavior for added security.
 </p>
 
-<pre class="example" id="orgb71ba1b">
+<pre class="example" id="org9a0539c">
 {
   "sandbox": {
     "enabled": true,
@@ -500,14 +500,14 @@ Control sandboxing behavior for added security.
 </div>
 </div>
 
-<div id="outline-container-org03707cb" class="outline-3">
-<h3 id="org03707cb"><span class="section-number-3">4.3.</span> Custom Tool Permissions</h3>
+<div id="outline-container-org88e205b" class="outline-3">
+<h3 id="org88e205b"><span class="section-number-3">4.3.</span> Custom Tool Permissions</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 Fine-grained control over tool behavior.
 </p>
 
-<pre class="example" id="orgf954ac0">
+<pre class="example" id="org4f7e500">
 {
   "permissions": {
     "allow": [
@@ -531,18 +531,18 @@ Use path patterns for <code>Write</code> and command patterns for <code>Bash</co
 </div>
 </div>
 
-<div id="outline-container-org5041c23" class="outline-2">
-<h2 id="org5041c23"><span class="section-number-2">5.</span> Settings Hierarchy Example</h2>
+<div id="outline-container-org69e02e7" class="outline-2">
+<h2 id="org69e02e7"><span class="section-number-2">5.</span> Settings Hierarchy Example</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Understanding how settings merge:
 </p>
 </div>
 
-<div id="outline-container-orgb331b12" class="outline-3">
-<h3 id="orgb331b12"><span class="section-number-3">5.1.</span> User Settings (<code>~/.claude/settings.json</code>)</h3>
+<div id="outline-container-orge5f30d2" class="outline-3">
+<h3 id="orge5f30d2"><span class="section-number-3">5.1.</span> User Settings (<code>~/.claude/settings.json</code>)</h3>
 <div class="outline-text-3" id="text-5-1">
-<pre class="example" id="org57d398c">
+<pre class="example" id="orga7d7bc7">
 {
   "model": "sonnet",
   "alwaysThinkingEnabled": false,
@@ -554,10 +554,10 @@ Understanding how settings merge:
 </div>
 </div>
 
-<div id="outline-container-orgb28f1eb" class="outline-3">
-<h3 id="orgb28f1eb"><span class="section-number-3">5.2.</span> Project Settings (<code>.claude/settings.json</code>)</h3>
+<div id="outline-container-orgd8337b1" class="outline-3">
+<h3 id="orgd8337b1"><span class="section-number-3">5.2.</span> Project Settings (<code>.claude/settings.json</code>)</h3>
 <div class="outline-text-3" id="text-5-2">
-<pre class="example" id="org43d62eb">
+<pre class="example" id="org295dd05">
 {
   "permissions": {
     "allow": ["Read", "Write", "Bash(git:*)"]
@@ -570,10 +570,10 @@ Understanding how settings merge:
 </div>
 </div>
 
-<div id="outline-container-org81a2cf2" class="outline-3">
-<h3 id="org81a2cf2"><span class="section-number-3">5.3.</span> Local Settings (<code>.claude/settings.local.json</code>)</h3>
+<div id="outline-container-org1c76048" class="outline-3">
+<h3 id="org1c76048"><span class="section-number-3">5.3.</span> Local Settings (<code>.claude/settings.local.json</code>)</h3>
 <div class="outline-text-3" id="text-5-3">
-<pre class="example" id="org2153e1e">
+<pre class="example" id="org7232961">
 {
   "model": "opus",
   "hooks": {
@@ -584,14 +584,14 @@ Understanding how settings merge:
 </div>
 </div>
 
-<div id="outline-container-org7ed3cf5" class="outline-3">
-<h3 id="org7ed3cf5"><span class="section-number-3">5.4.</span> Effective Settings</h3>
+<div id="outline-container-org2ca6440" class="outline-3">
+<h3 id="org2ca6440"><span class="section-number-3">5.4.</span> Effective Settings</h3>
 <div class="outline-text-3" id="text-5-4">
 <p>
 After merging (local &gt; project &gt; user):
 </p>
 
-<pre class="example" id="orgb1ac1e3">
+<pre class="example" id="org87b37a1">
 {
   "model": "opus",  // from local (overrides user)
   "alwaysThinkingEnabled": false,  // from user
@@ -610,12 +610,12 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-org9643b9a" class="outline-2">
-<h2 id="org9643b9a"><span class="section-number-2">6.</span> Best Practices</h2>
+<div id="outline-container-org7cc2098" class="outline-2">
+<h2 id="org7cc2098"><span class="section-number-2">6.</span> Best Practices</h2>
 <div class="outline-text-2" id="text-6">
 </div>
-<div id="outline-container-org4d27da6" class="outline-3">
-<h3 id="org4d27da6"><span class="section-number-3">6.1.</span> Do's</h3>
+<div id="outline-container-org099519e" class="outline-3">
+<h3 id="org099519e"><span class="section-number-3">6.1.</span> Do's</h3>
 <div class="outline-text-3" id="text-6-1">
 <ul class="org-ul">
 <li><b>Version control</b> <code>.claude/settings.json</code> for team consistency</li>
@@ -627,8 +627,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-orga098ef3" class="outline-3">
-<h3 id="orga098ef3"><span class="section-number-3">6.2.</span> Don'ts</h3>
+<div id="outline-container-org1a62dd5" class="outline-3">
+<h3 id="org1a62dd5"><span class="section-number-3">6.2.</span> Don'ts</h3>
 <div class="outline-text-3" id="text-6-2">
 <ul class="org-ul">
 <li><b>Don't commit</b> <code>.claude/settings.local.json</code> (it's personal)</li>
@@ -640,8 +640,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-org6deb965" class="outline-3">
-<h3 id="org6deb965"><span class="section-number-3">6.3.</span> Security Considerations</h3>
+<div id="outline-container-org20c5260" class="outline-3">
+<h3 id="org20c5260"><span class="section-number-3">6.3.</span> Security Considerations</h3>
 <div class="outline-text-3" id="text-6-3">
 <ol class="org-ol">
 <li><b>Principle of least privilege</b>: Only allow tools that are needed</li>
@@ -654,12 +654,12 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-orge4c4a0d" class="outline-2">
-<h2 id="orge4c4a0d"><span class="section-number-2">7.</span> Troubleshooting</h2>
+<div id="outline-container-orgace9cdb" class="outline-2">
+<h2 id="orgace9cdb"><span class="section-number-2">7.</span> Troubleshooting</h2>
 <div class="outline-text-2" id="text-7">
 </div>
-<div id="outline-container-org579cb9e" class="outline-3">
-<h3 id="org579cb9e"><span class="section-number-3">7.1.</span> Settings Not Taking Effect</h3>
+<div id="outline-container-orgcd9e815" class="outline-3">
+<h3 id="orgcd9e815"><span class="section-number-3">7.1.</span> Settings Not Taking Effect</h3>
 <div class="outline-text-3" id="text-7-1">
 <ul class="org-ul">
 <li>Restart Claude Code after changing settings</li>
@@ -670,8 +670,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-org08a507f" class="outline-3">
-<h3 id="org08a507f"><span class="section-number-3">7.2.</span> Permission Denied Errors</h3>
+<div id="outline-container-org9c84490" class="outline-3">
+<h3 id="org9c84490"><span class="section-number-3">7.2.</span> Permission Denied Errors</h3>
 <div class="outline-text-3" id="text-7-2">
 <ul class="org-ul">
 <li>Check <code>permissions.allow</code> includes required tool</li>
@@ -682,8 +682,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-orgbae6921" class="outline-3">
-<h3 id="orgbae6921"><span class="section-number-3">7.3.</span> Hooks Not Running</h3>
+<div id="outline-container-orgdf8561b" class="outline-3">
+<h3 id="orgdf8561b"><span class="section-number-3">7.3.</span> Hooks Not Running</h3>
 <div class="outline-text-3" id="text-7-3">
 <ul class="org-ul">
 <li>Verify JSON syntax is correct</li>
@@ -696,8 +696,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-org3ffcee5" class="outline-2">
-<h2 id="org3ffcee5"><span class="section-number-2">8.</span> Related Configuration</h2>
+<div id="outline-container-org9d8252e" class="outline-2">
+<h2 id="org9d8252e"><span class="section-number-2">8.</span> Related Configuration</h2>
 <div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li><a href="02-commands.html">Slash Commands</a> - Custom commands can reference environment variables</li>
@@ -707,8 +707,8 @@ After merging (local &gt; project &gt; user):
 </div>
 </div>
 
-<div id="outline-container-org24b64f8" class="outline-2">
-<h2 id="org24b64f8"><span class="section-number-2">9.</span> Resources</h2>
+<div id="outline-container-org0fed853" class="outline-2">
+<h2 id="org0fed853"><span class="section-number-2">9.</span> Resources</h2>
 <div class="outline-text-2" id="text-9">
 <ul class="org-ul">
 <li><a href="https://code.anthropic.com/docs/settings">Official Settings Documentation</a></li>

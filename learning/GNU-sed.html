@@ -16,29 +16,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org86703c1">1. Introduction</a>
+<li><a href="#orgb7fc73d">1. Introduction</a>
 <ul>
-<li><a href="#org44ab813">1.1. Basic Usage</a></li>
+<li><a href="#org48ec0fe">1.1. Basic Usage</a></li>
 </ul>
 </li>
-<li><a href="#org7e92c39">2. In-place file editing</a>
+<li><a href="#org50244f9">2. In-place file editing</a>
 <ul>
-<li><a href="#org79eb46d">2.1. With backup</a></li>
-<li><a href="#orga509ffe">2.2. Without backup</a></li>
-<li><a href="#orgb20e419">2.3. Multiple files</a></li>
-<li><a href="#org63e211e">2.4. Prefix backup name</a></li>
-<li><a href="#orgd9624ec">2.5. Place backups in different directory</a></li>
-<li><a href="#org2f792a1">2.6. Cheatsheet and summary</a></li>
+<li><a href="#org4e961a2">2.1. With backup</a></li>
+<li><a href="#org4aff6c9">2.2. Without backup</a></li>
+<li><a href="#org2122979">2.3. Multiple files</a></li>
+<li><a href="#org01b2ce9">2.4. Prefix backup name</a></li>
+<li><a href="#org09709ac">2.5. Place backups in different directory</a></li>
+<li><a href="#org6f33da1">2.6. Cheatsheet and summary</a></li>
 </ul>
 </li>
-<li><a href="#orgb75150d">3. Selective editing</a>
+<li><a href="#org56695df">3. Selective editing</a>
 <ul>
-<li><a href="#org6e59df7">3.1. Conditional execution</a></li>
-<li><a href="#org66ebdd5">3.2. Delete command</a></li>
-<li><a href="#org74d3c29">3.3. Print command</a></li>
-<li><a href="#org516cc26">3.4. Quit commands</a></li>
-<li><a href="#org7397542">3.5. Line addressing</a></li>
-<li><a href="#org5a74131">3.6. Print only line number</a></li>
+<li><a href="#orgc2fc4f7">3.1. Conditional execution</a></li>
+<li><a href="#orge3131f4">3.2. Delete command</a></li>
+<li><a href="#org77154ec">3.3. Print command</a></li>
+<li><a href="#orge93cff5">3.4. Quit commands</a></li>
+<li><a href="#org1b00757">3.5. Line addressing</a></li>
+<li><a href="#org5781dd3">3.6. Print only line number</a></li>
 </ul>
 </li>
 </ul>
@@ -46,8 +46,8 @@
 </div>
 
 
-<div id="outline-container-org86703c1" class="outline-2">
-<h2 id="org86703c1"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-orgb7fc73d" class="outline-2">
+<h2 id="orgb7fc73d"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The command name <code>sed</code> is derived from stream editor. Here, stream
@@ -67,8 +67,8 @@ the command
 </p>
 </div>
 
-<div id="outline-container-org44ab813" class="outline-3">
-<h3 id="org44ab813"><span class="section-number-3">1.1.</span> Basic Usage</h3>
+<div id="outline-container-org48ec0fe" class="outline-3">
+<h3 id="org48ec0fe"><span class="section-number-3">1.1.</span> Basic Usage</h3>
 <div class="outline-text-3" id="text-1-1">
 <div class="org-src-container">
 <pre class="src src-shell"><span class="org-builtin">printf</span> <span class="org-string">'1,2,3,4\na,b,c,d\n'</span> | sed <span class="org-string">'s/,/-/g'</span>
@@ -78,12 +78,12 @@ the command
 </div>
 </div>
 
-<div id="outline-container-org7e92c39" class="outline-2">
-<h2 id="org7e92c39"><span class="section-number-2">2.</span> In-place file editing</h2>
+<div id="outline-container-org50244f9" class="outline-2">
+<h2 id="org50244f9"><span class="section-number-2">2.</span> In-place file editing</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org79eb46d" class="outline-3">
-<h3 id="org79eb46d"><span class="section-number-3">2.1.</span> With backup</h3>
+<div id="outline-container-org4e961a2" class="outline-3">
+<h3 id="org4e961a2"><span class="section-number-3">2.1.</span> With backup</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 When an extension is provided as an argument to -i option, the
@@ -100,8 +100,8 @@ extension given. For example, if the input file is <code>ip.txt</code> and
 </div>
 </div>
 
-<div id="outline-container-orga509ffe" class="outline-3">
-<h3 id="orga509ffe"><span class="section-number-3">2.2.</span> Without backup</h3>
+<div id="outline-container-org4aff6c9" class="outline-3">
+<h3 id="org4aff6c9"><span class="section-number-3">2.2.</span> Without backup</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Sometimes backups are not desirable. Using -i option on its own will
@@ -118,8 +118,8 @@ compare the differences with a <code>diff</code> program and then delete the bac
 </div>
 </div>
 
-<div id="outline-container-orgb20e419" class="outline-3">
-<h3 id="orgb20e419"><span class="section-number-3">2.3.</span> Multiple files</h3>
+<div id="outline-container-org2122979" class="outline-3">
+<h3 id="org2122979"><span class="section-number-3">2.3.</span> Multiple files</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Multiple input files are treated individually and the changes are
@@ -142,8 +142,8 @@ Using wildcard and globbing
 </div>
 </div>
 
-<div id="outline-container-org63e211e" class="outline-3">
-<h3 id="org63e211e"><span class="section-number-3">2.4.</span> Prefix backup name</h3>
+<div id="outline-container-org01b2ce9" class="outline-3">
+<h3 id="org01b2ce9"><span class="section-number-3">2.4.</span> Prefix backup name</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 A * character in the argumetn to -i option is special. It will get
@@ -159,8 +159,8 @@ combination that may be needed.
 </div>
 </div>
 
-<div id="outline-container-orgd9624ec" class="outline-3">
-<h3 id="orgd9624ec"><span class="section-number-3">2.5.</span> Place backups in different directory</h3>
+<div id="outline-container-org09709ac" class="outline-3">
+<h3 id="org09709ac"><span class="section-number-3">2.5.</span> Place backups in different directory</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 The <code>*</code> trick can also be used to place the backups in another directory
@@ -175,8 +175,8 @@ should already exist for this to work.
 </div>
 </div>
 
-<div id="outline-container-org2f792a1" class="outline-3">
-<h3 id="org2f792a1"><span class="section-number-3">2.6.</span> Cheatsheet and summary</h3>
+<div id="outline-container-org6f33da1" class="outline-3">
+<h3 id="org6f33da1"><span class="section-number-3">2.6.</span> Cheatsheet and summary</h3>
 <div class="outline-text-3" id="text-2-6">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -217,8 +217,8 @@ should already exist for this to work.
 </div>
 </div>
 
-<div id="outline-container-orgb75150d" class="outline-2">
-<h2 id="orgb75150d"><span class="section-number-2">3.</span> Selective editing</h2>
+<div id="outline-container-org56695df" class="outline-2">
+<h2 id="org56695df"><span class="section-number-2">3.</span> Selective editing</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 By default, sed acts on the entire input content. Many a times, you
@@ -235,8 +235,8 @@ as seen in the examples of previous chapters.
 </p>
 </div>
 
-<div id="outline-container-org6e59df7" class="outline-3">
-<h3 id="org6e59df7"><span class="section-number-3">3.1.</span> Conditional execution</h3>
+<div id="outline-container-orgc2fc4f7" class="outline-3">
+<h3 id="orgc2fc4f7"><span class="section-number-3">3.1.</span> Conditional execution</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 As seen earlier, the syntax for substitute command is
@@ -261,8 +261,8 @@ Use /REGEXP/FLAGS! to act upon lines other than the matching ones.
 </div>
 </div>
 
-<div id="outline-container-org66ebdd5" class="outline-3">
-<h3 id="org66ebdd5"><span class="section-number-3">3.2.</span> Delete command</h3>
+<div id="outline-container-orge3131f4" class="outline-3">
+<h3 id="orge3131f4"><span class="section-number-3">3.2.</span> Delete command</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 To delete the filtered lines, use the <code>d</code> command. Recall that all input
@@ -282,8 +282,8 @@ lines are printed by default.
 </div>
 </div>
 
-<div id="outline-container-org74d3c29" class="outline-3">
-<h3 id="org74d3c29"><span class="section-number-3">3.3.</span> Print command</h3>
+<div id="outline-container-org77154ec" class="outline-3">
+<h3 id="org77154ec"><span class="section-number-3">3.3.</span> Print command</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 To print the filtered lines, use the <code>p</code> command. But, recall that all
@@ -328,8 +328,8 @@ Using !p with -n option will be equivalent to using d command.
 </div>
 </div>
 
-<div id="outline-container-org516cc26" class="outline-3">
-<h3 id="org516cc26"><span class="section-number-3">3.4.</span> Quit commands</h3>
+<div id="outline-container-orge93cff5" class="outline-3">
+<h3 id="orge93cff5"><span class="section-number-3">3.4.</span> Quit commands</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Using q command wil exit sed immediately, without any further
@@ -374,8 +374,8 @@ the quit commands.
 </div>
 
 
-<div id="outline-container-org7397542" class="outline-3">
-<h3 id="org7397542"><span class="section-number-3">3.5.</span> Line addressing</h3>
+<div id="outline-container-org1b00757" class="outline-3">
+<h3 id="org1b00757"><span class="section-number-3">3.5.</span> Line addressing</h3>
 <div class="outline-text-3" id="text-3-5">
 <p>
 Line numbers can also be used as a filtering criteria.
@@ -433,8 +433,8 @@ Mimicking <code>head</code> command using line addressing and the <code>q</code>
 </div>
 </div>
 
-<div id="outline-container-org5a74131" class="outline-3">
-<h3 id="org5a74131"><span class="section-number-3">3.6.</span> Print only line number</h3>
+<div id="outline-container-org5781dd3" class="outline-3">
+<h3 id="org5781dd3"><span class="section-number-3">3.6.</span> Print only line number</h3>
 <div class="outline-text-3" id="text-3-6">
 <p>
 The = command will display the line numbers of matching lines.

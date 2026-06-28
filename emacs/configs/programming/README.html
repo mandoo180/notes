@@ -16,72 +16,72 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb785039">1. Overview</a></li>
-<li><a href="#org97b8aab">2. Module Structure</a>
+<li><a href="#org40d3411">1. Overview</a></li>
+<li><a href="#org93732cf">2. Module Structure</a>
 <ul>
-<li><a href="#org890ce08">2.1. File Organization</a></li>
-<li><a href="#org8190c9c">2.2. Load Order</a></li>
+<li><a href="#orga7b43fd">2.1. File Organization</a></li>
+<li><a href="#org62dcd04">2.2. Load Order</a></li>
 </ul>
 </li>
-<li><a href="#org41f3d04">3. What Each Module Provides</a>
+<li><a href="#org6fe91ef">3. What Each Module Provides</a>
 <ul>
-<li><a href="#orgdb28c62">3.1. 00-loader.org (Configuration Loader)</a>
+<li><a href="#org505c027">3.1. 00-loader.org (Configuration Loader)</a>
 <ul>
-<li><a href="#org266af61">3.1.1. Core Responsibilities</a></li>
-<li><a href="#orga8b8f26">3.1.2. Platform-Specific Features</a></li>
+<li><a href="#orgda875d9">3.1.1. Core Responsibilities</a></li>
+<li><a href="#org84d3ba3">3.1.2. Platform-Specific Features</a></li>
 </ul>
 </li>
-<li><a href="#org1030baa">3.2. 01-general.org (Common Programming Tools)</a>
+<li><a href="#org15537b1">3.2. 01-general.org (Common Programming Tools)</a>
 <ul>
-<li><a href="#org795e1e3">3.2.1. Categories</a></li>
-<li><a href="#orgdde2f48">3.2.2. Key Features</a></li>
+<li><a href="#org0eef0df">3.2.1. Categories</a></li>
+<li><a href="#org77c9ed6">3.2.2. Key Features</a></li>
 </ul>
 </li>
-<li><a href="#org541311a">3.3. 02-web.org (Web Development)</a>
+<li><a href="#org798b6dd">3.3. 02-web.org (Web Development)</a>
 <ul>
-<li><a href="#org11e9df8">3.3.1. Languages &amp; Frameworks</a></li>
-<li><a href="#org4fa2882">3.3.2. Tools</a></li>
-<li><a href="#org863834f">3.3.3. Smart Features</a></li>
+<li><a href="#org27b73f8">3.3.1. Languages &amp; Frameworks</a></li>
+<li><a href="#org90b86ec">3.3.2. Tools</a></li>
+<li><a href="#org892118d">3.3.3. Smart Features</a></li>
 </ul>
 </li>
-<li><a href="#org34acf9a">3.4. 03-python.org (Python Development)</a>
+<li><a href="#orgd1680e1">3.4. 03-python.org (Python Development)</a>
 <ul>
-<li><a href="#orge0c901f">3.4.1. Core Features</a></li>
-<li><a href="#org01c231d">3.4.2. Development Tools</a></li>
-<li><a href="#org4e5337a">3.4.3. Workflow</a></li>
+<li><a href="#org4fba830">3.4.1. Core Features</a></li>
+<li><a href="#orgaa3a7d5">3.4.2. Development Tools</a></li>
+<li><a href="#org62d6e99">3.4.3. Workflow</a></li>
 </ul>
 </li>
-<li><a href="#orgf9f5d8b">3.5. 04-ruby.org (Ruby Development)</a>
+<li><a href="#org3802c66">3.5. 04-ruby.org (Ruby Development)</a>
 <ul>
-<li><a href="#org2edf7ab">3.5.1. Ruby Language Support</a></li>
-<li><a href="#orgf112d41">3.5.2. Testing</a></li>
+<li><a href="#org697a2d3">3.5.1. Ruby Language Support</a></li>
+<li><a href="#orgebd4ece">3.5.2. Testing</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgccd1e97">4. Adding New Languages</a>
+<li><a href="#org2ba7a5d">4. Adding New Languages</a>
 <ul>
-<li><a href="#org56aedb0">4.1. 1. Create Module File</a></li>
-<li><a href="#org5fa0996">4.2. 2. Update Loader</a></li>
-<li><a href="#org78f9ec0">4.3. 3. Update Parent Index</a></li>
-<li><a href="#org664b087">4.4. 4. Update This README</a></li>
+<li><a href="#orge862b4d">4.1. 1. Create Module File</a></li>
+<li><a href="#orge297d0e">4.2. 2. Update Loader</a></li>
+<li><a href="#orgbe68c62">4.3. 3. Update Parent Index</a></li>
+<li><a href="#orga24a08b">4.4. 4. Update This README</a></li>
 </ul>
 </li>
-<li><a href="#org8e7dd24">5. Tangling</a>
+<li><a href="#org3aa754d">5. Tangling</a>
 <ul>
-<li><a href="#org8a1eab3">5.1. Tangle All Programming Configs</a></li>
-<li><a href="#org970459a">5.2. Tangle Individual Module</a></li>
+<li><a href="#orgf5391d7">5.1. Tangle All Programming Configs</a></li>
+<li><a href="#org79ed711">5.2. Tangle Individual Module</a></li>
 </ul>
 </li>
-<li><a href="#org56ed268">6. HTML Export</a></li>
-<li><a href="#org474bf94">7. File Sizes</a></li>
-<li><a href="#org8d6827d">8. Benefits of This Structure</a></li>
+<li><a href="#orgddc3cfc">6. HTML Export</a></li>
+<li><a href="#org0b09c8c">7. File Sizes</a></li>
+<li><a href="#org59a9c6e">8. Benefits of This Structure</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-orgb785039" class="outline-2">
-<h2 id="orgb785039"><span class="section-number-2">1.</span> Overview</h2>
+<div id="outline-container-org40d3411" class="outline-2">
+<h2 id="org40d3411"><span class="section-number-2">1.</span> Overview</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This directory contains programming language-specific configuration modules, organized by language and functionality.
@@ -89,12 +89,12 @@ This directory contains programming language-specific configuration modules, org
 </div>
 </div>
 
-<div id="outline-container-org97b8aab" class="outline-2">
-<h2 id="org97b8aab"><span class="section-number-2">2.</span> Module Structure</h2>
+<div id="outline-container-org93732cf" class="outline-2">
+<h2 id="org93732cf"><span class="section-number-2">2.</span> Module Structure</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org890ce08" class="outline-3">
-<h3 id="org890ce08"><span class="section-number-3">2.1.</span> File Organization</h3>
+<div id="outline-container-orga7b43fd" class="outline-3">
+<h3 id="orga7b43fd"><span class="section-number-3">2.1.</span> File Organization</h3>
 <div class="outline-text-3" id="text-2-1">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -156,8 +156,8 @@ This directory contains programming language-specific configuration modules, org
 </div>
 </div>
 
-<div id="outline-container-org8190c9c" class="outline-3">
-<h3 id="org8190c9c"><span class="section-number-3">2.2.</span> Load Order</h3>
+<div id="outline-container-org62dcd04" class="outline-3">
+<h3 id="org62dcd04"><span class="section-number-3">2.2.</span> Load Order</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 The loader (<code>00-loader.org</code>) loads modules in this order:
@@ -177,16 +177,16 @@ Platform-specific tools (Clojure, SQL, tree-sitter) are loaded conditionally by 
 </div>
 </div>
 
-<div id="outline-container-org41f3d04" class="outline-2">
-<h2 id="org41f3d04"><span class="section-number-2">3.</span> What Each Module Provides</h2>
+<div id="outline-container-org6fe91ef" class="outline-2">
+<h2 id="org6fe91ef"><span class="section-number-2">3.</span> What Each Module Provides</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgdb28c62" class="outline-3">
-<h3 id="orgdb28c62"><span class="section-number-3">3.1.</span> 00-loader.org (Configuration Loader)</h3>
+<div id="outline-container-org505c027" class="outline-3">
+<h3 id="org505c027"><span class="section-number-3">3.1.</span> 00-loader.org (Configuration Loader)</h3>
 <div class="outline-text-3" id="text-3-1">
 </div>
-<div id="outline-container-org266af61" class="outline-4">
-<h4 id="org266af61"><span class="section-number-4">3.1.1.</span> Core Responsibilities</h4>
+<div id="outline-container-orgda875d9" class="outline-4">
+<h4 id="orgda875d9"><span class="section-number-4">3.1.1.</span> Core Responsibilities</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <ul class="org-ul">
 <li>Loads all language-specific modules</li>
@@ -198,8 +198,8 @@ Platform-specific tools (Clojure, SQL, tree-sitter) are loaded conditionally by 
 </div>
 </div>
 
-<div id="outline-container-orga8b8f26" class="outline-4">
-<h4 id="orga8b8f26"><span class="section-number-4">3.1.2.</span> Platform-Specific Features</h4>
+<div id="outline-container-org84d3ba3" class="outline-4">
+<h4 id="org84d3ba3"><span class="section-number-4">3.1.2.</span> Platform-Specific Features</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <p>
 Only loaded on non-Windows systems:
@@ -213,12 +213,12 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org1030baa" class="outline-3">
-<h3 id="org1030baa"><span class="section-number-3">3.2.</span> 01-general.org (Common Programming Tools)</h3>
+<div id="outline-container-org15537b1" class="outline-3">
+<h3 id="org15537b1"><span class="section-number-3">3.2.</span> 01-general.org (Common Programming Tools)</h3>
 <div class="outline-text-3" id="text-3-2">
 </div>
-<div id="outline-container-org795e1e3" class="outline-4">
-<h4 id="org795e1e3"><span class="section-number-4">3.2.1.</span> Categories</h4>
+<div id="outline-container-org0eef0df" class="outline-4">
+<h4 id="org0eef0df"><span class="section-number-4">3.2.1.</span> Categories</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <ul class="org-ul">
 <li><b>Completion</b>: corfu, corfu-candidate-overlay</li>
@@ -233,8 +233,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-orgdde2f48" class="outline-4">
-<h4 id="orgdde2f48"><span class="section-number-4">3.2.2.</span> Key Features</h4>
+<div id="outline-container-org77c9ed6" class="outline-4">
+<h4 id="org77c9ed6"><span class="section-number-4">3.2.2.</span> Key Features</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <ul class="org-ul">
 <li>Universal completion interface</li>
@@ -247,12 +247,12 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org541311a" class="outline-3">
-<h3 id="org541311a"><span class="section-number-3">3.3.</span> 02-web.org (Web Development)</h3>
+<div id="outline-container-org798b6dd" class="outline-3">
+<h3 id="org798b6dd"><span class="section-number-3">3.3.</span> 02-web.org (Web Development)</h3>
 <div class="outline-text-3" id="text-3-3">
 </div>
-<div id="outline-container-org11e9df8" class="outline-4">
-<h4 id="org11e9df8"><span class="section-number-4">3.3.1.</span> Languages &amp; Frameworks</h4>
+<div id="outline-container-org27b73f8" class="outline-4">
+<h4 id="org27b73f8"><span class="section-number-4">3.3.1.</span> Languages &amp; Frameworks</h4>
 <div class="outline-text-4" id="text-3-3-1">
 <ul class="org-ul">
 <li>HTML (with smart mode selection)</li>
@@ -265,8 +265,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org4fa2882" class="outline-4">
-<h4 id="org4fa2882"><span class="section-number-4">3.3.2.</span> Tools</h4>
+<div id="outline-container-org90b86ec" class="outline-4">
+<h4 id="org90b86ec"><span class="section-number-4">3.3.2.</span> Tools</h4>
 <div class="outline-text-4" id="text-3-3-2">
 <ul class="org-ul">
 <li><b>web-mode</b>: Unified editor for web templates</li>
@@ -279,8 +279,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org863834f" class="outline-4">
-<h4 id="org863834f"><span class="section-number-4">3.3.3.</span> Smart Features</h4>
+<div id="outline-container-org892118d" class="outline-4">
+<h4 id="org892118d"><span class="section-number-4">3.3.3.</span> Smart Features</h4>
 <div class="outline-text-4" id="text-3-3-3">
 <ul class="org-ul">
 <li>Auto mode selection based on file size</li>
@@ -292,12 +292,12 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org34acf9a" class="outline-3">
-<h3 id="org34acf9a"><span class="section-number-3">3.4.</span> 03-python.org (Python Development)</h3>
+<div id="outline-container-orgd1680e1" class="outline-3">
+<h3 id="orgd1680e1"><span class="section-number-3">3.4.</span> 03-python.org (Python Development)</h3>
 <div class="outline-text-3" id="text-3-4">
 </div>
-<div id="outline-container-orge0c901f" class="outline-4">
-<h4 id="orge0c901f"><span class="section-number-4">3.4.1.</span> Core Features</h4>
+<div id="outline-container-org4fba830" class="outline-4">
+<h4 id="org4fba830"><span class="section-number-4">3.4.1.</span> Core Features</h4>
 <div class="outline-text-4" id="text-3-4-1">
 <ul class="org-ul">
 <li>python-mode with tree-sitter</li>
@@ -309,8 +309,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org01c231d" class="outline-4">
-<h4 id="org01c231d"><span class="section-number-4">3.4.2.</span> Development Tools</h4>
+<div id="outline-container-orgaa3a7d5" class="outline-4">
+<h4 id="orgaa3a7d5"><span class="section-number-4">3.4.2.</span> Development Tools</h4>
 <div class="outline-text-4" id="text-3-4-2">
 <ul class="org-ul">
 <li>LSP support (pyright/pylsp)</li>
@@ -321,8 +321,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-org4e5337a" class="outline-4">
-<h4 id="org4e5337a"><span class="section-number-4">3.4.3.</span> Workflow</h4>
+<div id="outline-container-org62d6e99" class="outline-4">
+<h4 id="org62d6e99"><span class="section-number-4">3.4.3.</span> Workflow</h4>
 <div class="outline-text-4" id="text-3-4-3">
 <ul class="org-ul">
 <li>Automatic venv detection</li>
@@ -334,12 +334,12 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-orgf9f5d8b" class="outline-3">
-<h3 id="orgf9f5d8b"><span class="section-number-3">3.5.</span> 04-ruby.org (Ruby Development)</h3>
+<div id="outline-container-org3802c66" class="outline-3">
+<h3 id="org3802c66"><span class="section-number-3">3.5.</span> 04-ruby.org (Ruby Development)</h3>
 <div class="outline-text-3" id="text-3-5">
 </div>
-<div id="outline-container-org2edf7ab" class="outline-4">
-<h4 id="org2edf7ab"><span class="section-number-4">3.5.1.</span> Ruby Language Support</h4>
+<div id="outline-container-org697a2d3" class="outline-4">
+<h4 id="org697a2d3"><span class="section-number-4">3.5.1.</span> Ruby Language Support</h4>
 <div class="outline-text-4" id="text-3-5-1">
 <ul class="org-ul">
 <li>Enhanced ruby-mode</li>
@@ -360,8 +360,8 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-orgf112d41" class="outline-4">
-<h4 id="orgf112d41"><span class="section-number-4">3.5.2.</span> Testing</h4>
+<div id="outline-container-orgebd4ece" class="outline-4">
+<h4 id="orgebd4ece"><span class="section-number-4">3.5.2.</span> Testing</h4>
 <div class="outline-text-4" id="text-3-5-2">
 <ul class="org-ul">
 <li>RSpec mode</li>
@@ -373,16 +373,16 @@ Only loaded on non-Windows systems:
 </div>
 </div>
 
-<div id="outline-container-orgccd1e97" class="outline-2">
-<h2 id="orgccd1e97"><span class="section-number-2">4.</span> Adding New Languages</h2>
+<div id="outline-container-org2ba7a5d" class="outline-2">
+<h2 id="org2ba7a5d"><span class="section-number-2">4.</span> Adding New Languages</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 To add support for a new language:
 </p>
 </div>
 
-<div id="outline-container-org56aedb0" class="outline-3">
-<h3 id="org56aedb0"><span class="section-number-3">4.1.</span> 1. Create Module File</h3>
+<div id="outline-container-orge862b4d" class="outline-3">
+<h3 id="orge862b4d"><span class="section-number-3">4.1.</span> 1. Create Module File</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Create <code>0X-language.org</code> in this directory:
@@ -411,8 +411,8 @@ Configuration for Language Name development.
 </div>
 </div>
 
-<div id="outline-container-org5fa0996" class="outline-3">
-<h3 id="org5fa0996"><span class="section-number-3">4.2.</span> 2. Update Loader</h3>
+<div id="outline-container-orge297d0e" class="outline-3">
+<h3 id="orge297d0e"><span class="section-number-3">4.2.</span> 2. Update Loader</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 Add to <code>00-loader.org</code>:
@@ -427,8 +427,8 @@ Add to <code>00-loader.org</code>:
 </div>
 </div>
 
-<div id="outline-container-org78f9ec0" class="outline-3">
-<h3 id="org78f9ec0"><span class="section-number-3">4.3.</span> 3. Update Parent Index</h3>
+<div id="outline-container-orgbe68c62" class="outline-3">
+<h3 id="orgbe68c62"><span class="section-number-3">4.3.</span> 3. Update Parent Index</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 Add to <code>../09-programming.org</code>:
@@ -442,8 +442,8 @@ Add to <code>../09-programming.org</code>:
 </div>
 </div>
 
-<div id="outline-container-org664b087" class="outline-3">
-<h3 id="org664b087"><span class="section-number-3">4.4.</span> 4. Update This README</h3>
+<div id="outline-container-orga24a08b" class="outline-3">
+<h3 id="orga24a08b"><span class="section-number-3">4.4.</span> 4. Update This README</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 Add entry to the module table and description section.
@@ -452,12 +452,12 @@ Add entry to the module table and description section.
 </div>
 </div>
 
-<div id="outline-container-org8e7dd24" class="outline-2">
-<h2 id="org8e7dd24"><span class="section-number-2">5.</span> Tangling</h2>
+<div id="outline-container-org3aa754d" class="outline-2">
+<h2 id="org3aa754d"><span class="section-number-2">5.</span> Tangling</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org8a1eab3" class="outline-3">
-<h3 id="org8a1eab3"><span class="section-number-3">5.1.</span> Tangle All Programming Configs</h3>
+<div id="outline-container-orgf5391d7" class="outline-3">
+<h3 id="orgf5391d7"><span class="section-number-3">5.1.</span> Tangle All Programming Configs</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 From repository root:
@@ -483,8 +483,8 @@ Or use the global tangle script:
 </div>
 </div>
 
-<div id="outline-container-org970459a" class="outline-3">
-<h3 id="org970459a"><span class="section-number-3">5.2.</span> Tangle Individual Module</h3>
+<div id="outline-container-org79ed711" class="outline-3">
+<h3 id="org79ed711"><span class="section-number-3">5.2.</span> Tangle Individual Module</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 Open the module file and run:
@@ -497,8 +497,8 @@ Open the module file and run:
 </div>
 </div>
 
-<div id="outline-container-org56ed268" class="outline-2">
-<h2 id="org56ed268"><span class="section-number-2">6.</span> HTML Export</h2>
+<div id="outline-container-orgddc3cfc" class="outline-2">
+<h2 id="orgddc3cfc"><span class="section-number-2">6.</span> HTML Export</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 The parent file <code>../09-programming.org</code> uses <code>#+INCLUDE</code> to combine all modules for export.
@@ -514,8 +514,8 @@ From repository root:
 </div>
 </div>
 
-<div id="outline-container-org474bf94" class="outline-2">
-<h2 id="org474bf94"><span class="section-number-2">7.</span> File Sizes</h2>
+<div id="outline-container-org0b09c8c" class="outline-2">
+<h2 id="org0b09c8c"><span class="section-number-2">7.</span> File Sizes</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Current module sizes:
@@ -570,8 +570,8 @@ Current module sizes:
 </div>
 </div>
 
-<div id="outline-container-org8d6827d" class="outline-2">
-<h2 id="org8d6827d"><span class="section-number-2">8.</span> Benefits of This Structure</h2>
+<div id="outline-container-org59a9c6e" class="outline-2">
+<h2 id="org59a9c6e"><span class="section-number-2">8.</span> Benefits of This Structure</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 ✅ <b><b>Language Isolation</b></b> - Each language in its own file

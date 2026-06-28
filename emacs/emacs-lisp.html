@@ -16,132 +16,132 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb2d7c64">1. Introduction</a></li>
-<li><a href="#org0bdb566">2. Basic Syntax and Evaluation</a>
+<li><a href="#org74075de">1. Introduction</a></li>
+<li><a href="#org89513aa">2. Basic Syntax and Evaluation</a>
 <ul>
-<li><a href="#org1d809b6">2.1. S-expressions (Symbolic Expressions)</a></li>
-<li><a href="#org58cbed6">2.2. Variables</a></li>
+<li><a href="#orgb77563d">2.1. S-expressions (Symbolic Expressions)</a></li>
+<li><a href="#org3165644">2.2. Variables</a></li>
 </ul>
 </li>
-<li><a href="#orgc8838c5">3. Control Flow</a>
+<li><a href="#orgfd81099">3. Control Flow</a>
 <ul>
-<li><a href="#org7564196">3.1. Conditionals</a>
+<li><a href="#org8d1a8b6">3.1. Conditionals</a>
 <ul>
-<li><a href="#org3167132">3.1.1. if/else</a></li>
-<li><a href="#org3791282">3.1.2. when and unless</a></li>
-<li><a href="#org2f37011">3.1.3. cond (switch/case equivalent)</a></li>
-<li><a href="#orgd4b4e51">3.1.4. pcase (pattern matching)</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#orgfbad8e7">4. Loops and Iteration</a>
-<ul>
-<li><a href="#org5926132">4.1. while loop</a></li>
-<li><a href="#org3bf71c6">4.2. dotimes (for loop with counter)</a></li>
-<li><a href="#orgfb378d5">4.3. dolist (foreach loop)</a></li>
-<li><a href="#org066db37">4.4. cl-loop (powerful iteration macro)</a></li>
-<li><a href="#org3b669c3">4.5. mapcar (map/transform)</a></li>
-<li><a href="#org5fc39fb">4.6. seq-filter (filter)</a></li>
-</ul>
-</li>
-<li><a href="#org0f7c9df">5. Recursion</a>
-<ul>
-<li><a href="#org9a0d5f0">5.1. Understanding Tail-Call Optimization</a></li>
-<li><a href="#org7186f0d">5.2. Simple Recursion</a></li>
-<li><a href="#org3d141f0">5.3. Tail Recursion with Named let</a></li>
-<li><a href="#orgb56d983">5.4. List Recursion</a></li>
-<li><a href="#orgd51f2e9">5.5. Tree Recursion</a></li>
-</ul>
-</li>
-<li><a href="#org64f848f">6. Functions</a>
-<ul>
-<li><a href="#org6fd274f">6.1. Defining Functions</a></li>
-<li><a href="#org1ba6a94">6.2. Lambda Functions (Anonymous Functions)</a></li>
-<li><a href="#org52e5869">6.3. Interactive Functions (Commands)</a></li>
-</ul>
-</li>
-<li><a href="#org91a2948">7. Data Structures</a>
-<ul>
-<li><a href="#orge7fea6d">7.1. Lists</a></li>
-<li><a href="#org11a9e0e">7.2. Association Lists (alists)</a></li>
-<li><a href="#orgc55945b">7.3. Hash Tables</a></li>
-<li><a href="#org2b6aa93">7.4. Vectors (Arrays)</a></li>
-</ul>
-</li>
-<li><a href="#org6912513">8. String Operations</a></li>
-<li><a href="#org4c83edf">9. Practical Emacs Functions</a>
-<ul>
-<li><a href="#org75e97a5">9.1. Buffer and File Manipulation</a>
-<ul>
-<li><a href="#orgab430ed">9.1.1. Quick File Opening</a></li>
-<li><a href="#org427152a">9.1.2. Duplicate Current Line</a></li>
-<li><a href="#org901cea1">9.1.3. Move Line Up/Down</a></li>
-</ul>
-</li>
-<li><a href="#org158b087">9.2. Text Processing</a>
-<ul>
-<li><a href="#org91f3bbe">9.2.1. Sort Lines by Length</a></li>
-<li><a href="#org004510c">9.2.2. Insert UUID</a></li>
-<li><a href="#org51c2bbc">9.2.3. Count Words in Region</a></li>
-</ul>
-</li>
-<li><a href="#org7f06f12">9.3. Window and Buffer Management</a>
-<ul>
-<li><a href="#orgbcfa9da">9.3.1. Split Window and Move to It</a></li>
-<li><a href="#orgdbd91c9">9.3.2. Kill Other Buffers</a></li>
-<li><a href="#org17fa245">9.3.3. Toggle Between Most Recent Buffers</a></li>
-</ul>
-</li>
-<li><a href="#org9ba0174">9.4. Search and Navigation</a>
-<ul>
-<li><a href="#org6ab255a">9.4.1. Search in Project</a></li>
-<li><a href="#org736dab0">9.4.2. Jump to Previous/Next Blank Line</a></li>
-</ul>
-</li>
-<li><a href="#org433a79c">9.5. Development Helpers</a>
-<ul>
-<li><a href="#orgf884b3a">9.5.1. Insert Current Timestamp</a></li>
-<li><a href="#orgc46a8fc">9.5.2. Comment or Uncomment Region with Repeat</a></li>
-<li><a href="#org5dd1042">9.5.3. Open URL at Point</a></li>
-</ul>
-</li>
-<li><a href="#org1eb182d">9.6. Automation and Workflow</a>
-<ul>
-<li><a href="#org8155ead">9.6.1. Auto-Insert File Headers</a></li>
-<li><a href="#orgd7a6e13">9.6.2. Quick Scratch Buffer</a></li>
-</ul>
-</li>
-<li><a href="#org07c348c">9.7. Advanced: Macros and Code Generation</a>
-<ul>
-<li><a href="#org5b32975">9.7.1. Create Getters and Setters</a></li>
+<li><a href="#org04b38af">3.1.1. if/else</a></li>
+<li><a href="#orgec075f8">3.1.2. when and unless</a></li>
+<li><a href="#org9eca35e">3.1.3. cond (switch/case equivalent)</a></li>
+<li><a href="#orgaf9eec8">3.1.4. pcase (pattern matching)</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org2075afa">10. Error Handling</a></li>
-<li><a href="#orgd798c4d">11. Common Pitfalls for New Users</a>
+<li><a href="#org52db73a">4. Loops and Iteration</a>
 <ul>
-<li><a href="#orged892a1">11.1. 1. nil vs '()</a></li>
-<li><a href="#org309cf73">11.2. 2. t vs non-nil</a></li>
-<li><a href="#orgc75bf42">11.3. 3. setq vs setf vs let</a></li>
-<li><a href="#orgbd3ce4e">11.4. 4. Quote vs Backquote</a></li>
+<li><a href="#orgf9828e0">4.1. while loop</a></li>
+<li><a href="#org6e05da0">4.2. dotimes (for loop with counter)</a></li>
+<li><a href="#org8971aec">4.3. dolist (foreach loop)</a></li>
+<li><a href="#org27e4842">4.4. cl-loop (powerful iteration macro)</a></li>
+<li><a href="#orgacfc46f">4.5. mapcar (map/transform)</a></li>
+<li><a href="#orgda2055b">4.6. seq-filter (filter)</a></li>
 </ul>
 </li>
-<li><a href="#org779a782">12. Resources and Next Steps</a>
+<li><a href="#orgeaa3fd4">5. Recursion</a>
 <ul>
-<li><a href="#org30905b9">12.1. Learning More</a></li>
-<li><a href="#orga09c0eb">12.2. Practice Exercises</a></li>
-<li><a href="#org1e33026">12.3. Common Libraries</a></li>
+<li><a href="#orgb8354c6">5.1. Understanding Tail-Call Optimization</a></li>
+<li><a href="#org096e56a">5.2. Simple Recursion</a></li>
+<li><a href="#org127ec89">5.3. Tail Recursion with Named let</a></li>
+<li><a href="#org42accb2">5.4. List Recursion</a></li>
+<li><a href="#org652e43f">5.5. Tree Recursion</a></li>
 </ul>
 </li>
-<li><a href="#org23729e3">13. Conclusion</a></li>
+<li><a href="#orgbae9e24">6. Functions</a>
+<ul>
+<li><a href="#org0038934">6.1. Defining Functions</a></li>
+<li><a href="#org36b6bf2">6.2. Lambda Functions (Anonymous Functions)</a></li>
+<li><a href="#orgb89938d">6.3. Interactive Functions (Commands)</a></li>
+</ul>
+</li>
+<li><a href="#org121d969">7. Data Structures</a>
+<ul>
+<li><a href="#org8569bc5">7.1. Lists</a></li>
+<li><a href="#orgea708f1">7.2. Association Lists (alists)</a></li>
+<li><a href="#org88fc36a">7.3. Hash Tables</a></li>
+<li><a href="#orgba164b3">7.4. Vectors (Arrays)</a></li>
+</ul>
+</li>
+<li><a href="#org43342c3">8. String Operations</a></li>
+<li><a href="#orgc8f7a93">9. Practical Emacs Functions</a>
+<ul>
+<li><a href="#org5865f9a">9.1. Buffer and File Manipulation</a>
+<ul>
+<li><a href="#orgaa8f790">9.1.1. Quick File Opening</a></li>
+<li><a href="#org11ee1ac">9.1.2. Duplicate Current Line</a></li>
+<li><a href="#orgf7d7084">9.1.3. Move Line Up/Down</a></li>
+</ul>
+</li>
+<li><a href="#org5f01250">9.2. Text Processing</a>
+<ul>
+<li><a href="#orgcc0ab08">9.2.1. Sort Lines by Length</a></li>
+<li><a href="#org99f0e49">9.2.2. Insert UUID</a></li>
+<li><a href="#orgd640542">9.2.3. Count Words in Region</a></li>
+</ul>
+</li>
+<li><a href="#org518a22e">9.3. Window and Buffer Management</a>
+<ul>
+<li><a href="#org0a04362">9.3.1. Split Window and Move to It</a></li>
+<li><a href="#orgfca7124">9.3.2. Kill Other Buffers</a></li>
+<li><a href="#orgfa24b70">9.3.3. Toggle Between Most Recent Buffers</a></li>
+</ul>
+</li>
+<li><a href="#orge60ac1d">9.4. Search and Navigation</a>
+<ul>
+<li><a href="#orgfae07e0">9.4.1. Search in Project</a></li>
+<li><a href="#orgd6491e9">9.4.2. Jump to Previous/Next Blank Line</a></li>
+</ul>
+</li>
+<li><a href="#orgea9137c">9.5. Development Helpers</a>
+<ul>
+<li><a href="#org5df037e">9.5.1. Insert Current Timestamp</a></li>
+<li><a href="#orgcc20252">9.5.2. Comment or Uncomment Region with Repeat</a></li>
+<li><a href="#org1fe41ba">9.5.3. Open URL at Point</a></li>
+</ul>
+</li>
+<li><a href="#org466af2f">9.6. Automation and Workflow</a>
+<ul>
+<li><a href="#orge3500d5">9.6.1. Auto-Insert File Headers</a></li>
+<li><a href="#org9a946fe">9.6.2. Quick Scratch Buffer</a></li>
+</ul>
+</li>
+<li><a href="#orgcaad645">9.7. Advanced: Macros and Code Generation</a>
+<ul>
+<li><a href="#org8e5faf5">9.7.1. Create Getters and Setters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orga352d9a">10. Error Handling</a></li>
+<li><a href="#org57fad6b">11. Common Pitfalls for New Users</a>
+<ul>
+<li><a href="#orga83824a">11.1. 1. nil vs '()</a></li>
+<li><a href="#org3acfcc7">11.2. 2. t vs non-nil</a></li>
+<li><a href="#org9ff9348">11.3. 3. setq vs setf vs let</a></li>
+<li><a href="#org56eb79a">11.4. 4. Quote vs Backquote</a></li>
+</ul>
+</li>
+<li><a href="#orgca42ca7">12. Resources and Next Steps</a>
+<ul>
+<li><a href="#orgd41bd65">12.1. Learning More</a></li>
+<li><a href="#org5eef32b">12.2. Practice Exercises</a></li>
+<li><a href="#org8bd8c54">12.3. Common Libraries</a></li>
+</ul>
+</li>
+<li><a href="#org39ab71a">13. Conclusion</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-orgb2d7c64" class="outline-2">
-<h2 id="orgb2d7c64"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-org74075de" class="outline-2">
+<h2 id="org74075de"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 If you're coming from Python, JavaScript, Java, or similar languages, Emacs Lisp (Elisp) might look unfamiliar with its parentheses-heavy syntax. But the concepts are the same. This guide will help you map what you already know to Elisp idioms.
@@ -153,12 +153,12 @@ Emacs Lisp is a dialect of Lisp that powers Emacs. It's dynamically typed, has f
 </div>
 </div>
 
-<div id="outline-container-org0bdb566" class="outline-2">
-<h2 id="org0bdb566"><span class="section-number-2">2.</span> Basic Syntax and Evaluation</h2>
+<div id="outline-container-org89513aa" class="outline-2">
+<h2 id="org89513aa"><span class="section-number-2">2.</span> Basic Syntax and Evaluation</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org1d809b6" class="outline-3">
-<h3 id="org1d809b6"><span class="section-number-3">2.1.</span> S-expressions (Symbolic Expressions)</h3>
+<div id="outline-container-orgb77563d" class="outline-3">
+<h3 id="orgb77563d"><span class="section-number-3">2.1.</span> S-expressions (Symbolic Expressions)</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 In Lisp, code and data share the same structure: lists enclosed in parentheses.
@@ -181,8 +181,8 @@ The first element in a list is the function, followed by its arguments. This is 
 </div>
 </div>
 
-<div id="outline-container-org58cbed6" class="outline-3">
-<h3 id="org58cbed6"><span class="section-number-3">2.2.</span> Variables</h3>
+<div id="outline-container-org3165644" class="outline-3">
+<h3 id="org3165644"><span class="section-number-3">2.2.</span> Variables</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Local variable (lexically scoped)
@@ -230,16 +230,16 @@ Compare to other languages:
 </div>
 </div>
 
-<div id="outline-container-orgc8838c5" class="outline-2">
-<h2 id="orgc8838c5"><span class="section-number-2">3.</span> Control Flow</h2>
+<div id="outline-container-orgfd81099" class="outline-2">
+<h2 id="orgfd81099"><span class="section-number-2">3.</span> Control Flow</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org7564196" class="outline-3">
-<h3 id="org7564196"><span class="section-number-3">3.1.</span> Conditionals</h3>
+<div id="outline-container-org8d1a8b6" class="outline-3">
+<h3 id="org8d1a8b6"><span class="section-number-3">3.1.</span> Conditionals</h3>
 <div class="outline-text-3" id="text-3-1">
 </div>
-<div id="outline-container-org3167132" class="outline-4">
-<h4 id="org3167132"><span class="section-number-4">3.1.1.</span> if/else</h4>
+<div id="outline-container-org04b38af" class="outline-4">
+<h4 id="org04b38af"><span class="section-number-4">3.1.1.</span> if/else</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Basic if
@@ -280,8 +280,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org3791282" class="outline-4">
-<h4 id="org3791282"><span class="section-number-4">3.1.2.</span> when and unless</h4>
+<div id="outline-container-orgec075f8" class="outline-4">
+<h4 id="orgec075f8"><span class="section-number-4">3.1.2.</span> when and unless</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <p>
 These are cleaner for single-branch conditions:
@@ -317,8 +317,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org2f37011" class="outline-4">
-<h4 id="org2f37011"><span class="section-number-4">3.1.3.</span> cond (switch/case equivalent)</h4>
+<div id="outline-container-org9eca35e" class="outline-4">
+<h4 id="org9eca35e"><span class="section-number-4">3.1.3.</span> cond (switch/case equivalent)</h4>
 <div class="outline-text-4" id="text-3-1-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">cond</span>
@@ -371,8 +371,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-orgd4b4e51" class="outline-4">
-<h4 id="orgd4b4e51"><span class="section-number-4">3.1.4.</span> pcase (pattern matching)</h4>
+<div id="outline-container-orgaf9eec8" class="outline-4">
+<h4 id="orgaf9eec8"><span class="section-number-4">3.1.4.</span> pcase (pattern matching)</h4>
 <div class="outline-text-4" id="text-3-1-4">
 <p>
 Modern Elisp has powerful pattern matching:
@@ -394,12 +394,12 @@ Modern Elisp has powerful pattern matching:
 </div>
 </div>
 
-<div id="outline-container-orgfbad8e7" class="outline-2">
-<h2 id="orgfbad8e7"><span class="section-number-2">4.</span> Loops and Iteration</h2>
+<div id="outline-container-org52db73a" class="outline-2">
+<h2 id="org52db73a"><span class="section-number-2">4.</span> Loops and Iteration</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org5926132" class="outline-3">
-<h3 id="org5926132"><span class="section-number-3">4.1.</span> while loop</h3>
+<div id="outline-container-orgf9828e0" class="outline-3">
+<h3 id="orgf9828e0"><span class="section-number-3">4.1.</span> while loop</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">let</span> ((i 0))
@@ -423,8 +423,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org3bf71c6" class="outline-3">
-<h3 id="org3bf71c6"><span class="section-number-3">4.2.</span> dotimes (for loop with counter)</h3>
+<div id="outline-container-org6e05da0" class="outline-3">
+<h3 id="org6e05da0"><span class="section-number-3">4.2.</span> dotimes (for loop with counter)</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Loop from 0 to 4
@@ -457,8 +457,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-orgfb378d5" class="outline-3">
-<h3 id="orgfb378d5"><span class="section-number-3">4.3.</span> dolist (foreach loop)</h3>
+<div id="outline-container-org8971aec" class="outline-3">
+<h3 id="org8971aec"><span class="section-number-3">4.3.</span> dolist (foreach loop)</h3>
 <div class="outline-text-3" id="text-4-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">dolist</span> (item '(apple banana cherry))
@@ -499,8 +499,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org066db37" class="outline-3">
-<h3 id="org066db37"><span class="section-number-3">4.4.</span> cl-loop (powerful iteration macro)</h3>
+<div id="outline-container-org27e4842" class="outline-3">
+<h3 id="org27e4842"><span class="section-number-3">4.4.</span> cl-loop (powerful iteration macro)</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 The <code>cl-loop</code> macro from Common Lisp is very powerful:
@@ -535,8 +535,8 @@ The <code>cl-loop</code> macro from Common Lisp is very powerful:
 </div>
 </div>
 
-<div id="outline-container-org3b669c3" class="outline-3">
-<h3 id="org3b669c3"><span class="section-number-3">4.5.</span> mapcar (map/transform)</h3>
+<div id="outline-container-orgacfc46f" class="outline-3">
+<h3 id="orgacfc46f"><span class="section-number-3">4.5.</span> mapcar (map/transform)</h3>
 <div class="outline-text-3" id="text-4-5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Square each number
@@ -568,8 +568,8 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org5fc39fb" class="outline-3">
-<h3 id="org5fc39fb"><span class="section-number-3">4.6.</span> seq-filter (filter)</h3>
+<div id="outline-container-orgda2055b" class="outline-3">
+<h3 id="orgda2055b"><span class="section-number-3">4.6.</span> seq-filter (filter)</h3>
 <div class="outline-text-3" id="text-4-6">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">require</span> '<span class="org-constant">seq</span>)
@@ -599,16 +599,16 @@ Compare to:
 </div>
 </div>
 
-<div id="outline-container-org0f7c9df" class="outline-2">
-<h2 id="org0f7c9df"><span class="section-number-2">5.</span> Recursion</h2>
+<div id="outline-container-orgeaa3fd4" class="outline-2">
+<h2 id="orgeaa3fd4"><span class="section-number-2">5.</span> Recursion</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Recursion in Elisp works just like other languages, but be aware that Elisp doesn't have tail-call optimization by default.
 </p>
 </div>
 
-<div id="outline-container-org9a0d5f0" class="outline-3">
-<h3 id="org9a0d5f0"><span class="section-number-3">5.1.</span> Understanding Tail-Call Optimization</h3>
+<div id="outline-container-orgb8354c6" class="outline-3">
+<h3 id="orgb8354c6"><span class="section-number-3">5.1.</span> Understanding Tail-Call Optimization</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 In many functional programming languages, <b>tail-call optimization</b> (TCO) allows recursive functions to run without consuming stack space when the recursive call is in "tail position" (the last operation before returning). This means you can write recursive functions that iterate millions of times without stack overflow.
@@ -655,8 +655,8 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-org7186f0d" class="outline-3">
-<h3 id="org7186f0d"><span class="section-number-3">5.2.</span> Simple Recursion</h3>
+<div id="outline-container-org096e56a" class="outline-3">
+<h3 id="org096e56a"><span class="section-number-3">5.2.</span> Simple Recursion</h3>
 <div class="outline-text-3" id="text-5-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Factorial
@@ -683,8 +683,8 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-org3d141f0" class="outline-3">
-<h3 id="org3d141f0"><span class="section-number-3">5.3.</span> Tail Recursion with Named let</h3>
+<div id="outline-container-org127ec89" class="outline-3">
+<h3 id="org127ec89"><span class="section-number-3">5.3.</span> Tail Recursion with Named let</h3>
 <div class="outline-text-3" id="text-5-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">require</span> '<span class="org-constant">cl-lib</span>)
@@ -704,8 +704,8 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-orgb56d983" class="outline-3">
-<h3 id="orgb56d983"><span class="section-number-3">5.4.</span> List Recursion</h3>
+<div id="outline-container-org42accb2" class="outline-3">
+<h3 id="org42accb2"><span class="section-number-3">5.4.</span> List Recursion</h3>
 <div class="outline-text-3" id="text-5-4">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Sum a list recursively
@@ -730,8 +730,8 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-orgd51f2e9" class="outline-3">
-<h3 id="orgd51f2e9"><span class="section-number-3">5.5.</span> Tree Recursion</h3>
+<div id="outline-container-org652e43f" class="outline-3">
+<h3 id="org652e43f"><span class="section-number-3">5.5.</span> Tree Recursion</h3>
 <div class="outline-text-3" id="text-5-5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Flatten a nested list
@@ -752,12 +752,12 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-org64f848f" class="outline-2">
-<h2 id="org64f848f"><span class="section-number-2">6.</span> Functions</h2>
+<div id="outline-container-orgbae9e24" class="outline-2">
+<h2 id="orgbae9e24"><span class="section-number-2">6.</span> Functions</h2>
 <div class="outline-text-2" id="text-6">
 </div>
-<div id="outline-container-org6fd274f" class="outline-3">
-<h3 id="org6fd274f"><span class="section-number-3">6.1.</span> Defining Functions</h3>
+<div id="outline-container-org0038934" class="outline-3">
+<h3 id="org0038934"><span class="section-number-3">6.1.</span> Defining Functions</h3>
 <div class="outline-text-3" id="text-6-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Basic function
@@ -791,8 +791,8 @@ For most Emacs Lisp programming, prefer iteration over deep recursion. Recursion
 </div>
 </div>
 
-<div id="outline-container-org1ba6a94" class="outline-3">
-<h3 id="org1ba6a94"><span class="section-number-3">6.2.</span> Lambda Functions (Anonymous Functions)</h3>
+<div id="outline-container-org36b6bf2" class="outline-3">
+<h3 id="org36b6bf2"><span class="section-number-3">6.2.</span> Lambda Functions (Anonymous Functions)</h3>
 <div class="outline-text-3" id="text-6-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Lambda function
@@ -834,8 +834,8 @@ square(5);  <span class="org-comment-delimiter">// </span><span class="org-comme
 </div>
 </div>
 
-<div id="outline-container-org52e5869" class="outline-3">
-<h3 id="org52e5869"><span class="section-number-3">6.3.</span> Interactive Functions (Commands)</h3>
+<div id="outline-container-orgb89938d" class="outline-3">
+<h3 id="orgb89938d"><span class="section-number-3">6.3.</span> Interactive Functions (Commands)</h3>
 <div class="outline-text-3" id="text-6-3">
 <p>
 Interactive functions can be called with <code>M-x</code> or bound to keys:
@@ -865,12 +865,12 @@ Interactive functions can be called with <code>M-x</code> or bound to keys:
 </div>
 </div>
 
-<div id="outline-container-org91a2948" class="outline-2">
-<h2 id="org91a2948"><span class="section-number-2">7.</span> Data Structures</h2>
+<div id="outline-container-org121d969" class="outline-2">
+<h2 id="org121d969"><span class="section-number-2">7.</span> Data Structures</h2>
 <div class="outline-text-2" id="text-7">
 </div>
-<div id="outline-container-orge7fea6d" class="outline-3">
-<h3 id="orge7fea6d"><span class="section-number-3">7.1.</span> Lists</h3>
+<div id="outline-container-org8569bc5" class="outline-3">
+<h3 id="org8569bc5"><span class="section-number-3">7.1.</span> Lists</h3>
 <div class="outline-text-3" id="text-7-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Creating lists
@@ -898,8 +898,8 @@ Interactive functions can be called with <code>M-x</code> or bound to keys:
 </div>
 </div>
 
-<div id="outline-container-org11a9e0e" class="outline-3">
-<h3 id="org11a9e0e"><span class="section-number-3">7.2.</span> Association Lists (alists)</h3>
+<div id="outline-container-orgea708f1" class="outline-3">
+<h3 id="orgea708f1"><span class="section-number-3">7.2.</span> Association Lists (alists)</h3>
 <div class="outline-text-3" id="text-7-2">
 <p>
 Like dictionaries or hash maps:
@@ -924,8 +924,8 @@ Like dictionaries or hash maps:
 </div>
 </div>
 
-<div id="outline-container-orgc55945b" class="outline-3">
-<h3 id="orgc55945b"><span class="section-number-3">7.3.</span> Hash Tables</h3>
+<div id="outline-container-org88fc36a" class="outline-3">
+<h3 id="org88fc36a"><span class="section-number-3">7.3.</span> Hash Tables</h3>
 <div class="outline-text-3" id="text-7-3">
 <p>
 For large datasets, hash tables are more efficient:
@@ -958,8 +958,8 @@ For large datasets, hash tables are more efficient:
 </div>
 </div>
 
-<div id="outline-container-org2b6aa93" class="outline-3">
-<h3 id="org2b6aa93"><span class="section-number-3">7.4.</span> Vectors (Arrays)</h3>
+<div id="outline-container-orgba164b3" class="outline-3">
+<h3 id="orgba164b3"><span class="section-number-3">7.4.</span> Vectors (Arrays)</h3>
 <div class="outline-text-3" id="text-7-4">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Creating vectors
@@ -985,8 +985,8 @@ For large datasets, hash tables are more efficient:
 </div>
 </div>
 
-<div id="outline-container-org6912513" class="outline-2">
-<h2 id="org6912513"><span class="section-number-2">8.</span> String Operations</h2>
+<div id="outline-container-org43342c3" class="outline-2">
+<h2 id="org43342c3"><span class="section-number-2">8.</span> String Operations</h2>
 <div class="outline-text-2" id="text-8">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">String concatenation
@@ -1030,20 +1030,20 @@ For large datasets, hash tables are more efficient:
 </div>
 </div>
 
-<div id="outline-container-org4c83edf" class="outline-2">
-<h2 id="org4c83edf"><span class="section-number-2">9.</span> Practical Emacs Functions</h2>
+<div id="outline-container-orgc8f7a93" class="outline-2">
+<h2 id="orgc8f7a93"><span class="section-number-2">9.</span> Practical Emacs Functions</h2>
 <div class="outline-text-2" id="text-9">
 <p>
 Here are some useful functions that demonstrate real-world Elisp usage and can inspire your own customizations.
 </p>
 </div>
 
-<div id="outline-container-org75e97a5" class="outline-3">
-<h3 id="org75e97a5"><span class="section-number-3">9.1.</span> Buffer and File Manipulation</h3>
+<div id="outline-container-org5865f9a" class="outline-3">
+<h3 id="org5865f9a"><span class="section-number-3">9.1.</span> Buffer and File Manipulation</h3>
 <div class="outline-text-3" id="text-9-1">
 </div>
-<div id="outline-container-orgab430ed" class="outline-4">
-<h4 id="orgab430ed"><span class="section-number-4">9.1.1.</span> Quick File Opening</h4>
+<div id="outline-container-orgaa8f790" class="outline-4">
+<h4 id="orgaa8f790"><span class="section-number-4">9.1.1.</span> Quick File Opening</h4>
 <div class="outline-text-4" id="text-9-1-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">open-config-file</span> ()
@@ -1062,8 +1062,8 @@ Why this is useful: Instead of navigating through directories, you can instantly
 </div>
 </div>
 
-<div id="outline-container-org427152a" class="outline-4">
-<h4 id="org427152a"><span class="section-number-4">9.1.2.</span> Duplicate Current Line</h4>
+<div id="outline-container-org11ee1ac" class="outline-4">
+<h4 id="org11ee1ac"><span class="section-number-4">9.1.2.</span> Duplicate Current Line</h4>
 <div class="outline-text-4" id="text-9-1-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">duplicate-line</span> ()
@@ -1087,8 +1087,8 @@ Why this is useful: Many modern editors have this feature built-in. This shows h
 </div>
 </div>
 
-<div id="outline-container-org901cea1" class="outline-4">
-<h4 id="org901cea1"><span class="section-number-4">9.1.3.</span> Move Line Up/Down</h4>
+<div id="outline-container-orgf7d7084" class="outline-4">
+<h4 id="orgf7d7084"><span class="section-number-4">9.1.3.</span> Move Line Up/Down</h4>
 <div class="outline-text-4" id="text-9-1-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">move-line-up</span> ()
@@ -1117,12 +1117,12 @@ Why this is useful: Quick line reordering without cut-paste. Demonstrates cursor
 </div>
 </div>
 
-<div id="outline-container-org158b087" class="outline-3">
-<h3 id="org158b087"><span class="section-number-3">9.2.</span> Text Processing</h3>
+<div id="outline-container-org5f01250" class="outline-3">
+<h3 id="org5f01250"><span class="section-number-3">9.2.</span> Text Processing</h3>
 <div class="outline-text-3" id="text-9-2">
 </div>
-<div id="outline-container-org91f3bbe" class="outline-4">
-<h4 id="org91f3bbe"><span class="section-number-4">9.2.1.</span> Sort Lines by Length</h4>
+<div id="outline-container-orgcc0ab08" class="outline-4">
+<h4 id="orgcc0ab08"><span class="section-number-4">9.2.1.</span> Sort Lines by Length</h4>
 <div class="outline-text-4" id="text-9-2-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">sort-lines-by-length</span> (reverse beg end)
@@ -1152,8 +1152,8 @@ Why this is useful: Shows advanced region manipulation and custom sorting. Usefu
 </div>
 </div>
 
-<div id="outline-container-org004510c" class="outline-4">
-<h4 id="org004510c"><span class="section-number-4">9.2.2.</span> Insert UUID</h4>
+<div id="outline-container-org99f0e49" class="outline-4">
+<h4 id="org99f0e49"><span class="section-number-4">9.2.2.</span> Insert UUID</h4>
 <div class="outline-text-4" id="text-9-2-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">insert-uuid</span> ()
@@ -1169,8 +1169,8 @@ Why this is useful: Demonstrates calling external commands and inserting their o
 </div>
 </div>
 
-<div id="outline-container-org51c2bbc" class="outline-4">
-<h4 id="org51c2bbc"><span class="section-number-4">9.2.3.</span> Count Words in Region</h4>
+<div id="outline-container-orgd640542" class="outline-4">
+<h4 id="orgd640542"><span class="section-number-4">9.2.3.</span> Count Words in Region</h4>
 <div class="outline-text-4" id="text-9-2-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">count-words-region</span> (beg end)
@@ -1191,12 +1191,12 @@ Why this is useful: Provides quick statistics about selected text. Shows how to 
 </div>
 </div>
 
-<div id="outline-container-org7f06f12" class="outline-3">
-<h3 id="org7f06f12"><span class="section-number-3">9.3.</span> Window and Buffer Management</h3>
+<div id="outline-container-org518a22e" class="outline-3">
+<h3 id="org518a22e"><span class="section-number-3">9.3.</span> Window and Buffer Management</h3>
 <div class="outline-text-3" id="text-9-3">
 </div>
-<div id="outline-container-orgbcfa9da" class="outline-4">
-<h4 id="orgbcfa9da"><span class="section-number-4">9.3.1.</span> Split Window and Move to It</h4>
+<div id="outline-container-org0a04362" class="outline-4">
+<h4 id="org0a04362"><span class="section-number-4">9.3.1.</span> Split Window and Move to It</h4>
 <div class="outline-text-4" id="text-9-3-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">split-window-below-and-focus</span> ()
@@ -1223,8 +1223,8 @@ Why this is useful: Improves the default split behavior by automatically moving 
 </div>
 </div>
 
-<div id="outline-container-orgdbd91c9" class="outline-4">
-<h4 id="orgdbd91c9"><span class="section-number-4">9.3.2.</span> Kill Other Buffers</h4>
+<div id="outline-container-orgfca7124" class="outline-4">
+<h4 id="orgfca7124"><span class="section-number-4">9.3.2.</span> Kill Other Buffers</h4>
 <div class="outline-text-4" id="text-9-3-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">kill-other-buffers</span> ()
@@ -1246,8 +1246,8 @@ Why this is useful: Clean workspace quickly. Shows buffer iteration and filterin
 </div>
 </div>
 
-<div id="outline-container-org17fa245" class="outline-4">
-<h4 id="org17fa245"><span class="section-number-4">9.3.3.</span> Toggle Between Most Recent Buffers</h4>
+<div id="outline-container-orgfa24b70" class="outline-4">
+<h4 id="orgfa24b70"><span class="section-number-4">9.3.3.</span> Toggle Between Most Recent Buffers</h4>
 <div class="outline-text-4" id="text-9-3-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">switch-to-previous-buffer</span> ()
@@ -1267,12 +1267,12 @@ Why this is useful: Quick toggling between two files, like Alt+Tab for buffers.
 </div>
 </div>
 
-<div id="outline-container-org9ba0174" class="outline-3">
-<h3 id="org9ba0174"><span class="section-number-3">9.4.</span> Search and Navigation</h3>
+<div id="outline-container-orge60ac1d" class="outline-3">
+<h3 id="orge60ac1d"><span class="section-number-3">9.4.</span> Search and Navigation</h3>
 <div class="outline-text-3" id="text-9-4">
 </div>
-<div id="outline-container-org6ab255a" class="outline-4">
-<h4 id="org6ab255a"><span class="section-number-4">9.4.1.</span> Search in Project</h4>
+<div id="outline-container-orgfae07e0" class="outline-4">
+<h4 id="orgfae07e0"><span class="section-number-4">9.4.1.</span> Search in Project</h4>
 <div class="outline-text-4" id="text-9-4-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">search-in-project</span> (search-term)
@@ -1290,8 +1290,8 @@ Why this is useful: Quick project-wide search. Shows integration with external t
 </div>
 </div>
 
-<div id="outline-container-org736dab0" class="outline-4">
-<h4 id="org736dab0"><span class="section-number-4">9.4.2.</span> Jump to Previous/Next Blank Line</h4>
+<div id="outline-container-orgd6491e9" class="outline-4">
+<h4 id="orgd6491e9"><span class="section-number-4">9.4.2.</span> Jump to Previous/Next Blank Line</h4>
 <div class="outline-text-4" id="text-9-4-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">jump-to-previous-blank-line</span> ()
@@ -1319,12 +1319,12 @@ Why this is useful: Navigate by logical blocks instead of lines. Shows regex sea
 </div>
 </div>
 
-<div id="outline-container-org433a79c" class="outline-3">
-<h3 id="org433a79c"><span class="section-number-3">9.5.</span> Development Helpers</h3>
+<div id="outline-container-orgea9137c" class="outline-3">
+<h3 id="orgea9137c"><span class="section-number-3">9.5.</span> Development Helpers</h3>
 <div class="outline-text-3" id="text-9-5">
 </div>
-<div id="outline-container-orgf884b3a" class="outline-4">
-<h4 id="orgf884b3a"><span class="section-number-4">9.5.1.</span> Insert Current Timestamp</h4>
+<div id="outline-container-org5df037e" class="outline-4">
+<h4 id="org5df037e"><span class="section-number-4">9.5.1.</span> Insert Current Timestamp</h4>
 <div class="outline-text-4" id="text-9-5-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">insert-timestamp</span> ()
@@ -1345,8 +1345,8 @@ Why this is useful: Quick logging and note-taking. Shows time formatting.
 </div>
 </div>
 
-<div id="outline-container-orgc46a8fc" class="outline-4">
-<h4 id="orgc46a8fc"><span class="section-number-4">9.5.2.</span> Comment or Uncomment Region with Repeat</h4>
+<div id="outline-container-orgcc20252" class="outline-4">
+<h4 id="orgcc20252"><span class="section-number-4">9.5.2.</span> Comment or Uncomment Region with Repeat</h4>
 <div class="outline-text-4" id="text-9-5-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">toggle-comment-line-or-region</span> ()
@@ -1367,8 +1367,8 @@ Why this is useful: Unified commenting that works on both regions and lines. Sho
 </div>
 </div>
 
-<div id="outline-container-org5dd1042" class="outline-4">
-<h4 id="org5dd1042"><span class="section-number-4">9.5.3.</span> Open URL at Point</h4>
+<div id="outline-container-org1fe41ba" class="outline-4">
+<h4 id="org1fe41ba"><span class="section-number-4">9.5.3.</span> Open URL at Point</h4>
 <div class="outline-text-4" id="text-9-5-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">open-url-at-point</span> ()
@@ -1388,12 +1388,12 @@ Why this is useful: Quick link opening from any buffer. Shows text property dete
 </div>
 </div>
 
-<div id="outline-container-org1eb182d" class="outline-3">
-<h3 id="org1eb182d"><span class="section-number-3">9.6.</span> Automation and Workflow</h3>
+<div id="outline-container-org466af2f" class="outline-3">
+<h3 id="org466af2f"><span class="section-number-3">9.6.</span> Automation and Workflow</h3>
 <div class="outline-text-3" id="text-9-6">
 </div>
-<div id="outline-container-org8155ead" class="outline-4">
-<h4 id="org8155ead"><span class="section-number-4">9.6.1.</span> Auto-Insert File Headers</h4>
+<div id="outline-container-orge3500d5" class="outline-4">
+<h4 id="orge3500d5"><span class="section-number-4">9.6.1.</span> Auto-Insert File Headers</h4>
 <div class="outline-text-4" id="text-9-6-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">insert-elisp-header</span> ()
@@ -1420,8 +1420,8 @@ Why this is useful: Standardizes file structure. Shows file name manipulation an
 </div>
 </div>
 
-<div id="outline-container-orgd7a6e13" class="outline-4">
-<h4 id="orgd7a6e13"><span class="section-number-4">9.6.2.</span> Quick Scratch Buffer</h4>
+<div id="outline-container-org9a946fe" class="outline-4">
+<h4 id="org9a946fe"><span class="section-number-4">9.6.2.</span> Quick Scratch Buffer</h4>
 <div class="outline-text-4" id="text-9-6-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">create-scratch-buffer</span> ()
@@ -1441,12 +1441,12 @@ Why this is useful: Create temporary workspaces without affecting the main scrat
 </div>
 </div>
 
-<div id="outline-container-org07c348c" class="outline-3">
-<h3 id="org07c348c"><span class="section-number-3">9.7.</span> Advanced: Macros and Code Generation</h3>
+<div id="outline-container-orgcaad645" class="outline-3">
+<h3 id="orgcaad645"><span class="section-number-3">9.7.</span> Advanced: Macros and Code Generation</h3>
 <div class="outline-text-3" id="text-9-7">
 </div>
-<div id="outline-container-org5b32975" class="outline-4">
-<h4 id="org5b32975"><span class="section-number-4">9.7.1.</span> Create Getters and Setters</h4>
+<div id="outline-container-org8e5faf5" class="outline-4">
+<h4 id="org8e5faf5"><span class="section-number-4">9.7.1.</span> Create Getters and Setters</h4>
 <div class="outline-text-4" id="text-9-7-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">create-accessor-functions</span> (struct-name fields)
@@ -1477,8 +1477,8 @@ Why this is useful: Demonstrates metaprogramming and code generation. Shows how 
 </div>
 </div>
 
-<div id="outline-container-org2075afa" class="outline-2">
-<h2 id="org2075afa"><span class="section-number-2">10.</span> Error Handling</h2>
+<div id="outline-container-orga352d9a" class="outline-2">
+<h2 id="orga352d9a"><span class="section-number-2">10.</span> Error Handling</h2>
 <div class="outline-text-2" id="text-10">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Basic error handling with condition-case
@@ -1509,12 +1509,12 @@ Why this is useful: Demonstrates metaprogramming and code generation. Shows how 
 </div>
 </div>
 
-<div id="outline-container-orgd798c4d" class="outline-2">
-<h2 id="orgd798c4d"><span class="section-number-2">11.</span> Common Pitfalls for New Users</h2>
+<div id="outline-container-org57fad6b" class="outline-2">
+<h2 id="org57fad6b"><span class="section-number-2">11.</span> Common Pitfalls for New Users</h2>
 <div class="outline-text-2" id="text-11">
 </div>
-<div id="outline-container-orged892a1" class="outline-3">
-<h3 id="orged892a1"><span class="section-number-3">11.1.</span> 1. nil vs '()</h3>
+<div id="outline-container-orga83824a" class="outline-3">
+<h3 id="orga83824a"><span class="section-number-3">11.1.</span> 1. nil vs '()</h3>
 <div class="outline-text-3" id="text-11-1">
 <p>
 In Elisp, <code>nil</code> and <code>'()</code> are equivalent (both represent false and empty list):
@@ -1529,8 +1529,8 @@ In Elisp, <code>nil</code> and <code>'()</code> are equivalent (both represent f
 </div>
 </div>
 
-<div id="outline-container-org309cf73" class="outline-3">
-<h3 id="org309cf73"><span class="section-number-3">11.2.</span> 2. t vs non-nil</h3>
+<div id="outline-container-org3acfcc7" class="outline-3">
+<h3 id="org3acfcc7"><span class="section-number-3">11.2.</span> 2. t vs non-nil</h3>
 <div class="outline-text-3" id="text-11-2">
 <p>
 Any non-nil value is considered true:
@@ -1545,8 +1545,8 @@ Any non-nil value is considered true:
 </div>
 </div>
 
-<div id="outline-container-orgc75bf42" class="outline-3">
-<h3 id="orgc75bf42"><span class="section-number-3">11.3.</span> 3. setq vs setf vs let</h3>
+<div id="outline-container-org9ff9348" class="outline-3">
+<h3 id="org9ff9348"><span class="section-number-3">11.3.</span> 3. setq vs setf vs let</h3>
 <div class="outline-text-3" id="text-11-3">
 <ul class="org-ul">
 <li><code>setq</code>: Set a variable (quote the variable name)</li>
@@ -1566,8 +1566,8 @@ Any non-nil value is considered true:
 </div>
 </div>
 
-<div id="outline-container-orgbd3ce4e" class="outline-3">
-<h3 id="orgbd3ce4e"><span class="section-number-3">11.4.</span> 4. Quote vs Backquote</h3>
+<div id="outline-container-org56eb79a" class="outline-3">
+<h3 id="org56eb79a"><span class="section-number-3">11.4.</span> 4. Quote vs Backquote</h3>
 <div class="outline-text-3" id="text-11-4">
 <ul class="org-ul">
 <li><code>'</code> (quote): Everything is literal</li>
@@ -1586,12 +1586,12 @@ Any non-nil value is considered true:
 </div>
 </div>
 
-<div id="outline-container-org779a782" class="outline-2">
-<h2 id="org779a782"><span class="section-number-2">12.</span> Resources and Next Steps</h2>
+<div id="outline-container-orgca42ca7" class="outline-2">
+<h2 id="orgca42ca7"><span class="section-number-2">12.</span> Resources and Next Steps</h2>
 <div class="outline-text-2" id="text-12">
 </div>
-<div id="outline-container-org30905b9" class="outline-3">
-<h3 id="org30905b9"><span class="section-number-3">12.1.</span> Learning More</h3>
+<div id="outline-container-orgd41bd65" class="outline-3">
+<h3 id="orgd41bd65"><span class="section-number-3">12.1.</span> Learning More</h3>
 <div class="outline-text-3" id="text-12-1">
 <ul class="org-ul">
 <li><b>Info Manual</b>: Press <code>C-h i</code> and select "Elisp" to read the comprehensive Emacs Lisp manual</li>
@@ -1602,8 +1602,8 @@ Any non-nil value is considered true:
 </div>
 </div>
 
-<div id="outline-container-orga09c0eb" class="outline-3">
-<h3 id="orga09c0eb"><span class="section-number-3">12.2.</span> Practice Exercises</h3>
+<div id="outline-container-org5eef32b" class="outline-3">
+<h3 id="org5eef32b"><span class="section-number-3">12.2.</span> Practice Exercises</h3>
 <div class="outline-text-3" id="text-12-2">
 <ol class="org-ol">
 <li>Write a function that reverses words in a sentence (but not the sentence itself)
@@ -1623,8 +1623,8 @@ Any non-nil value is considered true:
 </div>
 </div>
 
-<div id="outline-container-org1e33026" class="outline-3">
-<h3 id="org1e33026"><span class="section-number-3">12.3.</span> Common Libraries</h3>
+<div id="outline-container-org8bd8c54" class="outline-3">
+<h3 id="org8bd8c54"><span class="section-number-3">12.3.</span> Common Libraries</h3>
 <div class="outline-text-3" id="text-12-3">
 <ul class="org-ul">
 <li><code>cl-lib</code>: Common Lisp extensions (more powerful iteration, data structures)</li>
@@ -1651,8 +1651,8 @@ Example using <code>rx</code> for regex:
 </div>
 </div>
 
-<div id="outline-container-org23729e3" class="outline-2">
-<h2 id="org23729e3"><span class="section-number-2">13.</span> Conclusion</h2>
+<div id="outline-container-org39ab71a" class="outline-2">
+<h2 id="org39ab71a"><span class="section-number-2">13.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-13">
 <p>
 Emacs Lisp is a powerful language for customizing and extending your editor. The key differences from other languages are:

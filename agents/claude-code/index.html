@@ -16,62 +16,62 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbd815b9">1. Introduction</a>
+<li><a href="#org5936aa1">1. Introduction</a>
 <ul>
-<li><a href="#org526e312">1.1. What is Claude Code?</a></li>
-<li><a href="#org64ef440">1.2. How This Works</a></li>
-<li><a href="#orgc8da5ab">1.3. Literate Configuration Philosophy</a></li>
+<li><a href="#org7be2e8e">1.1. What is Claude Code?</a></li>
+<li><a href="#orgf648ee9">1.2. How This Works</a></li>
+<li><a href="#org10e2b96">1.3. Literate Configuration Philosophy</a></li>
 </ul>
 </li>
-<li><a href="#orgb3abc89">2. Configuration Modules</a>
+<li><a href="#org25e4f2a">2. Configuration Modules</a>
 <ul>
-<li><a href="#orgd14d771">2.1. Project Settings</a></li>
-<li><a href="#orgbd3fe64">2.2. Slash Commands</a></li>
-<li><a href="#org3d698f9">2.3. Agent Skills</a></li>
-<li><a href="#org3393919">2.4. MCP Servers</a></li>
-<li><a href="#org10a5f16">2.5. Custom Subagents</a></li>
+<li><a href="#org15f8837">2.1. Project Settings</a></li>
+<li><a href="#orgd213866">2.2. Slash Commands</a></li>
+<li><a href="#org5b118af">2.3. Agent Skills</a></li>
+<li><a href="#org58fc369">2.4. MCP Servers</a></li>
+<li><a href="#orga418ac5">2.5. Custom Subagents</a></li>
 </ul>
 </li>
-<li><a href="#org07e54a7">3. Quick Reference</a></li>
-<li><a href="#orgbfa53d8">4. Usage</a>
+<li><a href="#org9013ef2">3. Quick Reference</a></li>
+<li><a href="#orgd9d571c">4. Usage</a>
 <ul>
-<li><a href="#org2369b2a">4.1. Quick Start</a></li>
-<li><a href="#org4f0bd7e">4.2. Tangling Individual Files</a></li>
+<li><a href="#orga3d78bd">4.1. Quick Start</a></li>
+<li><a href="#orgd648b8f">4.2. Tangling Individual Files</a></li>
 </ul>
 </li>
-<li><a href="#orge739294">5. Project vs User Configuration</a>
+<li><a href="#org74826af">5. Project vs User Configuration</a>
 <ul>
-<li><a href="#orgbe75245">5.1. Project-Level (Version Controlled)</a></li>
-<li><a href="#orged34d25">5.2. User-Level (Personal)</a></li>
+<li><a href="#orgf24bc0f">5.1. Project-Level (Version Controlled)</a></li>
+<li><a href="#org56baa48">5.2. User-Level (Personal)</a></li>
 </ul>
 </li>
-<li><a href="#orgb31e9c8">6. Integration</a>
+<li><a href="#org9f4444e">6. Integration</a>
 <ul>
-<li><a href="#org470bcd1">6.1. Related Configurations</a></li>
-<li><a href="#orgacd7c77">6.2. Build Integration</a></li>
+<li><a href="#org28d9355">6.1. Related Configurations</a></li>
+<li><a href="#orgf70d27c">6.2. Build Integration</a></li>
 </ul>
 </li>
-<li><a href="#org520bd22">7. Resources</a>
+<li><a href="#org406182c">7. Resources</a>
 <ul>
-<li><a href="#org12a51e1">7.1. Official Documentation</a></li>
-<li><a href="#org5a93cfc">7.2. Community Resources</a></li>
-<li><a href="#org9322a90">7.3. Site Documentation</a></li>
+<li><a href="#org5c0beb1">7.1. Official Documentation</a></li>
+<li><a href="#org3c525de">7.2. Community Resources</a></li>
+<li><a href="#org1065387">7.3. Site Documentation</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-orgbd815b9" class="outline-2">
-<h2 id="orgbd815b9"><span class="section-number-2">1.</span> Introduction</h2>
+<div id="outline-container-org5936aa1" class="outline-2">
+<h2 id="org5936aa1"><span class="section-number-2">1.</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This directory contains Claude Code configuration written in literate programming style using Org-mode. Configurations include slash commands, agent skills, MCP servers, and project settings.
 </p>
 </div>
 
-<div id="outline-container-org526e312" class="outline-3">
-<h3 id="org526e312"><span class="section-number-3">1.1.</span> What is Claude Code?</h3>
+<div id="outline-container-org7be2e8e" class="outline-3">
+<h3 id="org7be2e8e"><span class="section-number-3">1.1.</span> What is Claude Code?</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Claude Code is Anthropic's AI-powered coding assistant that extends Claude with tools for reading/writing files, running commands, and integrating with development workflows.
@@ -91,8 +91,8 @@ Key capabilities:
 </div>
 </div>
 
-<div id="outline-container-org64ef440" class="outline-3">
-<h3 id="org64ef440"><span class="section-number-3">1.2.</span> How This Works</h3>
+<div id="outline-container-orgf648ee9" class="outline-3">
+<h3 id="orgf648ee9"><span class="section-number-3">1.2.</span> How This Works</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li><b>Tangling</b>: Extract configurations to <code>.claude/</code> directory using Org-mode's babel</li>
@@ -103,8 +103,8 @@ Key capabilities:
 </div>
 </div>
 
-<div id="outline-container-orgc8da5ab" class="outline-3">
-<h3 id="orgc8da5ab"><span class="section-number-3">1.3.</span> Literate Configuration Philosophy</h3>
+<div id="outline-container-org10e2b96" class="outline-3">
+<h3 id="org10e2b96"><span class="section-number-3">1.3.</span> Literate Configuration Philosophy</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 Following the pattern established in the <a href="../../emacs/emacs-configs.html">Emacs configurations</a>, these Claude Code configs use literate programming:
@@ -119,12 +119,12 @@ Following the pattern established in the <a href="../../emacs/emacs-configs.html
 </div>
 </div>
 
-<div id="outline-container-orgb3abc89" class="outline-2">
-<h2 id="orgb3abc89"><span class="section-number-2">2.</span> Configuration Modules</h2>
+<div id="outline-container-org25e4f2a" class="outline-2">
+<h2 id="org25e4f2a"><span class="section-number-2">2.</span> Configuration Modules</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgd14d771" class="outline-3">
-<h3 id="orgd14d771"><span class="section-number-3">2.1.</span> <a href="01-settings.html">Project Settings</a></h3>
+<div id="outline-container-org15f8837" class="outline-3">
+<h3 id="org15f8837"><span class="section-number-3">2.1.</span> <a href="01-settings.html">Project Settings</a></h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Permissions, environment variables, model selection, hooks
@@ -136,8 +136,8 @@ Configure what tools Claude Code can use, set environment variables for your pro
 </div>
 </div>
 
-<div id="outline-container-orgbd3fe64" class="outline-3">
-<h3 id="orgbd3fe64"><span class="section-number-3">2.2.</span> <a href="02-commands.html">Slash Commands</a></h3>
+<div id="outline-container-orgd213866" class="outline-3">
+<h3 id="orgd213866"><span class="section-number-3">2.2.</span> <a href="02-commands.html">Slash Commands</a></h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Custom prompt templates for repeated workflows
@@ -149,8 +149,8 @@ User-invoked commands accessed by typing <code>/</code> in Claude Code. Includes
 </div>
 </div>
 
-<div id="outline-container-org3d698f9" class="outline-3">
-<h3 id="org3d698f9"><span class="section-number-3">2.3.</span> Agent Skills</h3>
+<div id="outline-container-org5b118af" class="outline-3">
+<h3 id="org5b118af"><span class="section-number-3">2.3.</span> Agent Skills</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Skills that Claude automatically activates based on context. Organized by domain:
@@ -205,8 +205,8 @@ Skills that Claude automatically activates based on context. Organized by domain
 </div>
 </div>
 
-<div id="outline-container-org3393919" class="outline-3">
-<h3 id="org3393919"><span class="section-number-3">2.4.</span> <a href="04-mcp-servers.html">MCP Servers</a></h3>
+<div id="outline-container-org58fc369" class="outline-3">
+<h3 id="org58fc369"><span class="section-number-3">2.4.</span> <a href="04-mcp-servers.html">MCP Servers</a></h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 External tool integrations via Model Context Protocol
@@ -218,8 +218,8 @@ Connect Claude Code to external services and tools. Configured for Emacs integra
 </div>
 </div>
 
-<div id="outline-container-org10a5f16" class="outline-3">
-<h3 id="org10a5f16"><span class="section-number-3">2.5.</span> <a href="05-subagents.html">Custom Subagents</a></h3>
+<div id="outline-container-orga418ac5" class="outline-3">
+<h3 id="orga418ac5"><span class="section-number-3">2.5.</span> <a href="05-subagents.html">Custom Subagents</a></h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 Specialized agents for specific tasks (future)
@@ -232,8 +232,8 @@ Placeholder for upcoming custom subagent functionality. Will be updated when the
 </div>
 </div>
 
-<div id="outline-container-org07e54a7" class="outline-2">
-<h2 id="org07e54a7"><span class="section-number-2">3.</span> Quick Reference</h2>
+<div id="outline-container-org9013ef2" class="outline-2">
+<h2 id="org9013ef2"><span class="section-number-2">3.</span> Quick Reference</h2>
 <div class="outline-text-2" id="text-3">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -292,16 +292,16 @@ Placeholder for upcoming custom subagent functionality. Will be updated when the
 </div>
 </div>
 
-<div id="outline-container-orgbfa53d8" class="outline-2">
-<h2 id="orgbfa53d8"><span class="section-number-2">4.</span> Usage</h2>
+<div id="outline-container-orgd9d571c" class="outline-2">
+<h2 id="orgd9d571c"><span class="section-number-2">4.</span> Usage</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 See <a href="README.html">README</a> for detailed tangling instructions, editing guide, and troubleshooting.
 </p>
 </div>
 
-<div id="outline-container-org2369b2a" class="outline-3">
-<h3 id="org2369b2a"><span class="section-number-3">4.1.</span> Quick Start</h3>
+<div id="outline-container-orga3d78bd" class="outline-3">
+<h3 id="orga3d78bd"><span class="section-number-3">4.1.</span> Quick Start</h3>
 <div class="outline-text-3" id="text-4-1">
 <ol class="org-ol">
 <li><b>Review configs</b>: Read through the org files to understand what each config does</li>
@@ -312,8 +312,8 @@ See <a href="README.html">README</a> for detailed tangling instructions, editing
 </div>
 </div>
 
-<div id="outline-container-org4f0bd7e" class="outline-3">
-<h3 id="org4f0bd7e"><span class="section-number-3">4.2.</span> Tangling Individual Files</h3>
+<div id="outline-container-orgd648b8f" class="outline-3">
+<h3 id="orgd648b8f"><span class="section-number-3">4.2.</span> Tangling Individual Files</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 From Emacs:
@@ -339,12 +339,12 @@ From command line:
 </div>
 </div>
 
-<div id="outline-container-orge739294" class="outline-2">
-<h2 id="orge739294"><span class="section-number-2">5.</span> Project vs User Configuration</h2>
+<div id="outline-container-org74826af" class="outline-2">
+<h2 id="org74826af"><span class="section-number-2">5.</span> Project vs User Configuration</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-orgbe75245" class="outline-3">
-<h3 id="orgbe75245"><span class="section-number-3">5.1.</span> Project-Level (Version Controlled)</h3>
+<div id="outline-container-orgf24bc0f" class="outline-3">
+<h3 id="orgf24bc0f"><span class="section-number-3">5.1.</span> Project-Level (Version Controlled)</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 Use for configurations that should be shared with your team:
@@ -363,8 +363,8 @@ Files: <code>.claude/settings.json</code>, <code>.claude/commands/</code>, <code
 </div>
 </div>
 
-<div id="outline-container-orged34d25" class="outline-3">
-<h3 id="orged34d25"><span class="section-number-3">5.2.</span> User-Level (Personal)</h3>
+<div id="outline-container-org56baa48" class="outline-3">
+<h3 id="org56baa48"><span class="section-number-3">5.2.</span> User-Level (Personal)</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 Use for personal preferences not in version control:
@@ -384,16 +384,16 @@ Files: <code>~/.claude/settings.json</code>, <code>~/.claude/commands/</code>, <
 </div>
 </div>
 
-<div id="outline-container-orgb31e9c8" class="outline-2">
-<h2 id="orgb31e9c8"><span class="section-number-2">6.</span> Integration</h2>
+<div id="outline-container-org9f4444e" class="outline-2">
+<h2 id="org9f4444e"><span class="section-number-2">6.</span> Integration</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 This configuration is part of a larger knowledge base. See <a href="../../index.html">main index</a> for other configurations.
 </p>
 </div>
 
-<div id="outline-container-org470bcd1" class="outline-3">
-<h3 id="org470bcd1"><span class="section-number-3">6.1.</span> Related Configurations</h3>
+<div id="outline-container-org28d9355" class="outline-3">
+<h3 id="org28d9355"><span class="section-number-3">6.1.</span> Related Configurations</h3>
 <div class="outline-text-3" id="text-6-1">
 <ul class="org-ul">
 <li><a href="../../emacs/emacs-configs.html">Emacs Configurations</a> - Similar literate config approach</li>
@@ -403,8 +403,8 @@ This configuration is part of a larger knowledge base. See <a href="../../index.
 </div>
 </div>
 
-<div id="outline-container-orgacd7c77" class="outline-3">
-<h3 id="orgacd7c77"><span class="section-number-3">6.2.</span> Build Integration</h3>
+<div id="outline-container-orgf70d27c" class="outline-3">
+<h3 id="orgf70d27c"><span class="section-number-3">6.2.</span> Build Integration</h3>
 <div class="outline-text-3" id="text-6-2">
 <p>
 These org files are automatically processed by the site's build system:
@@ -419,12 +419,12 @@ These org files are automatically processed by the site's build system:
 </div>
 </div>
 
-<div id="outline-container-org520bd22" class="outline-2">
-<h2 id="org520bd22"><span class="section-number-2">7.</span> Resources</h2>
+<div id="outline-container-org406182c" class="outline-2">
+<h2 id="org406182c"><span class="section-number-2">7.</span> Resources</h2>
 <div class="outline-text-2" id="text-7">
 </div>
-<div id="outline-container-org12a51e1" class="outline-3">
-<h3 id="org12a51e1"><span class="section-number-3">7.1.</span> Official Documentation</h3>
+<div id="outline-container-org5c0beb1" class="outline-3">
+<h3 id="org5c0beb1"><span class="section-number-3">7.1.</span> Official Documentation</h3>
 <div class="outline-text-3" id="text-7-1">
 <ul class="org-ul">
 <li><a href="https://code.anthropic.com/docs">Claude Code Documentation</a></li>
@@ -434,8 +434,8 @@ These org files are automatically processed by the site's build system:
 </div>
 </div>
 
-<div id="outline-container-org5a93cfc" class="outline-3">
-<h3 id="org5a93cfc"><span class="section-number-3">7.2.</span> Community Resources</h3>
+<div id="outline-container-org3c525de" class="outline-3">
+<h3 id="org3c525de"><span class="section-number-3">7.2.</span> Community Resources</h3>
 <div class="outline-text-3" id="text-7-2">
 <ul class="org-ul">
 <li><a href="https://awesomeclaude.ai/code-cheatsheet">Claude Code Developer Cheatsheet</a></li>
@@ -444,8 +444,8 @@ These org files are automatically processed by the site's build system:
 </div>
 </div>
 
-<div id="outline-container-org9322a90" class="outline-3">
-<h3 id="org9322a90"><span class="section-number-3">7.3.</span> Site Documentation</h3>
+<div id="outline-container-org1065387" class="outline-3">
+<h3 id="org1065387"><span class="section-number-3">7.3.</span> Site Documentation</h3>
 <div class="outline-text-3" id="text-7-3">
 <ul class="org-ul">
 <li><a href="../../../CLAUDE.md">CLAUDE.md</a> - Instructions for Claude when working in this repo</li>

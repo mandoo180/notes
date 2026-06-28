@@ -1,0 +1,2464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lightweight Writing &amp; Coding Emacs Configuration</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/assets/styles/style.css"><link rel="stylesheet" href="/assets/styles/toc-sidebar.css"><script src="/assets/scripts/toc-sidebar.js" defer></script>
+</head>
+<body>
+<main id="content" class="content">
+<h1 class="title">Lightweight Writing &amp; Coding Emacs Configuration</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orge569992">1. Introduction</a>
+<ul>
+<li><a href="#org549d5d9">1.1. What This Config Provides</a></li>
+<li><a href="#orgfb3654c">1.2. How to Use</a>
+<ul>
+<li><a href="#org9ac0f90">1.2.1. Tangle (extract configuration files)</a></li>
+<li><a href="#orgc239ff4">1.2.2. Launch</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgcd0b135">2. Early Initialization</a></li>
+<li><a href="#orgca7248d">3. Core Settings</a></li>
+<li><a href="#org5f1e2c0">4. Theme</a>
+<ul>
+<li><a href="#org2d92565">4.1. Theme Loading</a></li>
+<li><a href="#orgdadfccd">4.2. Hasliberg Theme Source</a></li>
+</ul>
+</li>
+<li><a href="#orgdc190f9">5. Workspaces &amp; Projects</a>
+<ul>
+<li><a href="#orgc7ef253">5.1. Display Buffer Rules</a></li>
+<li><a href="#org3ba0f44">5.2. Tab Bar (Workspaces)</a></li>
+<li><a href="#orgee6b3b2">5.3. Project Management</a></li>
+<li><a href="#orgf725209">5.4. Workspace Presets</a></li>
+<li><a href="#orgc5209d4">5.5. Session Persistence</a></li>
+</ul>
+</li>
+<li><a href="#org1f03321">6. Completion</a></li>
+<li><a href="#org5d61d81">7. Distraction-Free Writing</a></li>
+<li><a href="#orgd9f4ce5">8. Spell Checking</a></li>
+<li><a href="#org8b6962c">9. Org-mode</a>
+<ul>
+<li><a href="#org1c8642c">9.1. Core Configuration</a></li>
+<li><a href="#org076641d">9.2. Org Modern</a></li>
+</ul>
+</li>
+<li><a href="#org7434d72">10. Markdown Support</a></li>
+<li><a href="#orgf0a4c8b">11. Tree-sitter</a></li>
+<li><a href="#org8faa0d6">12. Eglot (LSP)</a></li>
+<li><a href="#org21f9446">13. Light Programming Support</a>
+<ul>
+<li><a href="#org724570c">13.1. Editing Utilities</a></li>
+<li><a href="#orgc26f445">13.2. Syntax Checking</a></li>
+<li><a href="#orgd6eb339">13.3. Language Modes</a></li>
+<li><a href="#orgc79be17">13.4. Version Control</a></li>
+<li><a href="#org78f393f">13.5. Diff and Merge</a></li>
+</ul>
+</li>
+<li><a href="#org8cb990e">14. Word Count &amp; Writing Utilities</a></li>
+<li><a href="#orga130ab0">15. File Management</a></li>
+<li><a href="#orgca4e0d0">16. End of Init</a></li>
+<li><a href="#org72c91f2">17. Key Bindings Reference Card</a>
+<ul>
+<li><a href="#org4fd2a1a">17.1. Workspaces &amp; Projects</a></li>
+<li><a href="#org8cfbf52">17.2. Writing</a></li>
+<li><a href="#orga31ae4c">17.3. Coding</a></li>
+<li><a href="#org0b2ed28">17.4. Org-mode (Babel)</a></li>
+</ul>
+</li>
+<li><a href="#org9e84324">18. Tangling &amp; Launch Instructions</a>
+<ul>
+<li><a href="#org7b0e227">18.1. Tangle the Configuration</a></li>
+<li><a href="#org1ef6667">18.2. Launch</a></li>
+<li><a href="#org9a64859">18.3. First Launch</a></li>
+<li><a href="#orge5742de">18.4. External Packages</a></li>
+<li><a href="#org533ec12">18.5. Language Servers (install separately)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orge569992" class="outline-2">
+<h2 id="orge569992"><span class="section-number-2">1.</span> Introduction</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+A lightweight Emacs configuration focused on writing with enough coding support for editing code embedded in documents. This is a separate, lighter alternative to the <a href="emacs-configs.html">full modular configuration</a>.
+</p>
+</div>
+
+<div id="outline-container-org549d5d9" class="outline-3">
+<h3 id="org549d5d9"><span class="section-number-3">1.1.</span> What This Config Provides</h3>
+<div class="outline-text-3" id="text-1-1">
+<ul class="org-ul">
+<li><b>Distraction-free writing</b> with Olivetti, flyspell, and word count</li>
+<li><b>Org-mode</b> with org-modern styling and full org-babel language support</li>
+<li><b>Markdown</b> editing with GFM and TOC generation</li>
+<li><b>Workspace management</b> via tab-bar (Doom-like M-1 to M-9 switching)</li>
+<li><b>Project management</b> with built-in project.el</li>
+<li><b>Tree-sitter</b> syntax highlighting for all major languages</li>
+<li><b>Eglot LSP</b> for code intelligence</li>
+<li><b>Magit</b> for Git integration</li>
+<li><b>8 external packages</b>, everything else built-in</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgfb3654c" class="outline-3">
+<h3 id="orgfb3654c"><span class="section-number-3">1.2.</span> How to Use</h3>
+<div class="outline-text-3" id="text-1-2">
+</div>
+<div id="outline-container-org9ac0f90" class="outline-4">
+<h4 id="org9ac0f90"><span class="section-number-4">1.2.1.</span> Tangle (extract configuration files)</h4>
+<div class="outline-text-4" id="text-1-2-1">
+<p>
+Open this file in Emacs and run:
+</p>
+
+<pre class="example" id="orge0917b5">
+C-c C-v t
+</pre>
+
+<p>
+This creates three files:
+</p>
+<ul class="org-ul">
+<li><code>~/.emacs-writing.d/early-init.el</code></li>
+<li><code>~/.emacs-writing.d/init.el</code></li>
+<li><code>~/.emacs-writing.d/themes/hasliberg-theme.el</code></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgc239ff4" class="outline-4">
+<h4 id="orgc239ff4"><span class="section-number-4">1.2.2.</span> Launch</h4>
+<div class="outline-text-4" id="text-1-2-2">
+<div class="org-src-container">
+<pre class="src src-shell">emacs --init-directory ~/.emacs-writing.d/
+</pre>
+</div>
+
+<p>
+Or create an alias:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell"><span class="org-builtin">alias</span> <span class="org-variable-name">ew</span>=<span class="org-string">'emacs --init-directory ~/.emacs-writing.d/'</span>
+</pre>
+</div>
+
+<p>
+On first launch, Emacs will automatically install the 8 external packages.
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgcd0b135" class="outline-2">
+<h2 id="orgcd0b135"><span class="section-number-2">2.</span> Early Initialization</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+The <code>early-init.el</code> file loads before the package system and GUI, making it the right place for performance and visual settings.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;;; </span><span class="org-comment">early-init.el --- Writing Config Early Init  -*- lexical-binding: t; -*-
+</span><span class="org-comment-delimiter">;;; </span><span class="org-comment">Commentary:
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">Early init for the lightweight writing &amp; coding configuration.
+</span><span class="org-comment-delimiter">;;; </span><span class="org-comment">Code:
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Native compilation settings
+</span>(<span class="org-keyword">when</span> (<span class="org-keyword">and</span> (fboundp 'native-comp-available-p)
+           (native-comp-available-p))
+  (<span class="org-keyword">setq</span> native-comp-async-report-warnings-errors nil
+        native-comp-deferred-compilation t))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Startup performance: disable GC during init
+</span>(<span class="org-keyword">setq</span> gc-cons-threshold most-positive-fixnum
+      gc-cons-percentage 0.6
+      vc-handled-backends '(Git))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Prevent visual flash
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/avoid-initial-flash-of-light</span> ()
+  <span class="org-doc">"Avoid flash of light when starting Emacs."</span>
+  (<span class="org-keyword">setq</span> mode-line-format nil))
+(fu/avoid-initial-flash-of-light)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Frame configuration
+</span>(<span class="org-keyword">setq</span> frame-resize-pixelwise t
+      frame-inhibit-implied-resize t
+      frame-title-format '(<span class="org-string">"Emacs Writing"</span>)
+      inhibit-compacting-font-caches t)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Disable unused UI elements early
+</span>(menu-bar-mode 0)
+(scroll-bar-mode 0)
+(tool-bar-mode 0)
+(tooltip-mode 0)
+
+(<span class="org-keyword">provide</span> '<span class="org-constant">early-init</span>)
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">early-init.el ends here</span>
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgca7248d" class="outline-2">
+<h2 id="orgca7248d"><span class="section-number-2">3.</span> Core Settings</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Package management, sensible defaults, and UTF-8 everywhere.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;;; </span><span class="org-comment">init.el --- Writing Config Init  -*- lexical-binding: t; -*-
+</span><span class="org-comment-delimiter">;;; </span><span class="org-comment">Commentary:
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">Lightweight writing &amp; coding configuration.
+</span><span class="org-comment-delimiter">;;; </span><span class="org-comment">Code:
+</span>
+(<span class="org-keyword">use-package</span> emacs
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:bind</span>
+  ((<span class="org-string">"M-o"</span>     . other-window)
+   (<span class="org-string">"C-x C-r"</span> . recentf-open-files)
+   (<span class="org-string">"C-x k"</span>   . (<span class="org-keyword">lambda</span> () <span class="org-doc">"Kill current buffer."</span> (<span class="org-keyword">interactive</span>)
+                   (kill-buffer (buffer-name))))
+   (<span class="org-string">"RET"</span>     . newline-and-indent)
+   (<span class="org-string">"C-z"</span>     . nil)
+   (<span class="org-string">"C-x C-z"</span> . nil))
+
+  <span class="org-builtin">:custom</span>
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Cursor and display
+</span>  (cursor-type '(bar . 3))
+  (inhibit-startup-message t)
+  (initial-scratch-message nil)
+  (initial-major-mode 'org-mode)
+  (visible-bell nil)
+  (ring-bell-function 'ignore)
+  (use-dialog-box nil)
+  (use-file-dialog nil)
+  (use-short-answers t)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Editing behavior
+</span>  (delete-selection-mode 1)
+  (tab-always-indent 'complete)
+  (tab-width 4)
+  (create-lockfiles nil)
+  (make-backup-files nil)
+  (backup-inhibited t)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Scrolling
+</span>  (scroll-margin 0)
+  (scroll-step 1)
+  (scroll-conservatively 101)
+  (pixel-scroll-precision-mode t)
+  (pixel-scroll-precision-use-momentum nil)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Window behavior
+</span>  (split-width-threshold 170)
+  (split-height-threshold nil)
+  (window-combination-resize t)
+  (help-window-select t)
+  (switch-to-buffer-obey-display-actions t)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">File handling
+</span>  (delete-by-moving-to-trash t)
+  (global-auto-revert-non-file-buffers t)
+  (auto-revert-verbose nil)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">History and recent files
+</span>  (history-length 300)
+  (recentf-max-saved-items 300)
+  (recentf-max-menu-items 15)
+  (savehist-save-minibuffer-history t)
+  (savehist-additional-variables
+   '(kill-ring register-alist mark-ring global-mark-ring
+     search-ring regexp-search-ring))
+  (save-place-file (expand-file-name <span class="org-string">"saveplace"</span> user-emacs-directory))
+  (save-place-limit 600)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Display
+</span>  (display-line-numbers-width 6)
+  (display-line-numbers-widen t)
+  (truncate-lines t)
+  (treesit-font-lock-level 4)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">UTF-8 everywhere
+</span>  (locale-coding-system 'utf-8)
+  (keyboard-coding-system 'utf-8)
+  (savehist-coding-system 'utf-8)
+  (file-name-coding-system 'utf-8)
+  (buffer-file-coding-system 'utf-8)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Search
+</span>  (completion-ignore-case t)
+  (completions-detailed t)
+  (completions-format 'one-column)
+
+  <span class="org-builtin">:init</span>
+  (add-to-list 'default-frame-alist '(alpha-background . 100))
+  (global-auto-revert-mode 1)
+  (global-goto-address-mode 1)
+  (indent-tabs-mode nil)
+  (recentf-mode 1)
+  (repeat-mode 1)
+  (savehist-mode 1)
+  (save-place-mode 1)
+  (winner-mode)
+  (file-name-shadow-mode 1)
+  (prefer-coding-system 'utf-8)
+  (put 'narrow-to-region 'disabled nil)
+  (message (emacs-init-time))
+
+  <span class="org-builtin">:config</span>
+  (modify-coding-system-alist 'file <span class="org-string">""</span> 'utf-8)
+  (<span class="org-keyword">setq</span> custom-file (locate-user-emacs-file <span class="org-string">"custom-vars.el"</span>))
+  (load custom-file 'noerror 'nomessage)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Line numbers in prog-mode
+</span>  (<span class="org-keyword">setq</span> display-line-numbers-type 'absolute)
+  (add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Visual line mode for text modes
+</span>  (add-hook 'text-mode-hook #'visual-line-mode)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Display table for terminal
+</span>  (set-display-table-slot standard-display-table 'vertical-border ?\u2502)
+  (set-display-table-slot standard-display-table 'truncation ?\u2192)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Reset GC after startup
+</span>  (add-hook 'emacs-startup-hook
+            (<span class="org-keyword">lambda</span> ()
+              (<span class="org-keyword">setq</span> gc-cons-threshold (* 16 1024 1024)
+                    gc-cons-percentage 0.1)))
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Load private config if exists
+</span>  (add-hook 'after-init-hook
+            (<span class="org-keyword">lambda</span> ()
+              (<span class="org-keyword">let</span> ((private-file (expand-file-name <span class="org-string">"private.el"</span> user-emacs-directory)))
+                (<span class="org-keyword">when</span> (file-exists-p private-file)
+                  (load private-file)))))
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Package archives
+</span>  (<span class="org-keyword">use-package</span> use-package
+    <span class="org-builtin">:custom</span>
+    (package-archives '((<span class="org-string">"melpa"</span>  . <span class="org-string">"https://melpa.org/packages/"</span>)
+                        (<span class="org-string">"elpa"</span>   . <span class="org-string">"https://elpa.gnu.org/packages/"</span>)
+                        (<span class="org-string">"nongnu"</span> . <span class="org-string">"https://elpa.nongnu.org/nongnu/"</span>)))
+    (use-package-always-ensure t)
+    (use-package-enable-at-startup nil)
+    (package-native-compile t)
+    (warning-minimum-level 'error)))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org5f1e2c0" class="outline-2">
+<h2 id="org5f1e2c0"><span class="section-number-2">4.</span> Theme</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+The Hasliberg theme provides a serene, dark color scheme inspired by the Swiss alps. It supports both dark and light variants with LuvLCh-based color management.
+</p>
+</div>
+
+<div id="outline-container-org2d92565" class="outline-3">
+<h3 id="org2d92565"><span class="section-number-3">4.1.</span> Theme Loading</h3>
+<div class="outline-text-3" id="text-4-1">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Load Hasliberg theme
+</span>(<span class="org-keyword">let</span> ((theme-file (expand-file-name <span class="org-string">"themes/hasliberg-theme.el"</span> user-emacs-directory)))
+  (<span class="org-keyword">if</span> (file-exists-p theme-file)
+      (<span class="org-keyword">progn</span>
+        (load-file theme-file)
+        (load-theme 'hasliberg t))))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgdadfccd" class="outline-3">
+<h3 id="orgdadfccd"><span class="section-number-3">4.2.</span> Hasliberg Theme Source</h3>
+<div class="outline-text-3" id="text-4-2">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;;; </span><span class="org-comment">hasliberg-theme.el --- Serene theme inspired by Swiss alps. -*- lexical-binding:t -*-
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Copyright (C) 2024  Free Software Foundation, Inc.
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Author: Ryota Sawada <a href="mailto:rytswd%40gmail.com">&lt;rytswd@gmail.com&gt;</a>
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">Maintainer: Ryota Sawada <a href="mailto:rytswd%40gmail.com">&lt;rytswd@gmail.com&gt;</a>
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">URL: https://github.com/rytswd/hasliberg-theme
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">Keywords: theme
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">Version: 0.1
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">This program is free software; you can redistribute it and/or modify
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">it under the terms of the GNU General Public License as published by
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">the Free Software Foundation, either version 3 of the License, or
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">(at your option) any later version.
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">This program is distributed in the hope that it will be useful,
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">but WITHOUT ANY WARRANTY; without even the implied warranty of
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">GNU General Public License for more details.
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">You should have received a copy of the GNU General Public License
+</span><span class="org-comment-delimiter">;; </span><span class="org-comment">along with this program.  If not, see <a href="https://www.gnu.org/licenses/">&lt;https://www.gnu.org/licenses/&gt;</a>.
+</span>
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Commentary:
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">The theme is only meant to provide my own prefered colour setup.
+</span>
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Acknowledgments:
+</span>
+<span class="org-comment-delimiter">;; </span><span class="org-comment">A lot of configurations were inspired by ef-themes by Prot.
+</span>
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Code:
+</span>
+<span class="org-comment-delimiter">;;;</span><span class="org-comment">###</span><span class="org-comment"><span class="org-function-name">theme</span></span><span class="org-comment">-</span><span class="org-comment"><span class="org-warning">autoload</span></span><span class="org-comment">
+</span>(<span class="org-keyword">deftheme</span> <span class="org-type">hasliberg</span>
+  <span class="org-doc">"Theme inspired by Swiss alps"</span>
+  <span class="org-builtin">:background-mode</span> 'dark
+  <span class="org-builtin">:kind</span> 'color-scheme)
+
+<span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span><span class="org-comment-delimiter">;;;   </span><span class="org-comment">Configuration
+</span><span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>(<span class="org-keyword">defgroup</span> <span class="org-type">hasliberg-theme</span> nil
+  <span class="org-doc">"Options for hasliberg-theme."</span>
+  <span class="org-builtin">:group</span> 'hasliberg-theme
+  <span class="org-builtin">:prefix</span> <span class="org-string">"hasliberg-theme-"</span>)
+(<span class="org-keyword">defconst</span> <span class="org-variable-name">hasliberg-theme-lch-type</span>
+  '(plist <span class="org-builtin">:options</span> ((<span class="org-builtin">:luminance</span> float)
+                    (<span class="org-builtin">:chroma</span> float)
+                    (<span class="org-builtin">:hue</span> float)))
+  <span class="org-doc">"A plist defining LuvLCh input."</span>)
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--validate-and-set-lch</span> (symbol value)
+  <span class="org-doc">"Set SYMBOL to VALUE if it is a valid LCH colour.
+VALUE must be a plist containing :luminance, :chroma, and :hue with float values.
+Luminance should be between 0 and 100, chroma should be non-negative, and hue should be between 0 and 360."</span>
+  (<span class="org-keyword">let</span> ((luminance (plist-get value <span class="org-builtin">:luminance</span>))
+        (chroma (plist-get value <span class="org-builtin">:chroma</span>))
+        (hue (plist-get value <span class="org-builtin">:hue</span>))
+        (errors '()))
+    (<span class="org-keyword">unless</span> (<span class="org-keyword">and</span> luminance chroma hue)
+      (<span class="org-keyword">push</span> <span class="org-string">"LCH value must include :luminance, :chroma, and :hue"</span> errors))
+    (<span class="org-keyword">unless</span> (<span class="org-keyword">and</span> (floatp luminance) (floatp chroma) (floatp hue))
+      (<span class="org-keyword">push</span> (format <span class="org-string">"LCH components must be float values: %S"</span> value) errors))
+    (<span class="org-keyword">when</span> (<span class="org-keyword">and</span> luminance (<span class="org-keyword">or</span> (&lt; luminance 0) (&gt; luminance 100)))
+      (<span class="org-keyword">push</span> (format <span class="org-string">"Luminance value %f must be between 0 and 100"</span> luminance) errors))
+    (<span class="org-keyword">when</span> (<span class="org-keyword">and</span> chroma (<span class="org-keyword">or</span> (&lt; chroma 0) (&gt; chroma 220)))
+      (<span class="org-keyword">push</span> (format <span class="org-string">"Chroma value %f must be non-negative"</span> chroma) errors))
+    (<span class="org-keyword">when</span> (<span class="org-keyword">and</span> hue (<span class="org-keyword">or</span> (&lt; hue 0) (&gt;= hue 360)))
+      (<span class="org-keyword">push</span> (format <span class="org-string">"Hue value %f must be between 0 and 360"</span> hue) errors))
+    (<span class="org-keyword">if</span> errors
+        (<span class="org-warning">error</span> <span class="org-string">"Invalid LuvLCh value: %s"</span> (string-join (reverse errors) <span class="org-string">"; "</span>))
+      (set-default symbol value))))
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-dark-or-light</span> 'dark
+  <span class="org-doc">"The theme variant, either `dark` or `light`."</span>
+  <span class="org-builtin">:type</span> '(choice (const <span class="org-builtin">:tag</span> <span class="org-string">"Dark"</span> dark)
+                 (const <span class="org-builtin">:tag</span> <span class="org-string">"Light"</span> light))
+  <span class="org-builtin">:group</span> 'hasliberg-theme
+  <span class="org-builtin">:set</span> (<span class="org-keyword">lambda</span> (symbol value)
+         (set-default symbol value)
+         (hasliberg-theme--update))
+  <span class="org-builtin">:initialize</span> 'custom-initialize-default)
+
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-background</span>
+  '(<span class="org-builtin">:luminance</span> 17.877  <span class="org-builtin">:chroma</span>  1.800  <span class="org-builtin">:hue</span> 236.421)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#2A2C2E
+</span>  <span class="org-doc">"The background colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-background-variant</span>
+  '(<span class="org-builtin">:luminance</span>  6.265  <span class="org-builtin">:chroma</span> 11.827  <span class="org-builtin">:hue</span> 252.428)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#00142D
+</span>  <span class="org-doc">"Another background colour with slight variation, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-neutral</span>
+  '(<span class="org-builtin">:luminance</span> 95.074  <span class="org-builtin">:chroma</span> 12.330  <span class="org-builtin">:hue</span> 252.652)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#ECF1FF
+</span>  <span class="org-doc">"The neutral / default font colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-primary</span>
+  '(<span class="org-builtin">:luminance</span> 80.335  <span class="org-builtin">:chroma</span> 40.438  <span class="org-builtin">:hue</span> 241.234)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#A7CBF1
+</span>  <span class="org-doc">"The primary font colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-secondary</span>
+  '(<span class="org-builtin">:luminance</span> 63.743  <span class="org-builtin">:chroma</span> 48.347  <span class="org-builtin">:hue</span> 251.617)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#809BCE
+</span>  <span class="org-doc">"The secondary font colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-accent</span>
+  '(<span class="org-builtin">:luminance</span> 77.610  <span class="org-builtin">:chroma</span> 86.648  <span class="org-builtin">:hue</span>  47.245)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#FBB151
+</span>  <span class="org-doc">"The accent font colour, used sparingly for call-to-action, etc., in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-accent-variant</span>
+  '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#FB74C3
+</span>  <span class="org-doc">"Another accent font colour with slight variation, used sparingly for call-to-action, etc., in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-subtle</span>
+  '(<span class="org-builtin">:luminance</span> 77.751  <span class="org-builtin">:chroma</span> 14.617  <span class="org-builtin">:hue</span> 235.776)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#B4C2CF
+</span>  <span class="org-doc">"The subtle font colour to slightly mix up, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-subtle-variant</span>
+  '(<span class="org-builtin">:luminance</span> 73.823  <span class="org-builtin">:chroma</span> 11.749  <span class="org-builtin">:hue</span> 180.830)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#A4BAB7
+</span>  <span class="org-doc">"Another subtle font colour with slight variation to mix up even more, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-info</span>
+  '(<span class="org-builtin">:luminance</span> 71.365 <span class="org-builtin">:chroma</span> 21.506 <span class="org-builtin">:hue</span> 257.597)      <span class="org-comment-delimiter">;; </span><span class="org-comment">#A8AEC7
+</span>  <span class="org-doc">"The info font colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defcustom</span> <span class="org-variable-name">hasliberg-theme-colour-warning</span>
+  '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603)    <span class="org-comment-delimiter">;; </span><span class="org-comment">#FB74C3
+</span>  <span class="org-doc">"The warning font colour, in LuvLCh values."</span>
+  <span class="org-builtin">:type</span> hasliberg-theme-lch-type
+  <span class="org-builtin">:set</span> 'hasliberg-theme--validate-and-set-lch
+  <span class="org-builtin">:group</span> 'hasliberg-theme)
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-use-dark-standard-colour-palette</span> ()
+  <span class="org-doc">"Use dark standard colour palette for Hasliberg Theme setup."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">setopt</span>
+   hasliberg-theme-dark-or-light 'dark
+   hasliberg-theme-colour-background '(<span class="org-builtin">:luminance</span> 17.877  <span class="org-builtin">:chroma</span>  1.800  <span class="org-builtin">:hue</span> 236.421)
+   hasliberg-theme-colour-background-variant '(<span class="org-builtin">:luminance</span>  6.265  <span class="org-builtin">:chroma</span> 11.827  <span class="org-builtin">:hue</span> 252.428)
+   hasliberg-theme-colour-neutral '(<span class="org-builtin">:luminance</span> 95.074  <span class="org-builtin">:chroma</span> 12.330  <span class="org-builtin">:hue</span> 252.652)
+   hasliberg-theme-colour-primary '(<span class="org-builtin">:luminance</span> 80.335  <span class="org-builtin">:chroma</span> 40.438  <span class="org-builtin">:hue</span> 241.234)
+   hasliberg-theme-colour-secondary '(<span class="org-builtin">:luminance</span> 63.743  <span class="org-builtin">:chroma</span> 48.347  <span class="org-builtin">:hue</span> 251.617)
+   hasliberg-theme-colour-accent '(<span class="org-builtin">:luminance</span> 77.610  <span class="org-builtin">:chroma</span> 86.648  <span class="org-builtin">:hue</span>  47.245)
+   hasliberg-theme-colour-accent-variant '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603)
+   hasliberg-theme-colour-subtle '(<span class="org-builtin">:luminance</span> 77.751  <span class="org-builtin">:chroma</span> 14.617  <span class="org-builtin">:hue</span> 235.776)
+   hasliberg-theme-colour-subtle-variant '(<span class="org-builtin">:luminance</span> 73.823  <span class="org-builtin">:chroma</span> 11.749  <span class="org-builtin">:hue</span> 180.830)
+   hasliberg-theme-colour-info '(<span class="org-builtin">:luminance</span> 62.814  <span class="org-builtin">:chroma</span> 70.124  <span class="org-builtin">:hue</span> 123.247)
+   hasliberg-theme-colour-warning '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603))
+  (hasliberg-theme--update))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-use-dark-orange-colour-palette</span> ()
+  <span class="org-doc">"Use dark orange colour palette for Hasliberg Theme setup."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">setopt</span>
+   hasliberg-theme-dark-or-light 'dark
+   hasliberg-theme-colour-background '(<span class="org-builtin">:luminance</span> 17.877  <span class="org-builtin">:chroma</span>  1.800  <span class="org-builtin">:hue</span> 236.421)
+   hasliberg-theme-colour-background-variant '(<span class="org-builtin">:luminance</span>  6.265  <span class="org-builtin">:chroma</span> 11.827  <span class="org-builtin">:hue</span> 252.428)
+   hasliberg-theme-colour-neutral '(<span class="org-builtin">:luminance</span> 95.074  <span class="org-builtin">:chroma</span> 12.330  <span class="org-builtin">:hue</span> 252.652)
+   hasliberg-theme-colour-primary '(<span class="org-builtin">:luminance</span> 80.335  <span class="org-builtin">:chroma</span> 40.438  <span class="org-builtin">:hue</span>  41.234)
+   hasliberg-theme-colour-secondary '(<span class="org-builtin">:luminance</span> 63.743  <span class="org-builtin">:chroma</span> 48.347  <span class="org-builtin">:hue</span>  51.617)
+   hasliberg-theme-colour-accent '(<span class="org-builtin">:luminance</span> 77.610  <span class="org-builtin">:chroma</span> 86.648  <span class="org-builtin">:hue</span>  47.245)
+   hasliberg-theme-colour-accent-variant '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span>  35.603)
+   hasliberg-theme-colour-subtle '(<span class="org-builtin">:luminance</span> 77.751  <span class="org-builtin">:chroma</span> 14.617  <span class="org-builtin">:hue</span>  35.776)
+   hasliberg-theme-colour-subtle-variant '(<span class="org-builtin">:luminance</span> 73.823  <span class="org-builtin">:chroma</span> 11.749  <span class="org-builtin">:hue</span>  80.830)
+   hasliberg-theme-colour-info '(<span class="org-builtin">:luminance</span> 62.814  <span class="org-builtin">:chroma</span> 70.124  <span class="org-builtin">:hue</span>  23.247)
+   hasliberg-theme-colour-warning '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span>  35.603))
+  (hasliberg-theme--update))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-use-dark-monotonic-colour-palette</span> ()
+  <span class="org-doc">"Use dark monotonic colour palette for Hasliberg Theme setup."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">setopt</span>
+   hasliberg-theme-dark-or-light 'dark
+   hasliberg-theme-colour-background '(<span class="org-builtin">:luminance</span> 17.877  <span class="org-builtin">:chroma</span>  1.800  <span class="org-builtin">:hue</span> 236.421)
+   hasliberg-theme-colour-background-variant '(<span class="org-builtin">:luminance</span>  6.265  <span class="org-builtin">:chroma</span> 11.827  <span class="org-builtin">:hue</span> 252.428)
+   hasliberg-theme-colour-neutral '(<span class="org-builtin">:luminance</span> 95.074  <span class="org-builtin">:chroma</span> 12.330  <span class="org-builtin">:hue</span> 252.652)
+   hasliberg-theme-colour-primary '(<span class="org-builtin">:luminance</span> 93.380 <span class="org-builtin">:chroma</span> 2.848 <span class="org-builtin">:hue</span> 192.490)
+   hasliberg-theme-colour-secondary '(<span class="org-builtin">:luminance</span> 93.535 <span class="org-builtin">:chroma</span> 3.844 <span class="org-builtin">:hue</span> 169.497)
+   hasliberg-theme-colour-accent '(<span class="org-builtin">:luminance</span> 76.373 <span class="org-builtin">:chroma</span> 32.215 <span class="org-builtin">:hue</span> 238.249)
+   hasliberg-theme-colour-accent-variant '(<span class="org-builtin">:luminance</span> 76.373 <span class="org-builtin">:chroma</span> 32.215 <span class="org-builtin">:hue</span> 238.249)
+   hasliberg-theme-colour-subtle '(<span class="org-builtin">:luminance</span> 77.751  <span class="org-builtin">:chroma</span> 14.617  <span class="org-builtin">:hue</span>  35.776)
+   hasliberg-theme-colour-subtle-variant '(<span class="org-builtin">:luminance</span> 73.823  <span class="org-builtin">:chroma</span> 11.749  <span class="org-builtin">:hue</span>  80.830)
+   hasliberg-theme-colour-info '(<span class="org-builtin">:luminance</span> 67.245 <span class="org-builtin">:chroma</span> 10.890 <span class="org-builtin">:hue</span> 19.862)
+   hasliberg-theme-colour-warning '(<span class="org-builtin">:luminance</span> 67.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span>  35.603))
+  (hasliberg-theme--update))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-use-dark-nature-colour-palette</span> ()
+  <span class="org-doc">"Use dark nature colour palette for Hasliberg Theme setup."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">setopt</span>
+   hasliberg-theme-dark-or-light 'dark
+   hasliberg-theme-colour-background '(<span class="org-builtin">:luminance</span> 17.736 <span class="org-builtin">:chroma</span> 13.978 <span class="org-builtin">:hue</span> 146.889)
+   hasliberg-theme-colour-background-variant '(<span class="org-builtin">:luminance</span> 25.925 <span class="org-builtin">:chroma</span> 49.830 <span class="org-builtin">:hue</span> 153.821)
+   hasliberg-theme-colour-neutral '(<span class="org-builtin">:luminance</span> 95.146 <span class="org-builtin">:chroma</span> 12.143 <span class="org-builtin">:hue</span> 253.229)
+   hasliberg-theme-colour-primary '(<span class="org-builtin">:luminance</span> 91.651 <span class="org-builtin">:chroma</span> 82.416 <span class="org-builtin">:hue</span> 128.406)
+   hasliberg-theme-colour-secondary '(<span class="org-builtin">:luminance</span> 84.833 <span class="org-builtin">:chroma</span> 52.641 <span class="org-builtin">:hue</span> 148.810)
+   hasliberg-theme-colour-accent '(<span class="org-builtin">:luminance</span> 75.501 <span class="org-builtin">:chroma</span> 82.984 <span class="org-builtin">:hue</span> 110.610)
+   hasliberg-theme-colour-accent-variant '(<span class="org-builtin">:luminance</span> 56.134 <span class="org-builtin">:chroma</span> 27.575 <span class="org-builtin">:hue</span> 241.601)
+   hasliberg-theme-colour-subtle '(<span class="org-builtin">:luminance</span> 95.771 <span class="org-builtin">:chroma</span> 17.004 <span class="org-builtin">:hue</span> 91.625)
+   hasliberg-theme-colour-subtle-variant '(<span class="org-builtin">:luminance</span> 73.828 <span class="org-builtin">:chroma</span> 11.880 <span class="org-builtin">:hue</span> 80.278)
+   hasliberg-theme-colour-info '(<span class="org-builtin">:luminance</span> 36.998 <span class="org-builtin">:chroma</span> 22.023 <span class="org-builtin">:hue</span> 101.245)
+   hasliberg-theme-colour-warning '(<span class="org-builtin">:luminance</span> 80.484 <span class="org-builtin">:chroma</span> 80.188 <span class="org-builtin">:hue</span> 67.991))
+  (hasliberg-theme--update))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-use-light-standard-colour-palette</span> ()
+  <span class="org-doc">"Use light standard colour palette for Hasliberg Theme setup."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">setopt</span>
+   hasliberg-theme-dark-or-light 'light
+   hasliberg-theme-colour-background '(<span class="org-builtin">:luminance</span> 95.074  <span class="org-builtin">:chroma</span> 12.330  <span class="org-builtin">:hue</span> 252.652)
+   hasliberg-theme-colour-background-variant '(<span class="org-builtin">:luminance</span> 90.425  <span class="org-builtin">:chroma</span>  3.975  <span class="org-builtin">:hue</span> 192.174)
+   hasliberg-theme-colour-neutral '(<span class="org-builtin">:luminance</span> 17.877  <span class="org-builtin">:chroma</span>  1.800  <span class="org-builtin">:hue</span> 236.421)
+   hasliberg-theme-colour-primary '(<span class="org-builtin">:luminance</span> 30.335  <span class="org-builtin">:chroma</span> 40.438  <span class="org-builtin">:hue</span> 241.234)
+   hasliberg-theme-colour-secondary '(<span class="org-builtin">:luminance</span> 13.743  <span class="org-builtin">:chroma</span> 48.347  <span class="org-builtin">:hue</span> 251.617)
+   hasliberg-theme-colour-accent '(<span class="org-builtin">:luminance</span> 52.814  <span class="org-builtin">:chroma</span> 70.124  <span class="org-builtin">:hue</span>  23.247)
+   hasliberg-theme-colour-accent-variant '(<span class="org-builtin">:luminance</span> 17.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603)
+   hasliberg-theme-colour-subtle '(<span class="org-builtin">:luminance</span> 27.751  <span class="org-builtin">:chroma</span> 14.617  <span class="org-builtin">:hue</span> 235.776)
+   hasliberg-theme-colour-subtle-variant '(<span class="org-builtin">:luminance</span> 23.823  <span class="org-builtin">:chroma</span> 11.749  <span class="org-builtin">:hue</span> 180.830)
+   hasliberg-theme-colour-info '(<span class="org-builtin">:luminance</span> 12.814  <span class="org-builtin">:chroma</span> 70.124  <span class="org-builtin">:hue</span> 123.247)
+   hasliberg-theme-colour-warning '(<span class="org-builtin">:luminance</span> 17.236  <span class="org-builtin">:chroma</span> 86.052  <span class="org-builtin">:hue</span> 335.603))
+  (hasliberg-theme--update))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update</span> ()
+  <span class="org-doc">"Based on the base colour input, update the shades, faces, and then reload."</span>
+  (hasliberg-theme--update-shades)
+  (hasliberg-theme--update-all-faces)
+  (load-theme 'hasliberg t))
+(<span class="org-keyword">defvar</span> <span class="org-variable-name">hasliberg-theme--load-path</span> nil
+  <span class="org-doc">"Variable to store the load path of Hasliberg Theme."</span>)
+(<span class="org-keyword">unless</span> hasliberg-theme--load-path
+  (<span class="org-keyword">setq</span> hasliberg-theme--load-path load-file-name))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-reload</span> ()
+  <span class="org-doc">"Re-evaluate the file and reload the config."</span>
+  (<span class="org-keyword">interactive</span>)
+  (load-file hasliberg-theme--load-path)
+  (load-theme 'hasliberg t))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--lch-to-luv</span> (lch)
+  <span class="org-doc">"Convert a colour from LCH to Luv.
+LCH is a plist with properties :luminance, :chroma, and :hue."</span>
+  (<span class="org-keyword">let*</span> ((L (plist-get lch <span class="org-builtin">:luminance</span>))
+         (C (plist-get lch <span class="org-builtin">:chroma</span>))
+         (H-degree (plist-get lch <span class="org-builtin">:hue</span>))
+         (H-radians (* pi (/ H-degree 180.0))))
+    (list <span class="org-builtin">:l</span> L
+          <span class="org-builtin">:u</span> (* C (cos H-radians))
+          <span class="org-builtin">:v</span> (* C (sin H-radians)))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--luv-to-xyz</span> (luv)
+  <span class="org-doc">"Convert a colour from Luv to XYZ.
+Luv is a plist with properties :l, :u and :v."</span>
+  (<span class="org-keyword">let*</span> ((L (plist-get luv <span class="org-builtin">:l</span>))
+         (u (plist-get luv <span class="org-builtin">:u</span>))
+         (v (plist-get luv <span class="org-builtin">:v</span>))
+         (ref-u 0.19783000664283)
+         (ref-v 0.46831999493879)
+         (up (/ (+ u (* 13 L ref-u)) (* 13 L)))
+         (vp (/ (+ v (* 13 L ref-v)) (* 13 L)))
+         (Y (<span class="org-keyword">if</span> (&gt; L 7.9996)
+                (expt (/ (+ L 16) 116.0) 3)
+              (/ L 903.3)))
+         (X (<span class="org-keyword">if</span> (zerop vp) 0
+              (/ (* 9 Y up) (* 4 vp))))
+         (Z (<span class="org-keyword">if</span> (zerop vp) 0
+              (/ (* (- 12 (* 3 up) (* 20 vp)) Y) (* 4 vp)))))
+    (list <span class="org-builtin">:x</span> (* 100 X) <span class="org-builtin">:y</span> (* 100 Y) <span class="org-builtin">:z</span> (* 100 Z))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--xyz-to-rgb</span> (xyz)
+  <span class="org-doc">"Convert a colour from XYZ to RGB.
+XYZ is a plist with properties :x, :y, and :z."</span>
+  (<span class="org-keyword">let*</span> ((X (/ (plist-get xyz <span class="org-builtin">:x</span>) 100.0))
+         (Y (/ (plist-get xyz <span class="org-builtin">:y</span>) 100.0))
+         (Z (/ (plist-get xyz <span class="org-builtin">:z</span>) 100.0))
+         (R-linear (+ (* X 3.2406) (* Y -1.5372) (* Z -0.4986)))
+         (G-linear (+ (* X -0.9689) (* Y 1.8758) (* Z 0.0415)))
+         (B-linear (+ (* X 0.0557) (* Y -0.2040) (* Z 1.0570)))
+         (R (<span class="org-keyword">if</span> (&lt;= R-linear 0.0031308)
+                (* 12.92 R-linear)
+              (- (* 1.055 (expt R-linear (/ 1.0 2.4))) 0.055)))
+         (G (<span class="org-keyword">if</span> (&lt;= G-linear 0.0031308)
+                (* 12.92 G-linear)
+              (- (* 1.055 (expt G-linear (/ 1.0 2.4))) 0.055)))
+         (B (<span class="org-keyword">if</span> (&lt;= B-linear 0.0031308)
+                (* 12.92 B-linear)
+              (- (* 1.055 (expt B-linear (/ 1.0 2.4))) 0.055))))
+    (list <span class="org-builtin">:r</span> (min (max R 0.0) 1.0)
+          <span class="org-builtin">:g</span> (min (max G 0.0) 1.0)
+          <span class="org-builtin">:b</span> (min (max B 0.0) 1.0))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--rgb-to-hex</span> (rgb)
+  <span class="org-doc">"Convert a colour from RGB to Hex.
+RGB is a plist with properties :r, :g, and :b, where each value is in the range [0, 1]."</span>
+  (<span class="org-keyword">let*</span> ((r (round (* (plist-get rgb <span class="org-builtin">:r</span>) 255)))
+         (g (round (* (plist-get rgb <span class="org-builtin">:g</span>) 255)))
+         (b (round (* (plist-get rgb <span class="org-builtin">:b</span>) 255))))
+    (format <span class="org-string">"#%02X%02X%02X"</span> r g b)))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--lch-to-rgb</span> (lch)
+  <span class="org-doc">"Convert a colour from LCH to RGB in Hex.
+LCH is a plist with properties :luminance, :chroma, and :hue."</span>
+  (<span class="org-keyword">let*</span> ((luv (hasliberg-theme--lch-to-luv lch))
+         (xyz (hasliberg-theme--luv-to-xyz luv))
+         (rgb (hasliberg-theme--xyz-to-rgb xyz)))
+    (hasliberg-theme--rgb-to-hex rgb)))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--hex-to-rgb</span> (hex)
+  <span class="org-doc">"Convert a colour from Hex to RGB.
+HEX can be a string in the form \"#RRGGBB\", \"RRGGBB\", \"#RGB\", or \"RGB\"."</span>
+  (<span class="org-keyword">let*</span> ((normalized-hex (<span class="org-keyword">if</span> (eq (aref hex 0) ?#)
+                             (substring hex 1)
+                           hex))
+         (expanded-hex (<span class="org-keyword">if</span> (= (length normalized-hex) 3)
+                           (apply 'concat (mapcar (<span class="org-keyword">lambda</span> (c) (make-string 2 c)) normalized-hex))
+                         normalized-hex)))
+    (<span class="org-keyword">when</span> (not (= (length expanded-hex) 6))
+      (<span class="org-warning">error</span> <span class="org-string">"Invalid hex colour format, expected 3 or 6 characters"</span>))
+    (list <span class="org-builtin">:r</span> (/ (string-to-number (substring expanded-hex 0 2) 16) 255.0)
+          <span class="org-builtin">:g</span> (/ (string-to-number (substring expanded-hex 2 4) 16) 255.0)
+          <span class="org-builtin">:b</span> (/ (string-to-number (substring expanded-hex 4 6) 16) 255.0))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--rgb-to-xyz</span> (rgb)
+  <span class="org-doc">"Convert a colour from RGB to XYZ.
+RGB is a plist with properties :r, :g, and :b,
+where each value is in the range [0, 1]."</span>
+  (<span class="org-keyword">let*</span> ((linearize (<span class="org-keyword">lambda</span> (c)
+                      (<span class="org-keyword">if</span> (&lt;= c 0.04045)
+                          (/ c 12.92)
+                        (expt (/ (+ c 0.055) 1.055) 2.4))))
+         (R-linear (funcall linearize (plist-get rgb <span class="org-builtin">:r</span>)))
+         (G-linear (funcall linearize (plist-get rgb <span class="org-builtin">:g</span>)))
+         (B-linear (funcall linearize (plist-get rgb <span class="org-builtin">:b</span>))))
+    (list <span class="org-builtin">:x</span> (* 100 (+ (* R-linear 0.4124) (* G-linear 0.3576) (* B-linear 0.1805)))
+          <span class="org-builtin">:y</span> (* 100 (+ (* R-linear 0.2126) (* G-linear 0.7152) (* B-linear 0.0722)))
+          <span class="org-builtin">:z</span> (* 100 (+ (* R-linear 0.0193) (* G-linear 0.1192) (* B-linear 0.9505))))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--xyz-to-luv</span> (xyz)
+  <span class="org-doc">"Convert a colour from XYZ to Luv.
+XYZ is a plist with properties :x, :y, and :z."</span>
+  (<span class="org-keyword">let*</span> ((X (/ (plist-get xyz <span class="org-builtin">:x</span>) 100.0))
+         (Y (/ (plist-get xyz <span class="org-builtin">:y</span>) 100.0))
+         (Z (/ (plist-get xyz <span class="org-builtin">:z</span>) 100.0))
+         (ref-X 0.95047)
+         (ref-Y 1.00000)
+         (ref-Z 1.08883)
+         (ref-u (/ (* 4 ref-X) (+ ref-X (* 15 ref-Y) (* 3 ref-Z))))
+         (ref-v (/ (* 9 ref-Y) (+ ref-X (* 15 ref-Y) (* 3 ref-Z))))
+         (u (/ (* 4 X) (+ X (* 15 Y) (* 3 Z))))
+         (v (/ (* 9 Y) (+ X (* 15 Y) (* 3 Z))))
+         (L (<span class="org-keyword">if</span> (&gt; Y 0.008856)
+                (- (* 116 (expt Y (/ 1.0 3))) 16)
+              (* 903.3 Y)))
+         (u-prime (* 13 L (- u ref-u)))
+         (v-prime (* 13 L (- v ref-v))))
+    (list <span class="org-builtin">:l</span> L <span class="org-builtin">:u</span> u-prime <span class="org-builtin">:v</span> v-prime)))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--luv-to-lch</span> (luv)
+  <span class="org-doc">"Convert a colour from Luv to LCH.
+LUV is a plist with properties :l, :u, and :v."</span>
+  (<span class="org-keyword">let*</span> ((L (plist-get luv <span class="org-builtin">:l</span>))
+         (u (plist-get luv <span class="org-builtin">:u</span>))
+         (v (plist-get luv <span class="org-builtin">:v</span>))
+         (C (sqrt (+ (* u u) (* v v))))
+         (H (atan v u))
+         (H-degree (mod (/ (* H 180.0) pi) 360.0))
+         (format-3dp (<span class="org-keyword">lambda</span> (num)
+                       (string-to-number (format <span class="org-string">"%.3f"</span> num)))))
+    (list <span class="org-builtin">:luminance</span> (funcall format-3dp L)
+          <span class="org-builtin">:chroma</span> (funcall format-3dp C)
+          <span class="org-builtin">:hue</span> (funcall format-3dp H-degree))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--rgb-to-lch</span> (hex)
+  <span class="org-doc">"Convert a colour from RGB Hex to LCH in Luv space.
+HEX is a string in the form \"#RRGGBB\"."</span>
+  (<span class="org-keyword">let*</span> ((rgb (hasliberg-theme--hex-to-rgb hex))
+         (xyz (hasliberg-theme--rgb-to-xyz rgb))
+         (luv (hasliberg-theme--xyz-to-luv xyz)))
+    (hasliberg-theme--luv-to-lch luv)))
+
+(<span class="org-keyword">defvar</span> <span class="org-variable-name">hasliberg-theme-shades</span> nil
+  <span class="org-doc">"All shades for the Hasliberg theme colours based on LuvLCh input.
+The values here are not meant to be updated manually."</span>)
+(<span class="org-keyword">defvar</span> <span class="org-variable-name">hasliberg-theme-shades-hash</span> (make-hash-table <span class="org-builtin">:test</span> 'equal)
+  <span class="org-doc">"Hash table of all Hasliberg theme shades for fast lookup.
+The values here are not meant to be updated manually."</span>)
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--generate-lch-shades</span> (base-lch)
+  <span class="org-doc">"Generate a list of shades for a given LCH base colour. This takes in the
+dark / light theme variable into account, and changes the way it generates
+the shades. The higher values (e.g. 600, 700, so on) are meant to provide
+more contrast and appear brighter based on the background.
+
+In case of dark background, the higher values would result in brighter, more
+white colours. In case of light background, they would result in darker, more
+black colours."</span>
+  (<span class="org-keyword">let*</span> ((l (plist-get base-lch <span class="org-builtin">:luminance</span>))
+         (c (plist-get base-lch <span class="org-builtin">:chroma</span>))
+         (h (plist-get base-lch <span class="org-builtin">:hue</span>))
+         (shades '(50 100 200 300 400 500 600 700 800 900 950))
+         (dark-or-light hasliberg-theme-dark-or-light)
+         (luminance-steps
+          (mapcar (<span class="org-keyword">lambda</span> (step)
+                    (<span class="org-keyword">if</span> (eq dark-or-light 'dark)
+                        (+ l (* (- step 500) 0.1))
+                      (- l (* (- step 500) 0.1))))
+                  shades)))
+    (mapcar
+     (<span class="org-keyword">lambda</span> (lum)
+       (hasliberg-theme--lch-to-rgb
+        (list <span class="org-builtin">:luminance</span> lum <span class="org-builtin">:chroma</span> c <span class="org-builtin">:hue</span> h)))
+     luminance-steps)))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--generate-all-shades</span> ()
+  <span class="org-doc">"Generate all shades for the colours defined with customization with the prefix of `</span><span class="org-doc"><span class="org-constant">hasliberg-theme-colour-</span></span><span class="org-doc">'."</span>
+  (<span class="org-keyword">let*</span> ((prefix <span class="org-string">"hasliberg-theme-colour-"</span>)
+         (pflen (length prefix))
+         (customs '(hasliberg-theme-colour-background
+                    hasliberg-theme-colour-background-variant
+                    hasliberg-theme-colour-neutral
+                    hasliberg-theme-colour-primary
+                    hasliberg-theme-colour-secondary
+                    hasliberg-theme-colour-accent
+                    hasliberg-theme-colour-accent-variant
+                    hasliberg-theme-colour-subtle
+                    hasliberg-theme-colour-subtle-variant
+                    hasliberg-theme-colour-info
+                    hasliberg-theme-colour-warning))
+         (colours (<span class="org-keyword">cl-loop</span> for c in customs
+                           collect (cons (intern (substring (symbol-name c) pflen))
+                                         (symbol-value c)))))
+    (mapcar
+     (<span class="org-keyword">lambda</span> (colour)
+       (<span class="org-keyword">let*</span> ((name (car colour))
+              (base-lch (cdr colour))
+              (shades (hasliberg-theme--generate-lch-shades base-lch)))
+         `(,name . ,(cl-pairlis '(50 100 200 300 400 500 600 700 800 900 950) shades))))
+     colours)))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-shades</span> ()
+  <span class="org-doc">"Update the shades and hash table based on the colour variables."</span>
+  (<span class="org-keyword">setq</span> hasliberg-theme-shades (hasliberg-theme--generate-all-shades))
+  (clrhash hasliberg-theme-shades-hash)
+  (<span class="org-keyword">cl-loop</span> for (name . shades) in hasliberg-theme-shades
+           do (<span class="org-keyword">cl-loop</span> for (shade-name . shade-value) in shades
+                       do (puthash (format <span class="org-string">"%s-%s"</span> name shade-name)
+                                   shade-value
+                                   hasliberg-theme-shades-hash))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme-hex-for</span> (key)
+  <span class="org-doc">"Retrieve the Hex colour using a hashed KEY."</span>
+  (gethash (symbol-name key) hasliberg-theme-shades-hash))
+
+<span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span><span class="org-comment-delimiter">;;;   </span><span class="org-comment">Faces (Fonts)
+</span><span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>(<span class="org-keyword">defface</span> <span class="org-variable-name">oblique-only</span>
+  '((t <span class="org-builtin">:inherit</span> default
+       <span class="org-builtin">:slant</span> oblique))
+  <span class="org-doc">"A custom face only to give oblique look"</span>)
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-standard-faces</span> ()
+  (custom-theme-set-faces
+   'hasliberg
+   <span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span>   <span class="org-comment-delimiter">;;;   </span><span class="org-comment">Basic Faces
+</span>   <span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>   `(default
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(bold ((t <span class="org-builtin">:weight</span> bold)))
+   `(italic
+     ((t <span class="org-builtin">:inherit</span> (default oblique-only))))
+   `(bold-italic ((t <span class="org-builtin">:inherit</span> (bold oblique-only))))
+   `(link
+     ((t <span class="org-builtin">:inherit</span> (default oblique-only)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-400))))
+   `(highlight
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-variant-700))))
+
+   `(cursor ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'accent-700))))
+   `(region
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-700)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'subtle-600))))
+   `(secondary-selection
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-variant-600)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'subtle-600))))
+   `(whitespace-space ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'background-600))))
+   `(whitespace-tab ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'background-600))))
+
+   `(isearch ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'primary-300))))
+   `(success ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'info-700))))
+   `(warning ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'warning-500))))
+   `(minibuffer-prompt ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-500)
+                           <span class="org-builtin">:weight</span> semibold)))
+
+   <span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span>   <span class="org-comment-delimiter">;;;   </span><span class="org-comment">Visual Elements
+</span>   <span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>   `(fringe
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-100))))
+   `(menu
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-300)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(scroll-bar
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-300)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(tool-bar
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-300)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(vertical-border
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'background-300))))
+   `(header-line
+     ((t <span class="org-builtin">:inherit</span> oblique-only
+         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-300))))
+   `(tab-bar
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(tab-bar-tab
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(tab-bar-inactive
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-700))))
+   `(tab-bar-tab-group-current
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500)
+         <span class="org-builtin">:underline</span> t)))
+   `(tab-bar-tab-group-inactive
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'secondary-400))))
+
+   `(child-frame-border ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'primary-300))))
+   <span class="org-comment-delimiter">;; </span><span class="org-comment">Mode Line
+</span>   `(mode-line
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-300))))
+   `(mode-line-active
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-300)
+         <span class="org-builtin">:overline</span>   ,(hasliberg-theme-hex-for 'neutral-500))))
+   `(mode-line-inactive
+     ((t <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-200)
+         <span class="org-builtin">:underline</span>  nil
+         <span class="org-builtin">:overline</span>   nil)))
+
+   <span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span>   <span class="org-comment-delimiter">;;;   </span><span class="org-comment">Line Numbers
+</span>   <span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>   `(line-number
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:height</span> 0.85
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-50))))
+   `(line-number-current-line
+     ((t <span class="org-builtin">:inherit</span> line-number
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-500)
+         <span class="org-builtin">:weight</span> semibold)))
+   `(line-number-major-tick
+     ((t <span class="org-builtin">:inherit</span> line-number
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-600))))
+   `(line-number-minor-tick
+     ((t <span class="org-builtin">:inherit</span> line-number)))
+
+   <span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span>   <span class="org-comment-delimiter">;;;   </span><span class="org-comment">Font lock
+</span>   <span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>   `(font-lock-string-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-500)
+         <span class="org-builtin">:weight</span> regular)))
+   `(font-lock-function-name-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-400)
+         <span class="org-builtin">:weight</span> regular)))
+   `(font-lock-variable-name-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-400))))
+   `(font-lock-constant-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-700)
+         <span class="org-builtin">:weight</span> semibold)))
+   `(font-lock-type-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-600)
+         <span class="org-builtin">:weight</span> regular)))
+   `(font-lock-keyword-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-700)
+         <span class="org-builtin">:weight</span> semibold)))
+   `(font-lock-builtin-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-400))))
+   `(font-lock-property-name-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'secondary-700))))
+
+   `(font-lock-negation-char-face
+     ((t <span class="org-builtin">:inherit</span> bold
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'secondary-500))))
+   `(font-lock-preprocessor-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-300))))
+
+   `(font-lock-comment-face
+     ((t <span class="org-builtin">:inherit</span> (fixed-pitch oblique-only)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-200)
+         <span class="org-builtin">:weight</span> light)))
+   `(font-lock-comment-delimiter-face
+     ((t <span class="org-builtin">:inherit</span> (fixed-pitch oblique-only)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-200)
+         <span class="org-builtin">:weight</span> light)))
+   `(font-lock-doc-face
+     ((t <span class="org-builtin">:inherit</span> (fixed-pitch oblique-only)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'info-700))))
+
+   `(font-lock-property-use-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-600))))
+   `(font-lock-regexp-grouping-backslash
+     ((t <span class="org-builtin">:inherit</span> bold
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'subtle-variant-500))))
+   `(font-lock-regexp-grouping-construct
+     ((t <span class="org-builtin">:inherit</span> bold
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'subtle-variant-500))))
+   `(font-lock-warning-face
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'warning-500))))
+
+   <span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span>   <span class="org-comment-delimiter">;;;   </span><span class="org-comment">Org Mode
+</span>   <span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>   `(org-document-title
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-700)
+         <span class="org-builtin">:height</span> 3.0)))
+   `(org-level-1
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-500)
+         <span class="org-builtin">:height</span> 1.5)))
+   `(org-level-2
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-600)
+         <span class="org-builtin">:height</span> 1.25)))
+   `(org-level-3
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-700)
+         <span class="org-builtin">:height</span> 1.125)))
+   `(org-level-4
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-variant-800)
+         <span class="org-builtin">:height</span> 1.0625)))
+   `(org-level-5
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-variant-900)
+         <span class="org-builtin">:height</span> 1.0625)))
+   `(org-level-6
+     ((t <span class="org-builtin">:inherit</span> default
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-variant-900))))
+   `(org-special-keyword
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:weight</span> thin
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-200))))
+   `(org-code
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-500))))
+   `(org-verbatim
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-400)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-400))))
+   `(org-ellipsis
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-700)
+         <span class="org-builtin">:underline</span> nil
+         <span class="org-builtin">:height</span> 0.7)))
+   `(org-hide ((t <span class="org-builtin">:height</span> 1.2)))
+   `(org-block
+     ((t <span class="org-builtin">:inherit</span> (default)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'subtle-variant-500))))
+   `(org-block-begin-line
+     ((t <span class="org-builtin">:inherit</span> (fixed-pitch oblique-only)
+         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-400)
+         <span class="org-builtin">:overline</span>   ,(hasliberg-theme-hex-for 'background-700)
+         <span class="org-builtin">:height</span> 0.80)))
+   `(org-block-end-line
+     ((t <span class="org-builtin">:inherit</span> (fixed-pitch oblique-only)
+         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-500)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-400)
+         <span class="org-builtin">:underline</span> (<span class="org-builtin">:color</span> ,(hasliberg-theme-hex-for 'background-700) <span class="org-builtin">:position</span> 0)
+         <span class="org-builtin">:height</span> 0.75)))
+   `(org-quote
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-900) <span class="org-builtin">:slant</span> oblique <span class="org-builtin">:height</span> 1.1)))
+   `(org-verse
+     ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-600))))
+   `(org-table
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'background-600)
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-600))))
+
+   `(org-drawer ((t <span class="org-builtin">:inherit</span> (fixed-pitch font-lock-comment-face))))
+   `(org-property-value ((t <span class="org-builtin">:inherit</span> (fixed-pitch font-lock-comment-face))))
+   `(org-tag ((t <span class="org-builtin">:inherit</span> fixed-pitch <span class="org-builtin">:height</span> 0.7)))
+   `(org-document-info-keyword
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-300)
+         <span class="org-builtin">:height</span> 0.8)))
+   `(org-meta-line ((t <span class="org-builtin">:inherit</span> org-document-info-keyword)))
+   `(org-checkbox ((t <span class="org-builtin">:inherit</span> fixed-pitch <span class="org-builtin">:box</span> nil)))
+
+   `(org-headline-done ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-200))))
+   `(org-agenda-structure ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'primary-200))))
+   `(org-agenda-done ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-100))))
+   `(org-scheduled-today ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'neutral-500))))
+   ))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-echo-buffer</span> ()
+  (<span class="org-keyword">dolist</span> (buffer (list <span class="org-string">" *Minibuf-0*"</span> <span class="org-string">" *Echo Area 0*"</span>
+                        <span class="org-string">" *Minibuf-1*"</span> <span class="org-string">" *Echo Area 1*"</span>))
+    (<span class="org-keyword">when</span> (get-buffer buffer)
+      (<span class="org-keyword">with-current-buffer</span> buffer
+        (face-remap-add-relative 'default 'font-lock-preprocessor-face)))))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-org-related-faces</span> ()
+  (custom-theme-set-faces
+   'hasliberg
+   `(org-modern-todo ((t <span class="org-builtin">:inherit</span> fixed-pitch
+                         <span class="org-builtin">:background</span> ,(hasliberg-theme-hex-for 'primary-600))))
+   `(org-modern-symbol ((t <span class="org-builtin">:inherit</span> fixed-pitch)))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-markdown-faces</span> ()
+  (custom-theme-set-faces
+   'hasliberg
+   `(markdown-header-face-1 ((t <span class="org-builtin">:inherit</span> org-level-1)))
+   `(markdown-header-face-2 ((t <span class="org-builtin">:inherit</span> org-level-2)))
+   `(markdown-header-face-3 ((t <span class="org-builtin">:inherit</span> org-level-3)))
+   `(markdown-header-face-4 ((t <span class="org-builtin">:inherit</span> org-level-4)))
+   `(markdown-header-face-5 ((t <span class="org-builtin">:inherit</span> org-level-5)))
+   `(markdown-header-delimiter-face
+     ((t <span class="org-builtin">:inherit</span> fixed-pitch
+         <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-200)
+         <span class="org-builtin">:height</span> 1.1)))
+   `(markdown-language-keyword-face ((t <span class="org-builtin">:inherit</span> org-block)))
+   `(markdown-table-face ((t <span class="org-builtin">:inherit</span> org-table)))
+   `(markdown-pre-face ((t <span class="org-builtin">:inherit</span> org-block)))))
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-language-specific-faces</span> ()
+  (custom-theme-set-faces
+   'hasliberg
+   `(sh-quoted-exec ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-600))))
+   `(sh-heredoc ((t <span class="org-builtin">:foreground</span> ,(hasliberg-theme-hex-for 'accent-700))))))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">hasliberg-theme--update-all-faces</span> ()
+  <span class="org-doc">"Update all faces."</span>
+  (hasliberg-theme--update-standard-faces)
+  (hasliberg-theme--update-echo-buffer)
+  (hasliberg-theme--update-org-related-faces)
+  (hasliberg-theme--update-markdown-faces)
+  (hasliberg-theme--update-language-specific-faces))
+
+<span class="org-comment-delimiter">;;;;</span><span class="org-comment">----------------------------------------
+</span><span class="org-comment-delimiter">;;;   </span><span class="org-comment">Finalise
+</span><span class="org-comment-delimiter">;;</span><span class="org-comment">------------------------------------------
+</span>(hasliberg-theme--update-shades)
+(hasliberg-theme--update-all-faces)
+(<span class="org-keyword">when</span> load-file-name
+  (add-to-list 'custom-theme-load-path
+               (file-name-as-directory (file-name-directory load-file-name))))
+
+(provide-theme 'hasliberg)
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgdc190f9" class="outline-2">
+<h2 id="orgdc190f9"><span class="section-number-2">5.</span> Workspaces &amp; Projects</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orgc7ef253" class="outline-3">
+<h3 id="orgc7ef253"><span class="section-number-3">5.1.</span> Display Buffer Rules</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+Control where special buffers appear.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Display buffer rules for side windows
+</span>(<span class="org-keyword">use-package</span> window
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (display-buffer-alist
+   '((<span class="org-string">"\\*</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">(</span></span><span class="org-string">Backtrace</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">Warnings</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">Compile-Log</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">Messages</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">Occur</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">eldoc</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">)</span></span><span class="org-string">\\*"</span>
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 0))
+     (<span class="org-string">"\\*</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">(</span></span><span class="org-string">[Hh]elp</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">)</span></span><span class="org-string">\\*"</span>
+      (display-buffer-in-side-window)
+      (window-width . 75)
+      (side . right)
+      (slot . 0))
+     (<span class="org-string">"\\*</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">(</span></span><span class="org-string">Flymake diagnostics</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">xref</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">Completions</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">)</span></span><span class="org-string">"</span>
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 1))
+     (<span class="org-string">"\\*</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">(</span></span><span class="org-string">grep</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">|</span></span><span class="org-string">find</span><span class="org-string"><span class="org-regexp-grouping-backslash">\\</span></span><span class="org-string"><span class="org-regexp-grouping-construct">)</span></span><span class="org-string">\\*"</span>
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 2)))))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org3ba0f44" class="outline-3">
+<h3 id="org3ba0f44"><span class="section-number-3">5.2.</span> Tab Bar (Workspaces)</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+Each tab is an independent workspace with its own window layout. Use <code>M-1</code> through <code>M-9</code> to switch instantly between workspaces.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Tab Bar Mode - workspace tabs
+</span>(<span class="org-keyword">use-package</span> tab-bar
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:config</span>
+  (tab-bar-mode 1)
+
+  <span class="org-builtin">:custom</span>
+  (tab-bar-show 1)
+  (tab-bar-close-button-show nil)
+  (tab-bar-new-button-show nil)
+  (tab-bar-tab-hints t)
+  (tab-bar-tab-name-function 'tab-bar-tab-name-truncated)
+  (tab-bar-tab-name-truncated-max 20)
+  (tab-bar-new-tab-choice <span class="org-string">"*scratch*"</span>)
+  (tab-bar-new-tab-to 'rightmost)
+  (tab-bar-close-tab-select 'recent)
+  (tab-bar-position 'top)
+  (tab-bar-format '(tab-bar-format-tabs tab-bar-separator))
+  (tab-bar-history-mode 1)
+
+  <span class="org-builtin">:bind</span>
+  ((<span class="org-string">"C-x t n"</span> . tab-bar-new-tab)
+   (<span class="org-string">"C-x t c"</span> . tab-bar-close-tab)
+   (<span class="org-string">"C-x t o"</span> . tab-bar-switch-to-next-tab)
+   (<span class="org-string">"C-&lt;tab&gt;"</span> . tab-bar-switch-to-next-tab)
+   (<span class="org-string">"C-x t O"</span> . tab-bar-switch-to-prev-tab)
+   (<span class="org-string">"C-S-&lt;tab&gt;"</span> . tab-bar-switch-to-prev-tab)
+   (<span class="org-string">"C-x t r"</span> . tab-bar-rename-tab)
+   (<span class="org-string">"C-x t m"</span> . tab-bar-move-tab)
+   <span class="org-comment-delimiter">;; </span><span class="org-comment">Quick workspace switching (M-1 through M-9)
+</span>   (<span class="org-string">"M-1"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 1)))
+   (<span class="org-string">"M-2"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 2)))
+   (<span class="org-string">"M-3"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 3)))
+   (<span class="org-string">"M-4"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 4)))
+   (<span class="org-string">"M-5"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 5)))
+   (<span class="org-string">"M-6"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 6)))
+   (<span class="org-string">"M-7"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 7)))
+   (<span class="org-string">"M-8"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 8)))
+   (<span class="org-string">"M-9"</span> . (<span class="org-keyword">lambda</span> () (<span class="org-keyword">interactive</span>) (tab-bar-select-tab 9)))
+   <span class="org-comment-delimiter">;; </span><span class="org-comment">History
+</span>   (<span class="org-string">"C-x t &lt;left&gt;"</span> . tab-bar-history-back)
+   (<span class="org-string">"C-x t &lt;right&gt;"</span> . tab-bar-history-forward)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Custom tab naming with project context
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/tab-bar-tab-name-with-project</span> ()
+  <span class="org-doc">"Generate tab name showing project and buffer."</span>
+  (<span class="org-keyword">let</span> ((project-name (<span class="org-keyword">when</span> (project-current)
+                        (file-name-nondirectory
+                         (directory-file-name
+                          (project-root (project-current))))))
+        (buffer-name (buffer-name)))
+    (<span class="org-keyword">if</span> project-name
+        (format <span class="org-string">"%s: %s"</span> project-name buffer-name)
+      buffer-name)))
+(<span class="org-keyword">setq</span> tab-bar-tab-name-function 'fu/tab-bar-tab-name-with-project)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Tab bar appearance matching current theme
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/tab-bar-setup-appearance</span> ()
+  <span class="org-doc">"Dynamically customize tab-bar to match the current theme."</span>
+  (<span class="org-keyword">let*</span> ((mode-line-bg (face-attribute 'mode-line <span class="org-builtin">:background</span> nil 'default))
+         (mode-line-fg (face-attribute 'mode-line <span class="org-builtin">:foreground</span> nil 'default))
+         (mode-line-inactive-bg (face-attribute 'mode-line-inactive <span class="org-builtin">:background</span> nil 'default))
+         (mode-line-inactive-fg (face-attribute 'mode-line-inactive <span class="org-builtin">:foreground</span> nil 'default))
+         (default-bg (face-attribute 'default <span class="org-builtin">:background</span> nil 'default))
+         (default-fg (face-attribute 'default <span class="org-builtin">:foreground</span> nil 'default))
+         (highlight-bg (<span class="org-keyword">or</span> (<span class="org-keyword">and</span> (face-attribute 'highlight <span class="org-builtin">:background</span> nil 'default)
+                                (not (string= (face-attribute 'highlight <span class="org-builtin">:background</span> nil 'default) <span class="org-string">"unspecified"</span>))
+                                (face-attribute 'highlight <span class="org-builtin">:background</span> nil 'default))
+                           mode-line-bg))
+         (has-mode-line (<span class="org-keyword">and</span> (stringp mode-line-bg)
+                             (not (string= mode-line-bg <span class="org-string">"unspecified"</span>)))))
+    (<span class="org-keyword">if</span> has-mode-line
+        (set-face-attribute 'tab-bar-tab nil
+                            <span class="org-builtin">:foreground</span> mode-line-fg
+                            <span class="org-builtin">:background</span> highlight-bg
+                            <span class="org-builtin">:weight</span> 'bold
+                            <span class="org-builtin">:box</span> `(<span class="org-builtin">:line-width</span> 2 <span class="org-builtin">:color</span> ,highlight-bg <span class="org-builtin">:style</span> nil)
+                            <span class="org-builtin">:inherit</span> 'unspecified)
+      (set-face-attribute 'tab-bar-tab nil
+                          <span class="org-builtin">:inherit</span> 'mode-line
+                          <span class="org-builtin">:weight</span> 'bold
+                          <span class="org-builtin">:box</span> nil))
+    (<span class="org-keyword">if</span> (<span class="org-keyword">and</span> (stringp mode-line-inactive-bg)
+             (not (string= mode-line-inactive-bg <span class="org-string">"unspecified"</span>)))
+        (set-face-attribute 'tab-bar-tab-inactive nil
+                            <span class="org-builtin">:foreground</span> mode-line-inactive-fg
+                            <span class="org-builtin">:background</span> mode-line-inactive-bg
+                            <span class="org-builtin">:weight</span> 'normal
+                            <span class="org-builtin">:box</span> `(<span class="org-builtin">:line-width</span> 2 <span class="org-builtin">:color</span> ,mode-line-inactive-bg <span class="org-builtin">:style</span> nil)
+                            <span class="org-builtin">:inherit</span> 'unspecified)
+      (set-face-attribute 'tab-bar-tab-inactive nil
+                          <span class="org-builtin">:inherit</span> 'mode-line-inactive
+                          <span class="org-builtin">:weight</span> 'normal
+                          <span class="org-builtin">:box</span> nil))
+    (set-face-attribute 'tab-bar nil
+                        <span class="org-builtin">:background</span> (<span class="org-keyword">if</span> (<span class="org-keyword">and</span> (stringp default-bg)
+                                             (not (string= default-bg <span class="org-string">"unspecified"</span>)))
+                                        default-bg
+                                      (face-attribute 'mode-line-inactive <span class="org-builtin">:background</span> nil 'default))
+                        <span class="org-builtin">:foreground</span> default-fg
+                        <span class="org-builtin">:box</span> nil
+                        <span class="org-builtin">:inherit</span> 'unspecified)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Refresh tab-bar appearance when theme changes
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/tab-bar-refresh-appearance</span> (<span class="org-type">&amp;rest</span> _)
+  <span class="org-doc">"Refresh tab-bar appearance after theme changes."</span>
+  (<span class="org-keyword">when</span> (fboundp 'fu/tab-bar-setup-appearance)
+    (fu/tab-bar-setup-appearance)))
+(advice-add 'load-theme <span class="org-builtin">:after</span> #'fu/tab-bar-refresh-appearance)
+(advice-add 'enable-theme <span class="org-builtin">:after</span> #'fu/tab-bar-refresh-appearance)
+
+(<span class="org-keyword">if</span> (daemonp)
+    (add-hook 'after-make-frame-functions
+              (<span class="org-keyword">lambda</span> (frame)
+                (<span class="org-keyword">with-selected-frame</span> frame
+                  (fu/tab-bar-setup-appearance))))
+  (fu/tab-bar-setup-appearance))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgee6b3b2" class="outline-3">
+<h3 id="orgee6b3b2"><span class="section-number-3">5.3.</span> Project Management</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+Built-in project.el with custom root markers and project-aware tab creation.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Project Management
+</span>(<span class="org-keyword">use-package</span> project
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (project-list-file (expand-file-name <span class="org-string">"projects"</span> user-emacs-directory))
+  (project-switch-commands
+   '((project-find-file <span class="org-string">"Find file"</span> ?f)
+     (project-find-regexp <span class="org-string">"Find regexp"</span> ?g)
+     (project-find-dir <span class="org-string">"Find directory"</span> ?d)
+     (project-dired <span class="org-string">"Dired"</span> ?D)
+     (project-vc-dir <span class="org-string">"VC-Dir"</span> ?v)
+     (project-shell <span class="org-string">"Shell"</span> ?s)
+     (project-eshell <span class="org-string">"Eshell"</span> ?e)
+     (magit-project-status <span class="org-string">"Magit"</span> ?m)
+     (project-compile <span class="org-string">"Compile"</span> ?c)
+     (project-switch-to-buffer <span class="org-string">"Switch buffer"</span> ?b)))
+  (project-remember-projects-under <span class="org-string">"~/Projects"</span> t)
+  <span class="org-builtin">:bind</span>
+  ((<span class="org-string">"C-x p C"</span> . project-recompile)
+   (<span class="org-string">"C-x p m"</span> . magit-project-status))
+  <span class="org-builtin">:config</span>
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Custom project root markers
+</span>  (<span class="org-keyword">defun</span> <span class="org-function-name">fu/project-try-local</span> (dir)
+    <span class="org-doc">"Try to find a project root in DIR by looking for marker files."</span>
+    (<span class="org-keyword">let</span> ((markers '(<span class="org-string">".project"</span> <span class="org-string">".projectile"</span> <span class="org-string">"package.json"</span> <span class="org-string">"Cargo.toml"</span>
+                     <span class="org-string">"setup.py"</span> <span class="org-string">"requirements.txt"</span> <span class="org-string">"pom.xml"</span> <span class="org-string">"build.gradle"</span>)))
+      (cl-some (<span class="org-keyword">lambda</span> (marker)
+                 (<span class="org-keyword">when-let*</span> ((root (locate-dominating-file dir marker)))
+                   (cons 'transient root)))
+               markers)))
+  (add-hook 'project-find-functions #'fu/project-try-local)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Ignore common build directories
+</span>  (add-to-list 'project-vc-ignores <span class="org-string">"node_modules"</span>)
+  (add-to-list 'project-vc-ignores <span class="org-string">"target"</span>)
+  (add-to-list 'project-vc-ignores <span class="org-string">"build"</span>)
+  (add-to-list 'project-vc-ignores <span class="org-string">"dist"</span>)
+  (add-to-list 'project-vc-ignores <span class="org-string">".venv"</span>)
+  (add-to-list 'project-vc-ignores <span class="org-string">"__pycache__"</span>))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Open project in a new workspace tab
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/project-tab-bar-new</span> ()
+  <span class="org-doc">"Switch to a project in a new tab."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">let*</span> ((project-dir (project-prompt-project-dir))
+         (project-name (file-name-nondirectory
+                       (directory-file-name project-dir))))
+    (tab-bar-new-tab)
+    (<span class="org-keyword">let</span> ((project-current-directory-override project-dir))
+      (project-switch-project project-dir))))
+(global-set-key (kbd <span class="org-string">"C-x p t"</span>) #'fu/project-tab-bar-new)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgf725209" class="outline-3">
+<h3 id="orgf725209"><span class="section-number-3">5.4.</span> Workspace Presets</h3>
+<div class="outline-text-3" id="text-5-4">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Workspace presets
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/tab-bar-workspace-writing</span> ()
+  <span class="org-doc">"Create a focused writing workspace."</span>
+  (<span class="org-keyword">interactive</span>)
+  (tab-bar-new-tab)
+  (tab-bar-rename-tab <span class="org-string">"Writing"</span>)
+  (delete-other-windows)
+  (<span class="org-keyword">when</span> (file-exists-p <span class="org-string">"~/org-roam"</span>)
+    (dired <span class="org-string">"~/org-roam"</span>)))
+
+(<span class="org-keyword">defun</span> <span class="org-function-name">fu/tab-bar-workspace-coding</span> ()
+  <span class="org-doc">"Create a coding workspace with three-pane layout."</span>
+  (<span class="org-keyword">interactive</span>)
+  (tab-bar-new-tab)
+  (tab-bar-rename-tab <span class="org-string">"Coding"</span>)
+  (delete-other-windows)
+  (<span class="org-keyword">when</span> (file-exists-p <span class="org-string">"~/Projects"</span>)
+    (dired <span class="org-string">"~/Projects"</span>))
+  (split-window-right)
+  (other-window 1)
+  (split-window-below))
+
+(global-set-key (kbd <span class="org-string">"C-x t w w"</span>) #'fu/tab-bar-workspace-writing)
+(global-set-key (kbd <span class="org-string">"C-x t w c"</span>) #'fu/tab-bar-workspace-coding)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgc5209d4" class="outline-3">
+<h3 id="orgc5209d4"><span class="section-number-3">5.5.</span> Session Persistence</h3>
+<div class="outline-text-3" id="text-5-5">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Desktop save mode for session persistence
+</span>(<span class="org-keyword">use-package</span> desktop
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (desktop-restore-frames t)
+  (desktop-restore-in-current-display t)
+  (desktop-restore-forces-onscreen nil)
+  (desktop-dirname user-emacs-directory)
+  (desktop-path (list user-emacs-directory))
+  <span class="org-builtin">:config</span>
+  (desktop-save-mode 1))
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org1f03321" class="outline-2">
+<h2 id="org1f03321"><span class="section-number-2">6.</span> Completion</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+Built-in completion using icomplete-vertical-mode with flex matching. Zero external packages.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;;; </span><span class="org-comment">Minibuffer Completion UI
+</span>(<span class="org-keyword">use-package</span> icomplete
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:init</span>
+  (icomplete-vertical-mode 1)
+  <span class="org-builtin">:custom</span>
+  (icomplete-delay-completions-threshold 0)
+  (icomplete-compute-delay 0)
+  (icomplete-show-matches-on-no-input t)
+  (icomplete-scroll t)
+  (icomplete-prospects-height 10)
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> icomplete-minibuffer-map
+         (<span class="org-string">"RET"</span> . icomplete-force-complete-and-exit)
+         (<span class="org-string">"TAB"</span> . icomplete-force-complete)
+         (<span class="org-string">"C-n"</span> . icomplete-forward-completions)
+         (<span class="org-string">"C-p"</span> . icomplete-backward-completions)))
+
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Completion Styles
+</span>(<span class="org-keyword">use-package</span> minibuffer
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (completion-styles '(flex basic partial-completion emacs22))
+  (completion-category-defaults nil)
+  (completion-category-overrides '((file (styles partial-completion))))
+  (completion-ignore-case t)
+  (read-buffer-completion-ignore-case t)
+  (read-file-name-completion-ignore-case t)
+  (completions-detailed t)
+  (completions-format 'one-column)
+  (completions-max-height 20))
+
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Recent Files
+</span>(<span class="org-keyword">use-package</span> recentf
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:init</span>
+  (recentf-mode 1)
+  <span class="org-builtin">:custom</span>
+  (recentf-max-saved-items 100)
+  <span class="org-builtin">:bind</span> (<span class="org-string">"C-x C-r"</span> . recentf-open-files))
+
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Completion History
+</span>(<span class="org-keyword">use-package</span> savehist
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:init</span>
+  (savehist-mode 1))
+
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">Built-in search commands
+</span>(global-set-key (kbd <span class="org-string">"M-g i"</span>) 'imenu)
+(global-set-key (kbd <span class="org-string">"C-c s l"</span>) 'occur)
+(global-set-key (kbd <span class="org-string">"C-c s g"</span>) 'grep)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org5d61d81" class="outline-2">
+<h2 id="org5d61d81"><span class="section-number-2">7.</span> Distraction-Free Writing</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+Olivetti centers text for a focused writing experience. Toggle with <code>F9</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Distraction-Free Writing
+</span>(<span class="org-keyword">use-package</span> olivetti
+  <span class="org-builtin">:bind</span> (<span class="org-string">"&lt;f9&gt;"</span> . olivetti-mode)
+  <span class="org-builtin">:custom</span>
+  (olivetti-body-width 80)
+  (olivetti-recall-visual-line-mode-entry-state t))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgd9f4ce5" class="outline-2">
+<h2 id="orgd9f4ce5"><span class="section-number-2">8.</span> Spell Checking</h2>
+<div class="outline-text-2" id="text-8">
+<p>
+Flyspell with automatic detection of aspell or hunspell.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Spell Checking
+</span>(<span class="org-keyword">use-package</span> flyspell
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (ispell-program-name
+   (<span class="org-keyword">cond</span> ((executable-find <span class="org-string">"aspell"</span>) <span class="org-string">"aspell"</span>)
+         ((executable-find <span class="org-string">"hunspell"</span>) <span class="org-string">"hunspell"</span>)
+         (t <span class="org-string">"ispell"</span>)))
+  <span class="org-builtin">:bind</span>
+  ((<span class="org-string">"&lt;f5&gt;"</span> . flyspell-mode)
+   (<span class="org-string">"&lt;f6&gt;"</span> . flyspell-goto-next-error)
+   (<span class="org-string">"&lt;f7&gt;"</span> . ispell-word))
+  <span class="org-builtin">:hook</span>
+  ((text-mode . flyspell-mode)
+   (org-mode  . flyspell-mode)
+   (prog-mode . flyspell-prog-mode)))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org8b6962c" class="outline-2">
+<h2 id="org8b6962c"><span class="section-number-2">9.</span> Org-mode</h2>
+<div class="outline-text-2" id="text-9">
+</div>
+<div id="outline-container-org1c8642c" class="outline-3">
+<h3 id="org1c8642c"><span class="section-number-3">9.1.</span> Core Configuration</h3>
+<div class="outline-text-3" id="text-9-1">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Org-mode
+</span>(<span class="org-keyword">use-package</span> org
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:commands</span> (org-capture org-agenda)
+  <span class="org-builtin">:custom</span>
+  (org-catch-invisible-edits 'show)
+  (org-edit-timestamp-down-means-later t)
+  (org-src-window-setup 'current-window)
+  (org-export-coding-system 'utf-8)
+  (org-html-validation-link nil)
+  (org-hide-emphasis-markers t)
+  (org-pretty-entities nil)
+  (org-startup-indented nil)
+  (org-startup-with-inline-images t)
+  (org-image-actual-width '(450))
+  (org-tags-column 80)
+  <span class="org-builtin">:hook</span>
+  ((org-mode . olivetti-mode))
+  <span class="org-builtin">:config</span>
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Load org-tempo for easy template expansion (&lt; + TAB)
+</span>  (<span class="org-keyword">require</span> '<span class="org-constant">org-tempo</span>)
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Structure templates for all supported languages
+</span>  (add-to-list 'org-structure-template-alist '(<span class="org-string">"sh"</span>   . <span class="org-string">"src shell"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"bash"</span> . <span class="org-string">"src bash"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"el"</span>   . <span class="org-string">"src emacs-lisp"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"py"</span>   . <span class="org-string">"src python"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"js"</span>   . <span class="org-string">"src js"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"ts"</span>   . <span class="org-string">"src typescript"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"cc"</span>   . <span class="org-string">"src C"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"rb"</span>   . <span class="org-string">"src ruby"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"lua"</span>  . <span class="org-string">"src lua"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"sql"</span>  . <span class="org-string">"src sql"</span>))
+  (add-to-list 'org-structure-template-alist '(<span class="org-string">"txt"</span>  . <span class="org-string">"src text"</span>))
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Babel languages (only load available ones)
+</span>  (org-babel-do-load-languages
+   'org-babel-load-languages
+   (seq-filter
+    (<span class="org-keyword">lambda</span> (pair)
+      (locate-library (concat <span class="org-string">"ob-"</span> (symbol-name (car pair)))))
+    '((shell      . t)
+      (emacs-lisp . t)
+      (python     . t)
+      (js         . t)
+      (C          . t)
+      (lua        . t)
+      (ruby       . t)
+      (sql        . t))))
+
+  <span class="org-comment-delimiter">;; </span><span class="org-comment">Fix electric-pair-mode for org-mode angle brackets
+</span>  (<span class="org-keyword">defun</span> <span class="org-function-name">fu/org-electric-pair-inhibit</span> (c)
+    (<span class="org-keyword">if</span> (char-equal c ?&lt;) t (electric-pair-inhibit-predicate c)))
+  (add-hook 'org-mode-hook
+            (<span class="org-keyword">lambda</span> ()
+              (<span class="org-keyword">setq-local</span> electric-pair-inhibit-predicate
+                          #'fu/org-electric-pair-inhibit))))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org076641d" class="outline-3">
+<h3 id="org076641d"><span class="section-number-3">9.2.</span> Org Modern</h3>
+<div class="outline-text-3" id="text-9-2">
+<p>
+Modern visual styling for Org-mode with beautiful typography.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Modern Org-mode styling
+</span>(<span class="org-keyword">use-package</span> org-modern
+  <span class="org-builtin">:hook</span>
+  (org-mode . org-modern-mode)
+  (org-agenda-finalize . org-modern-agenda)
+  <span class="org-builtin">:custom</span>
+  (org-modern-star 'replace)
+  (org-modern-hide-stars t)
+  (org-modern-table t)
+  (org-modern-table-vertical 1)
+  (org-modern-table-horizontal 0.2)
+  (org-modern-list '((43 . <span class="org-string">"&#10148;"</span>)   <span class="org-comment-delimiter">; </span><span class="org-comment">+
+</span>                     (45 . <span class="org-string">"&#8211;"</span>)   <span class="org-comment-delimiter">; </span><span class="org-comment">-
+</span>                     (42 . <span class="org-string">"&#8226;"</span>))) <span class="org-comment-delimiter">; </span><span class="org-comment">*
+</span>  (org-modern-block-name '((<span class="org-string">"src"</span> <span class="org-string">"&#187;"</span> <span class="org-string">"&#171;"</span>)
+                           (<span class="org-string">"example"</span> <span class="org-string">"&#187;&#8211;"</span> <span class="org-string">"&#8211;&#171;"</span>)
+                           (<span class="org-string">"quote"</span> <span class="org-string">"&#10077;"</span> <span class="org-string">"&#10078;"</span>)
+                           (<span class="org-string">"export"</span> <span class="org-string">"&#9193;"</span> <span class="org-string">"&#9194;"</span>)))
+  (org-modern-keyword t)
+  (org-modern-checkbox nil)
+  (org-modern-horizontal-rule t)
+  (org-modern-timestamp t)
+  (org-modern-statistics t)
+  (org-modern-tag t)
+  (org-modern-priority t)
+  (org-modern-todo t)
+  (org-modern-todo-faces
+   '((<span class="org-string">"TODO"</span> <span class="org-builtin">:background</span> <span class="org-string">"#ff6c6b"</span> <span class="org-builtin">:foreground</span> <span class="org-string">"#282c34"</span> <span class="org-builtin">:weight</span> bold)
+     (<span class="org-string">"DOING"</span> <span class="org-builtin">:background</span> <span class="org-string">"#51afef"</span> <span class="org-builtin">:foreground</span> <span class="org-string">"#282c34"</span> <span class="org-builtin">:weight</span> bold)
+     (<span class="org-string">"REVIEW"</span> <span class="org-builtin">:background</span> <span class="org-string">"#ecbe7b"</span> <span class="org-builtin">:foreground</span> <span class="org-string">"#282c34"</span> <span class="org-builtin">:weight</span> bold)
+     (<span class="org-string">"DONE"</span> <span class="org-builtin">:background</span> <span class="org-string">"#98be65"</span> <span class="org-builtin">:foreground</span> <span class="org-string">"#282c34"</span> <span class="org-builtin">:weight</span> bold)
+     (<span class="org-string">"CANCEL"</span> <span class="org-builtin">:background</span> <span class="org-string">"#5B6268"</span> <span class="org-builtin">:foreground</span> <span class="org-string">"#282c34"</span> <span class="org-builtin">:weight</span> bold))))
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org7434d72" class="outline-2">
+<h2 id="org7434d72"><span class="section-number-2">10.</span> Markdown Support</h2>
+<div class="outline-text-2" id="text-10">
+<p>
+GitHub-Flavored Markdown editing with TOC generation and distraction-free writing.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Markdown
+</span>(<span class="org-keyword">use-package</span> markdown-mode
+  <span class="org-builtin">:mode</span> (<span class="org-string">"README\\.md\\'"</span> . gfm-mode)
+  <span class="org-builtin">:init</span> (<span class="org-keyword">setq</span> markdown-command <span class="org-string">"multimarkdown"</span>)
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> markdown-mode-map
+              (<span class="org-string">"C-c C-e"</span> . markdown-do)
+              (<span class="org-string">"C-c C-t"</span> . markdown-toc-generate-or-refresh-toc))
+  <span class="org-builtin">:custom</span>
+  (markdown-header-scaling t)
+  (markdown-enable-wiki-links t)
+  (markdown-italic-underscore t)
+  (markdown-fontify-code-blocks-natively t)
+  (markdown-gfm-use-electric-backquote nil)
+  <span class="org-builtin">:hook</span>
+  ((markdown-mode . olivetti-mode)))
+
+(<span class="org-keyword">use-package</span> markdown-toc
+  <span class="org-builtin">:after</span> markdown-mode)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgf0a4c8b" class="outline-2">
+<h2 id="orgf0a4c8b"><span class="section-number-2">11.</span> Tree-sitter</h2>
+<div class="outline-text-2" id="text-11">
+<p>
+Automatic tree-sitter grammar installation and mode remapping for rich syntax highlighting.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Tree-sitter: automatic grammar install + mode remapping
+</span>(<span class="org-keyword">use-package</span> treesit-auto
+  <span class="org-builtin">:custom</span>
+  (treesit-auto-install 'prompt)
+  <span class="org-builtin">:config</span>
+  (treesit-auto-add-to-auto-mode-alist 'all)
+  (global-treesit-auto-mode))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org8faa0d6" class="outline-2">
+<h2 id="org8faa0d6"><span class="section-number-2">12.</span> Eglot (LSP)</h2>
+<div class="outline-text-2" id="text-12">
+<p>
+Lightweight Language Server Protocol support (built-in since Emacs 29). Install language servers separately (e.g., <code>pyright</code>, <code>typescript-language-server</code>, <code>clangd</code>, <code>lua-language-server</code>).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">LSP - Eglot (built-in)
+</span>(<span class="org-keyword">use-package</span> eglot
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:custom</span>
+  (eglot-autoshutdown t)
+  (eglot-events-buffer-size 0)
+  (eglot-events-buffer-config '(<span class="org-builtin">:size</span> 0 <span class="org-builtin">:format</span> full))
+  (eglot-prefer-plaintext t)
+  (jsonrpc-event-hook nil)
+  (eglot-code-action-indications nil)
+  (eglot-ignored-server-capabilities '(<span class="org-builtin">:workspaceFolders</span>))
+  <span class="org-builtin">:init</span>
+  (fset #'jsonrpc--log-event #'ignore)
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> eglot-mode-map
+         (<span class="org-string">"C-c l a"</span> . eglot-code-actions)
+         (<span class="org-string">"C-c l r"</span> . eglot-rename)
+         (<span class="org-string">"C-c l f"</span> . eglot-format))
+  <span class="org-builtin">:hook</span>
+  ((python-ts-mode    . eglot-ensure)
+   (js-ts-mode        . eglot-ensure)
+   (typescript-ts-mode . eglot-ensure)
+   (c-ts-mode         . eglot-ensure)
+   (ruby-ts-mode      . eglot-ensure)
+   (lua-mode          . eglot-ensure)))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org21f9446" class="outline-2">
+<h2 id="org21f9446"><span class="section-number-2">13.</span> Light Programming Support</h2>
+<div class="outline-text-2" id="text-13">
+</div>
+<div id="outline-container-org724570c" class="outline-3">
+<h3 id="org724570c"><span class="section-number-3">13.1.</span> Editing Utilities</h3>
+<div class="outline-text-3" id="text-13-1">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Auto bracket pairing
+</span>(<span class="org-keyword">use-package</span> elec-pair
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:hook</span> (after-init . electric-pair-mode))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Matching parentheses
+</span>(<span class="org-keyword">use-package</span> paren
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:hook</span> (after-init . show-paren-mode)
+  <span class="org-builtin">:custom</span>
+  (show-paren-delay 0)
+  (show-paren-style 'mixed)
+  (show-paren-context-when-offscreen t))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgc26f445" class="outline-3">
+<h3 id="orgc26f445"><span class="section-number-3">13.2.</span> Syntax Checking</h3>
+<div class="outline-text-3" id="text-13-2">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Flymake syntax checking
+</span>(<span class="org-keyword">use-package</span> flymake
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:defer</span> t
+  <span class="org-builtin">:hook</span> ((prog-mode . flymake-mode)
+         (emacs-lisp-mode . flymake-mode))
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> flymake-mode-map
+         (<span class="org-string">"M-8"</span> . flymake-goto-next-error)
+         (<span class="org-string">"M-7"</span> . flymake-goto-prev-error)
+         (<span class="org-string">"C-c ! l"</span> . flymake-show-buffer-diagnostics))
+  <span class="org-builtin">:custom</span>
+  (flymake-show-diagnostics-at-end-of-line nil)
+  (flymake-indicator-type 'margins)
+  (flymake-margin-indicators-string
+   `((<span class="org-warning">error</span>   <span class="org-string">"!"</span> compilation-error)
+     (warning <span class="org-string">"?"</span> compilation-warning)
+     (note    <span class="org-string">"i"</span> compilation-info))))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgd6eb339" class="outline-3">
+<h3 id="orgd6eb339"><span class="section-number-3">13.3.</span> Language Modes</h3>
+<div class="outline-text-3" id="text-13-3">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Lua (no built-in tree-sitter mode)
+</span>(<span class="org-keyword">use-package</span> lua-mode <span class="org-builtin">:defer</span> t)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">YAML
+</span>(<span class="org-keyword">use-package</span> yaml-mode <span class="org-builtin">:defer</span> t)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Configuration files
+</span>(<span class="org-keyword">use-package</span> conf-mode
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:mode</span> (<span class="org-string">"\\.env\\..*\\'"</span> <span class="org-string">"\\.env\\'"</span>)
+  <span class="org-builtin">:init</span>
+  (add-to-list 'auto-mode-alist '(<span class="org-string">"\\.env\\'"</span> . conf-mode)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Documentation
+</span>(<span class="org-keyword">use-package</span> eldoc
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:init</span>
+  (global-eldoc-mode))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgc79be17" class="outline-3">
+<h3 id="orgc79be17"><span class="section-number-3">13.4.</span> Version Control</h3>
+<div class="outline-text-3" id="text-13-4">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Git interface
+</span>(<span class="org-keyword">use-package</span> magit
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-x g"</span> . magit-status)
+         (<span class="org-string">"C-c g"</span> . magit-file-dispatch))
+  <span class="org-builtin">:custom</span>
+  (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
+  (magit-save-repository-buffers 'dontask)
+  (magit-bury-buffer-function #'magit-mode-quit-window)
+  (magit-diff-refine-hunk t)
+  (magit-diff-refine-ignore-whitespace t))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Merge conflict resolution
+</span>(<span class="org-keyword">use-package</span> smerge-mode
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> smerge-mode-map
+         (<span class="org-string">"C-c ^ u"</span> . smerge-keep-upper)
+         (<span class="org-string">"C-c ^ l"</span> . smerge-keep-lower)
+         (<span class="org-string">"C-c ^ n"</span> . smerge-next)
+         (<span class="org-string">"C-c ^ p"</span> . smerge-previous)))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org78f393f" class="outline-3">
+<h3 id="org78f393f"><span class="section-number-3">13.5.</span> Diff and Merge</h3>
+<div class="outline-text-3" id="text-13-5">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Diff
+</span>(<span class="org-keyword">use-package</span> diff-mode
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:defer</span> t
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> diff-default-read-only t
+        diff-advance-after-apply-hunk t
+        diff-update-on-the-fly t
+        diff-font-lock-syntax 'hunk-also))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Ediff with horizontal split
+</span>(<span class="org-keyword">use-package</span> ediff
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:commands</span> (ediff-buffers ediff-files)
+  <span class="org-builtin">:init</span>
+  (<span class="org-keyword">setq</span> ediff-split-window-function 'split-window-horizontally
+        ediff-window-setup-function 'ediff-setup-windows-plain)
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> ediff-keep-variants nil
+        ediff-merge-revisions-with-ancestor t
+        ediff-show-clashes-only t))
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org8cb990e" class="outline-2">
+<h2 id="org8cb990e"><span class="section-number-2">14.</span> Word Count &amp; Writing Utilities</h2>
+<div class="outline-text-2" id="text-14">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Word count for buffer
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/word-count-buffer</span> ()
+  <span class="org-doc">"Display the word count for the current buffer."</span>
+  (<span class="org-keyword">interactive</span>)
+  (message <span class="org-string">"Words in buffer: %d"</span> (count-words (point-min) (point-max))))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Word count for region
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/word-count-region</span> ()
+  <span class="org-doc">"Display the word count for the current region."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">if</span> (use-region-p)
+      (message <span class="org-string">"Words in region: %d"</span> (count-words (region-beginning) (region-end)))
+    (message <span class="org-string">"No active region"</span>)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Insert timestamp
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/insert-timestamp</span> ()
+  <span class="org-doc">"Insert current timestamp."</span>
+  (<span class="org-keyword">interactive</span>)
+  (insert (format-time-string <span class="org-string">"%Y-%m-%d %H:%M:%S"</span>)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Insert date
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/insert-date</span> ()
+  <span class="org-doc">"Insert current date."</span>
+  (<span class="org-keyword">interactive</span>)
+  (insert (format-time-string <span class="org-string">"%Y-%m-%d"</span>)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Combined writing mode toggle
+</span>(<span class="org-keyword">defun</span> <span class="org-function-name">fu/toggle-writing-mode</span> ()
+  <span class="org-doc">"Toggle writing mode: olivetti + flyspell + visual-line."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">if</span> (<span class="org-keyword">bound-and-true-p</span> olivetti-mode)
+      (<span class="org-keyword">progn</span>
+        (olivetti-mode -1)
+        (flyspell-mode -1)
+        (visual-line-mode -1)
+        (message <span class="org-string">"Writing mode OFF"</span>))
+    (olivetti-mode 1)
+    (flyspell-mode 1)
+    (visual-line-mode 1)
+    (message <span class="org-string">"Writing mode ON"</span>)))
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Mode-line word count (updated on idle)
+</span>(<span class="org-keyword">defvar</span> <span class="org-variable-name">fu/word-count-string</span> <span class="org-string">""</span>
+  <span class="org-doc">"Word count string displayed in mode line."</span>)
+(<span class="org-keyword">defun</span> <span class="org-function-name">fu/update-word-count</span> ()
+  <span class="org-doc">"Update word count for mode line display."</span>
+  (<span class="org-keyword">when</span> (derived-mode-p 'text-mode 'org-mode 'markdown-mode)
+    (<span class="org-keyword">setq</span> fu/word-count-string
+          (format <span class="org-string">" W:%d"</span> (count-words (point-min) (point-max))))))
+(run-with-idle-timer 2 t #'fu/update-word-count)
+(add-to-list 'global-mode-string '(<span class="org-builtin">:eval</span> fu/word-count-string) t)
+
+<span class="org-comment-delimiter">;; </span><span class="org-comment">Key bindings
+</span>(global-set-key (kbd <span class="org-string">"C-c w c"</span>) #'fu/word-count-buffer)
+(global-set-key (kbd <span class="org-string">"C-c w s"</span>) #'fu/word-count-region)
+(global-set-key (kbd <span class="org-string">"C-c w t"</span>) #'fu/insert-timestamp)
+(global-set-key (kbd <span class="org-string">"C-c w d"</span>) #'fu/insert-date)
+(global-set-key (kbd <span class="org-string">"&lt;f8&gt;"</span>)    #'display-line-numbers-mode)
+(global-set-key (kbd <span class="org-string">"&lt;f10&gt;"</span>)   #'fu/toggle-writing-mode)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orga130ab0" class="outline-2">
+<h2 id="orga130ab0"><span class="section-number-2">15.</span> File Management</h2>
+<div class="outline-text-2" id="text-15">
+<p>
+Minimal dired configuration with human-readable sizes.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Dired
+</span>(<span class="org-keyword">use-package</span> dired
+  <span class="org-builtin">:ensure</span> nil
+  <span class="org-builtin">:commands</span> (dired dired-jump)
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-x C-j"</span> . dired-jump))
+  <span class="org-builtin">:custom</span>
+  (dired-listing-switches <span class="org-string">"-ahl --group-directories-first"</span>)
+  (dired-auto-revert-buffer t)
+  (dired-recursive-copies 'always)
+  (dired-recursive-deletes 'always)
+  (dired-kill-when-opening-new-dired-buffer t)
+  <span class="org-builtin">:config</span>
+  (put 'dired-find-alternate-file 'disabled nil))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgca4e0d0" class="outline-2">
+<h2 id="orgca4e0d0"><span class="section-number-2">16.</span> End of Init</h2>
+<div class="outline-text-2" id="text-16">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp">(<span class="org-keyword">provide</span> '<span class="org-constant">init</span>)
+<span class="org-comment-delimiter">;;; </span><span class="org-comment">init.el ends here</span>
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org72c91f2" class="outline-2">
+<h2 id="org72c91f2"><span class="section-number-2">17.</span> Key Bindings Reference Card</h2>
+<div class="outline-text-2" id="text-17">
+</div>
+<div id="outline-container-org4fd2a1a" class="outline-3">
+<h3 id="org4fd2a1a"><span class="section-number-3">17.1.</span> Workspaces &amp; Projects</h3>
+<div class="outline-text-3" id="text-17-1">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Key</th>
+<th scope="col" class="org-left">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>M-1</code> to <code>M-9</code></td>
+<td class="org-left">Jump to workspace by number</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-TAB</code></td>
+<td class="org-left">Next workspace</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-S-TAB</code></td>
+<td class="org-left">Previous workspace</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x p p</code></td>
+<td class="org-left">Switch project</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x p f</code></td>
+<td class="org-left">Find file in project</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x p b</code></td>
+<td class="org-left">Project buffers</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x p t</code></td>
+<td class="org-left">Open project in new tab</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x t n</code></td>
+<td class="org-left">New workspace</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x t c</code></td>
+<td class="org-left">Close workspace</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x t r</code></td>
+<td class="org-left">Rename workspace</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x t w w</code></td>
+<td class="org-left">Writing workspace preset</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x t w c</code></td>
+<td class="org-left">Coding workspace preset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="outline-container-org8cfbf52" class="outline-3">
+<h3 id="org8cfbf52"><span class="section-number-3">17.2.</span> Writing</h3>
+<div class="outline-text-3" id="text-17-2">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Key</th>
+<th scope="col" class="org-left">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>F5</code></td>
+<td class="org-left">Toggle spell checking</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F6</code></td>
+<td class="org-left">Next spelling error</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F7</code></td>
+<td class="org-left">Correct word at point</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F8</code></td>
+<td class="org-left">Toggle line numbers</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F9</code></td>
+<td class="org-left">Toggle olivetti (distraction-free)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F10</code></td>
+<td class="org-left">Toggle writing mode (combined)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c w c</code></td>
+<td class="org-left">Word count (buffer)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c w s</code></td>
+<td class="org-left">Word count (region)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c w t</code></td>
+<td class="org-left">Insert timestamp</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c w d</code></td>
+<td class="org-left">Insert date</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x C-r</code></td>
+<td class="org-left">Open recent file</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-o</code></td>
+<td class="org-left">Other window</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="outline-container-orga31ae4c" class="outline-3">
+<h3 id="orga31ae4c"><span class="section-number-3">17.3.</span> Coding</h3>
+<div class="outline-text-3" id="text-17-3">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Key</th>
+<th scope="col" class="org-left">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-c l a</code></td>
+<td class="org-left">Eglot code actions</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c l r</code></td>
+<td class="org-left">Eglot rename symbol</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c l f</code></td>
+<td class="org-left">Eglot format</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-7</code></td>
+<td class="org-left">Previous flymake error</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-8</code></td>
+<td class="org-left">Next flymake error</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x g</code></td>
+<td class="org-left">Magit status</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="outline-container-org0b2ed28" class="outline-3">
+<h3 id="org0b2ed28"><span class="section-number-3">17.4.</span> Org-mode (Babel)</h3>
+<div class="outline-text-3" id="text-17-4">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Template</th>
+<th scope="col" class="org-left">Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>&lt; sh</code></td>
+<td class="org-left">Shell</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; el</code></td>
+<td class="org-left">Emacs Lisp</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; py</code></td>
+<td class="org-left">Python</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; js</code></td>
+<td class="org-left">JavaScript</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; ts</code></td>
+<td class="org-left">TypeScript</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; cc</code></td>
+<td class="org-left">C</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; lua</code></td>
+<td class="org-left">Lua</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; rb</code></td>
+<td class="org-left">Ruby</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>&lt; sql</code></td>
+<td class="org-left">SQL</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Type the template prefix then press <code>TAB</code> to expand.
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org9e84324" class="outline-2">
+<h2 id="org9e84324"><span class="section-number-2">18.</span> Tangling &amp; Launch Instructions</h2>
+<div class="outline-text-2" id="text-18">
+</div>
+<div id="outline-container-org7b0e227" class="outline-3">
+<h3 id="org7b0e227"><span class="section-number-3">18.1.</span> Tangle the Configuration</h3>
+<div class="outline-text-3" id="text-18-1">
+<p>
+Open this file in Emacs and run <code>C-c C-v t</code> to extract all source blocks to their target files:
+</p>
+
+<ul class="org-ul">
+<li><code>~/.emacs-writing.d/early-init.el</code> - Early initialization</li>
+<li><code>~/.emacs-writing.d/init.el</code> - Main configuration</li>
+<li><code>~/.emacs-writing.d/themes/hasliberg-theme.el</code> - Color theme</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org1ef6667" class="outline-3">
+<h3 id="org1ef6667"><span class="section-number-3">18.2.</span> Launch</h3>
+<div class="outline-text-3" id="text-18-2">
+<div class="org-src-container">
+<pre class="src src-shell"><span class="org-comment-delimiter"># </span><span class="org-comment">Launch with the writing configuration
+</span>emacs --init-directory ~/.emacs-writing.d/
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">Or create a shell alias
+</span><span class="org-builtin">alias</span> <span class="org-variable-name">ew</span>=<span class="org-string">'emacs --init-directory ~/.emacs-writing.d/'</span>
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org9a64859" class="outline-3">
+<h3 id="org9a64859"><span class="section-number-3">18.3.</span> First Launch</h3>
+<div class="outline-text-3" id="text-18-3">
+<p>
+On first launch, Emacs will automatically download and install the 8 external packages. This requires an internet connection and may take a minute.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orge5742de" class="outline-3">
+<h3 id="orge5742de"><span class="section-number-3">18.4.</span> External Packages</h3>
+<div class="outline-text-3" id="text-18-4">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Package</th>
+<th scope="col" class="org-left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">olivetti</td>
+<td class="org-left">Distraction-free centered writing</td>
+</tr>
+
+<tr>
+<td class="org-left">org-modern</td>
+<td class="org-left">Modern org-mode visual styling</td>
+</tr>
+
+<tr>
+<td class="org-left">markdown-mode</td>
+<td class="org-left">Markdown editing with GFM</td>
+</tr>
+
+<tr>
+<td class="org-left">markdown-toc</td>
+<td class="org-left">TOC generation for Markdown</td>
+</tr>
+
+<tr>
+<td class="org-left">treesit-auto</td>
+<td class="org-left">Auto tree-sitter grammar install</td>
+</tr>
+
+<tr>
+<td class="org-left">lua-mode</td>
+<td class="org-left">Lua language support</td>
+</tr>
+
+<tr>
+<td class="org-left">yaml-mode</td>
+<td class="org-left">YAML editing</td>
+</tr>
+
+<tr>
+<td class="org-left">magit</td>
+<td class="org-left">Git interface</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="outline-container-org533ec12" class="outline-3">
+<h3 id="org533ec12"><span class="section-number-3">18.5.</span> Language Servers (install separately)</h3>
+<div class="outline-text-3" id="text-18-5">
+<p>
+For LSP features via Eglot, install the appropriate language server:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Language</th>
+<th scope="col" class="org-left">Server</th>
+<th scope="col" class="org-left">Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Python</td>
+<td class="org-left">pyright</td>
+<td class="org-left"><code>npm i -g pyright</code></td>
+</tr>
+
+<tr>
+<td class="org-left">JavaScript</td>
+<td class="org-left">typescript-language-server</td>
+<td class="org-left"><code>npm i -g typescript-language-server</code></td>
+</tr>
+
+<tr>
+<td class="org-left">TypeScript</td>
+<td class="org-left">typescript-language-server</td>
+<td class="org-left"><code>npm i -g typescript typescript-language-server</code></td>
+</tr>
+
+<tr>
+<td class="org-left">C/C++</td>
+<td class="org-left">clangd</td>
+<td class="org-left"><code>brew install llvm</code> or system package manager</td>
+</tr>
+
+<tr>
+<td class="org-left">Ruby</td>
+<td class="org-left">solargraph</td>
+<td class="org-left"><code>gem install solargraph</code></td>
+</tr>
+
+<tr>
+<td class="org-left">Lua</td>
+<td class="org-left">lua-language-server</td>
+<td class="org-left"><code>brew install lua-language-server</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<footer id="postamble" class="status">
+<p class="date">Date: 2026-02-26</p>
+</footer>
+</body>
+</html>

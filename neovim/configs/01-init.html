@@ -16,32 +16,32 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org006458b">1. Header</a></li>
-<li><a href="#org808da3c">2. Theme &amp; Transparency</a></li>
-<li><a href="#orge6d8745">3. Basic Settings</a>
+<li><a href="#org60065d9">1. Header</a></li>
+<li><a href="#org8f0a7f7">2. Theme &amp; Transparency</a></li>
+<li><a href="#org05fecfe">3. Basic Settings</a>
 <ul>
-<li><a href="#org34ee427">3.1. Line Numbers and Display</a></li>
-<li><a href="#org4b1b4d6">3.2. Indentation</a></li>
-<li><a href="#orgf8873cf">3.3. Search Settings</a></li>
+<li><a href="#org07bafd7">3.1. Line Numbers and Display</a></li>
+<li><a href="#orge872cf4">3.2. Indentation</a></li>
+<li><a href="#org86dc172">3.3. Search Settings</a></li>
 </ul>
 </li>
-<li><a href="#org98bc101">4. Visual Settings</a></li>
-<li><a href="#org3b128b5">5. File Handling</a></li>
-<li><a href="#orgc74faf8">6. Behavior Settings</a></li>
-<li><a href="#orgf1718f9">7. Cursor Settings</a></li>
-<li><a href="#org14aada5">8. Folding Settings</a></li>
-<li><a href="#org2015148">9. Split Behavior</a></li>
-<li><a href="#org9cf04fd">10. Leader Key</a></li>
-<li><a href="#org46449b7">11. Window Settings</a></li>
-<li><a href="#org811be65">12. Tab Display</a></li>
-<li><a href="#orgc85c626">13. Completion and Diff Settings</a></li>
-<li><a href="#orgb185fb6">14. Undo Directory Setup</a></li>
+<li><a href="#org232eaa2">4. Visual Settings</a></li>
+<li><a href="#org51eb11a">5. File Handling</a></li>
+<li><a href="#orgab1b036">6. Behavior Settings</a></li>
+<li><a href="#org838cf8b">7. Cursor Settings</a></li>
+<li><a href="#org724a0d2">8. Folding Settings</a></li>
+<li><a href="#org72022f7">9. Split Behavior</a></li>
+<li><a href="#orgb6203bf">10. Leader Key</a></li>
+<li><a href="#org135466a">11. Window Settings</a></li>
+<li><a href="#orgec5ee9a">12. Tab Display</a></li>
+<li><a href="#org0983a2b">13. Completion and Diff Settings</a></li>
+<li><a href="#orgb55aa4e">14. Undo Directory Setup</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org006458b" class="outline-2">
-<h2 id="org006458b"><span class="section-number-2">1.</span> Header</h2>
+<div id="outline-container-org60065d9" class="outline-2">
+<h2 id="org60065d9"><span class="section-number-2">1.</span> Header</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- ================================================================================================
@@ -53,8 +53,8 @@
 </div>
 </div>
 
-<div id="outline-container-org808da3c" class="outline-2">
-<h2 id="org808da3c"><span class="section-number-2">2.</span> Theme &amp; Transparency</h2>
+<div id="outline-container-org8f0a7f7" class="outline-2">
+<h2 id="org8f0a7f7"><span class="section-number-2">2.</span> Theme &amp; Transparency</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
 <pre class="src src-lua">-- theme &amp; transparency
@@ -67,12 +67,12 @@ vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
 </div>
 </div>
 
-<div id="outline-container-orge6d8745" class="outline-2">
-<h2 id="orge6d8745"><span class="section-number-2">3.</span> Basic Settings</h2>
+<div id="outline-container-org05fecfe" class="outline-2">
+<h2 id="org05fecfe"><span class="section-number-2">3.</span> Basic Settings</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org34ee427" class="outline-3">
-<h3 id="org34ee427"><span class="section-number-3">3.1.</span> Line Numbers and Display</h3>
+<div id="outline-container-org07bafd7" class="outline-3">
+<h3 id="org07bafd7"><span class="section-number-3">3.1.</span> Line Numbers and Display</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- Basic settings
@@ -87,8 +87,8 @@ vim.opt.sidescrolloff = 8     -- Keep 8 columns left/right of cursor
 </div>
 </div>
 
-<div id="outline-container-org4b1b4d6" class="outline-3">
-<h3 id="org4b1b4d6"><span class="section-number-3">3.2.</span> Indentation</h3>
+<div id="outline-container-orge872cf4" class="outline-3">
+<h3 id="orge872cf4"><span class="section-number-3">3.2.</span> Indentation</h3>
 <div class="outline-text-3" id="text-3-2">
 <div class="org-src-container">
 <pre class="src src-lua">-- Indentation
@@ -103,8 +103,8 @@ vim.opt.autoindent = true  -- Copy indent from current line
 </div>
 </div>
 
-<div id="outline-container-orgf8873cf" class="outline-3">
-<h3 id="orgf8873cf"><span class="section-number-3">3.3.</span> Search Settings</h3>
+<div id="outline-container-org86dc172" class="outline-3">
+<h3 id="org86dc172"><span class="section-number-3">3.3.</span> Search Settings</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
 <pre class="src src-lua">-- Search settings
@@ -118,8 +118,8 @@ vim.opt.incsearch = true  -- Show matches as you type
 </div>
 </div>
 
-<div id="outline-container-org98bc101" class="outline-2">
-<h2 id="org98bc101"><span class="section-number-2">4.</span> Visual Settings</h2>
+<div id="outline-container-org232eaa2" class="outline-2">
+<h2 id="org232eaa2"><span class="section-number-2">4.</span> Visual Settings</h2>
 <div class="outline-text-2" id="text-4">
 <div class="org-src-container">
 <pre class="src src-lua">-- Visual settings
@@ -143,8 +143,8 @@ vim.opt.synmaxcol = 300                           -- Syntax highlighting limit
 </div>
 </div>
 
-<div id="outline-container-org3b128b5" class="outline-2">
-<h2 id="org3b128b5"><span class="section-number-2">5.</span> File Handling</h2>
+<div id="outline-container-org51eb11a" class="outline-2">
+<h2 id="org51eb11a"><span class="section-number-2">5.</span> File Handling</h2>
 <div class="outline-text-2" id="text-5">
 <div class="org-src-container">
 <pre class="src src-lua">-- File handling
@@ -163,8 +163,8 @@ vim.opt.autowrite = false                         -- Don't auto save
 </div>
 </div>
 
-<div id="outline-container-orgc74faf8" class="outline-2">
-<h2 id="orgc74faf8"><span class="section-number-2">6.</span> Behavior Settings</h2>
+<div id="outline-container-orgab1b036" class="outline-2">
+<h2 id="orgab1b036"><span class="section-number-2">6.</span> Behavior Settings</h2>
 <div class="outline-text-2" id="text-6">
 <div class="org-src-container">
 <pre class="src src-lua">-- Behavior settings
@@ -184,8 +184,8 @@ vim.opt.encoding = "UTF-8"              -- Set encoding
 </div>
 </div>
 
-<div id="outline-container-orgf1718f9" class="outline-2">
-<h2 id="orgf1718f9"><span class="section-number-2">7.</span> Cursor Settings</h2>
+<div id="outline-container-org838cf8b" class="outline-2">
+<h2 id="org838cf8b"><span class="section-number-2">7.</span> Cursor Settings</h2>
 <div class="outline-text-2" id="text-7">
 <div class="org-src-container">
 <pre class="src src-lua">-- Cursor settings
@@ -202,8 +202,8 @@ vim.opt.guicursor = {
 </div>
 </div>
 
-<div id="outline-container-org14aada5" class="outline-2">
-<h2 id="org14aada5"><span class="section-number-2">8.</span> Folding Settings</h2>
+<div id="outline-container-org724a0d2" class="outline-2">
+<h2 id="org724a0d2"><span class="section-number-2">8.</span> Folding Settings</h2>
 <div class="outline-text-2" id="text-8">
 <div class="org-src-container">
 <pre class="src src-lua">-- Folding settings
@@ -215,8 +215,8 @@ vim.opt.foldlevel = 99                          -- Start with all folds open
 </div>
 </div>
 
-<div id="outline-container-org2015148" class="outline-2">
-<h2 id="org2015148"><span class="section-number-2">9.</span> Split Behavior</h2>
+<div id="outline-container-org72022f7" class="outline-2">
+<h2 id="org72022f7"><span class="section-number-2">9.</span> Split Behavior</h2>
 <div class="outline-text-2" id="text-9">
 <div class="org-src-container">
 <pre class="src src-lua">-- Split behavior
@@ -227,8 +227,8 @@ vim.opt.splitright = true -- Vertical splits go right
 </div>
 </div>
 
-<div id="outline-container-org9cf04fd" class="outline-2">
-<h2 id="org9cf04fd"><span class="section-number-2">10.</span> Leader Key</h2>
+<div id="outline-container-orgb6203bf" class="outline-2">
+<h2 id="orgb6203bf"><span class="section-number-2">10.</span> Leader Key</h2>
 <div class="outline-text-2" id="text-10">
 <div class="org-src-container">
 <pre class="src src-lua">-- Key mappings
@@ -239,8 +239,8 @@ vim.g.maplocalleader = " " -- Set local leader key (NEW)
 </div>
 </div>
 
-<div id="outline-container-org46449b7" class="outline-2">
-<h2 id="org46449b7"><span class="section-number-2">11.</span> Window Settings</h2>
+<div id="outline-container-org135466a" class="outline-2">
+<h2 id="org135466a"><span class="section-number-2">11.</span> Window Settings</h2>
 <div class="outline-text-2" id="text-11">
 <div class="org-src-container">
 <pre class="src src-lua">-- Looks
@@ -250,8 +250,8 @@ vim.o.winborder = "rounded"
 </div>
 </div>
 
-<div id="outline-container-org811be65" class="outline-2">
-<h2 id="org811be65"><span class="section-number-2">12.</span> Tab Display</h2>
+<div id="outline-container-orgec5ee9a" class="outline-2">
+<h2 id="orgec5ee9a"><span class="section-number-2">12.</span> Tab Display</h2>
 <div class="outline-text-2" id="text-12">
 <div class="org-src-container">
 <pre class="src src-lua">-- ============================================================================
@@ -271,8 +271,8 @@ vim.cmd([[
 </div>
 </div>
 
-<div id="outline-container-orgc85c626" class="outline-2">
-<h2 id="orgc85c626"><span class="section-number-2">13.</span> Completion and Diff Settings</h2>
+<div id="outline-container-org0983a2b" class="outline-2">
+<h2 id="org0983a2b"><span class="section-number-2">13.</span> Completion and Diff Settings</h2>
 <div class="outline-text-2" id="text-13">
 <div class="org-src-container">
 <pre class="src src-lua">-- Command-line completion
@@ -291,8 +291,8 @@ vim.opt.maxmempattern = 20000
 </div>
 </div>
 
-<div id="outline-container-orgb185fb6" class="outline-2">
-<h2 id="orgb185fb6"><span class="section-number-2">14.</span> Undo Directory Setup</h2>
+<div id="outline-container-orgb55aa4e" class="outline-2">
+<h2 id="orgb55aa4e"><span class="section-number-2">14.</span> Undo Directory Setup</h2>
 <div class="outline-text-2" id="text-14">
 <div class="org-src-container">
 <pre class="src src-lua">-- Create undo directory if it doesn't exist

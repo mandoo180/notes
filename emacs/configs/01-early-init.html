@@ -16,21 +16,21 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2099190">1. Why Early Init?</a></li>
-<li><a href="#org382a3d9">2. Native Compilation Setup</a>
+<li><a href="#org9354cf4">1. Why Early Init?</a></li>
+<li><a href="#orgcb6c479">2. Native Compilation Setup</a>
 <ul>
-<li><a href="#org1e47cb2">2.1. How It Works</a></li>
+<li><a href="#orgd267562">2.1. How It Works</a></li>
 </ul>
 </li>
-<li><a href="#orgb6bc872">3. Startup Performance Optimizations</a>
+<li><a href="#orgaf835c5">3. Startup Performance Optimizations</a>
 <ul>
-<li><a href="#org0447dd9">3.1. Garbage Collection</a></li>
-<li><a href="#org9b49417">3.2. Version Control</a></li>
+<li><a href="#orgd1d3d7c">3.1. Garbage Collection</a></li>
+<li><a href="#orgd106032">3.2. Version Control</a></li>
 </ul>
 </li>
-<li><a href="#org965f474">4. Prevent Visual Flash</a></li>
-<li><a href="#org7e18e2e">5. Frame Configuration</a></li>
-<li><a href="#org55602f9">6. Disable Unused UI Elements</a></li>
+<li><a href="#orgc301847">4. Prevent Visual Flash</a></li>
+<li><a href="#org329a243">5. Frame Configuration</a></li>
+<li><a href="#orgb62b4f9">6. Disable Unused UI Elements</a></li>
 </ul>
 </div>
 </div>
@@ -38,8 +38,8 @@
 The <code>early-init.el</code> file is loaded before the package system and GUI is initialized. This is the perfect place for performance optimizations and settings that must be applied before any packages load.
 </p>
 
-<div id="outline-container-org2099190" class="outline-2">
-<h2 id="org2099190"><span class="section-number-2">1.</span> Why Early Init?</h2>
+<div id="outline-container-org9354cf4" class="outline-2">
+<h2 id="org9354cf4"><span class="section-number-2">1.</span> Why Early Init?</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Emacs 27+ introduced <code>early-init.el</code> which loads before:
@@ -61,16 +61,16 @@ This allows us to:
 </div>
 </div>
 
-<div id="outline-container-org382a3d9" class="outline-2">
-<h2 id="org382a3d9"><span class="section-number-2">2.</span> Native Compilation Setup</h2>
+<div id="outline-container-orgcb6c479" class="outline-2">
+<h2 id="orgcb6c479"><span class="section-number-2">2.</span> Native Compilation Setup</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Modern Emacs supports native compilation of Emacs Lisp to machine code for better performance. On macOS with Homebrew, we need to configure the GCC library paths.
 </p>
 </div>
 
-<div id="outline-container-org1e47cb2" class="outline-3">
-<h3 id="org1e47cb2"><span class="section-number-3">2.1.</span> How It Works</h3>
+<div id="outline-container-orgd267562" class="outline-3">
+<h3 id="orgd267562"><span class="section-number-3">2.1.</span> How It Works</h3>
 <div class="outline-text-3" id="text-2-1">
 <ol class="org-ol">
 <li>Checks if native compilation is available</li>
@@ -119,16 +119,16 @@ Modern Emacs supports native compilation of Emacs Lisp to machine code for bette
 </div>
 </div>
 
-<div id="outline-container-orgb6bc872" class="outline-2">
-<h2 id="orgb6bc872"><span class="section-number-2">3.</span> Startup Performance Optimizations</h2>
+<div id="outline-container-orgaf835c5" class="outline-2">
+<h2 id="orgaf835c5"><span class="section-number-2">3.</span> Startup Performance Optimizations</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 These settings dramatically improve Emacs startup time by deferring expensive operations until after initialization.
 </p>
 </div>
 
-<div id="outline-container-org0447dd9" class="outline-3">
-<h3 id="org0447dd9"><span class="section-number-3">3.1.</span> Garbage Collection</h3>
+<div id="outline-container-orgd1d3d7c" class="outline-3">
+<h3 id="orgd1d3d7c"><span class="section-number-3">3.1.</span> Garbage Collection</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 We temporarily disable garbage collection during startup by setting <code>gc-cons-threshold</code> to maximum. This prevents GC pauses during the critical startup phase.
@@ -140,8 +140,8 @@ We temporarily disable garbage collection during startup by setting <code>gc-con
 </div>
 </div>
 
-<div id="outline-container-org9b49417" class="outline-3">
-<h3 id="org9b49417"><span class="section-number-3">3.2.</span> Version Control</h3>
+<div id="outline-container-orgd106032" class="outline-3">
+<h3 id="orgd106032"><span class="section-number-3">3.2.</span> Version Control</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 We limit <code>vc-handled-backends</code> to only Git, skipping checks for other VCS systems we don't use.
@@ -158,8 +158,8 @@ We limit <code>vc-handled-backends</code> to only Git, skipping checks for other
 </div>
 </div>
 
-<div id="outline-container-org965f474" class="outline-2">
-<h2 id="org965f474"><span class="section-number-2">4.</span> Prevent Visual Flash</h2>
+<div id="outline-container-orgc301847" class="outline-2">
+<h2 id="orgc301847"><span class="section-number-2">4.</span> Prevent Visual Flash</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 When Emacs starts, there's often a brief flash of the default theme before your custom theme loads. This function prevents that by:
@@ -186,8 +186,8 @@ When Emacs starts, there's often a brief flash of the default theme before your 
 </div>
 </div>
 
-<div id="outline-container-org7e18e2e" class="outline-2">
-<h2 id="org7e18e2e"><span class="section-number-2">5.</span> Frame Configuration</h2>
+<div id="outline-container-org329a243" class="outline-2">
+<h2 id="org329a243"><span class="section-number-2">5.</span> Frame Configuration</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Configure frame (window) behavior before the GUI initializes:
@@ -211,8 +211,8 @@ Configure frame (window) behavior before the GUI initializes:
 </div>
 </div>
 
-<div id="outline-container-org55602f9" class="outline-2">
-<h2 id="org55602f9"><span class="section-number-2">6.</span> Disable Unused UI Elements</h2>
+<div id="outline-container-orgb62b4f9" class="outline-2">
+<h2 id="orgb62b4f9"><span class="section-number-2">6.</span> Disable Unused UI Elements</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Remove visual clutter and improve performance by disabling UI elements we don't need:

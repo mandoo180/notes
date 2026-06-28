@@ -16,55 +16,55 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org50cbfa1">1. Normal Mode Mappings</a>
+<li><a href="#orgaa68170">1. Normal Mode Mappings</a>
 <ul>
-<li><a href="#orgb6b8c28">1.1. Basic Keymaps</a></li>
-<li><a href="#orgd4d444f">1.2. Navigation with Centering</a></li>
-<li><a href="#orgce61e92">1.3. Buffer Navigation</a></li>
-<li><a href="#org0ddb044">1.4. Window Management</a></li>
-<li><a href="#orgb12182e">1.5. Line Movement</a></li>
-<li><a href="#orge05ef49">1.6. File Operations</a></li>
-<li><a href="#org2bd2e76">1.7. Miscellaneous</a></li>
+<li><a href="#orga772ec3">1.1. Basic Keymaps</a></li>
+<li><a href="#org2f08a3b">1.2. Navigation with Centering</a></li>
+<li><a href="#org1976697">1.3. Buffer Navigation</a></li>
+<li><a href="#org57b6f43">1.4. Window Management</a></li>
+<li><a href="#orgb9b1607">1.5. Line Movement</a></li>
+<li><a href="#org35d7f59">1.6. File Operations</a></li>
+<li><a href="#org0140ee5">1.7. Miscellaneous</a></li>
 </ul>
 </li>
-<li><a href="#org353f70c">2. Visual Mode Mappings</a>
+<li><a href="#orgfbe7e85">2. Visual Mode Mappings</a>
 <ul>
-<li><a href="#orgc9ad0d1">2.1. Paste and Delete</a></li>
-<li><a href="#orgda182ee">2.2. Line Movement in Visual Mode</a></li>
-<li><a href="#org183c08a">2.3. Indentation</a></li>
-<li><a href="#org353c9d3">2.4. Escape in Visual Mode</a></li>
+<li><a href="#orgbe8e357">2.1. Paste and Delete</a></li>
+<li><a href="#orge16fdb0">2.2. Line Movement in Visual Mode</a></li>
+<li><a href="#org0ab802f">2.3. Indentation</a></li>
+<li><a href="#org69981b0">2.4. Escape in Visual Mode</a></li>
 </ul>
 </li>
-<li><a href="#orgeaf67d0">3. Insert Mode Mappings</a>
+<li><a href="#orgf693ea7">3. Insert Mode Mappings</a>
 <ul>
-<li><a href="#org06682b0">3.1. Quick Escape</a></li>
-<li><a href="#org13718cb">3.2. Emacs-style Navigation</a></li>
-<li><a href="#org4487d55">3.3. Word Navigation</a></li>
-<li><a href="#orgf0c5901">3.4. Word Deletion</a></li>
+<li><a href="#org91521d7">3.1. Quick Escape</a></li>
+<li><a href="#org25419ea">3.2. Emacs-style Navigation</a></li>
+<li><a href="#orge3fb43e">3.3. Word Navigation</a></li>
+<li><a href="#orge2f793f">3.4. Word Deletion</a></li>
 </ul>
 </li>
-<li><a href="#org5b99773">4. Command Mode Mappings</a>
+<li><a href="#org1f55ca5">4. Command Mode Mappings</a>
 <ul>
-<li><a href="#org0fde1e7">4.1. Navigation</a></li>
-<li><a href="#org6341116">4.2. Word Movement</a></li>
-<li><a href="#org58118ed">4.3. Deletion</a></li>
+<li><a href="#orgd8578f2">4.1. Navigation</a></li>
+<li><a href="#org7f224c7">4.2. Word Movement</a></li>
+<li><a href="#org040980d">4.3. Deletion</a></li>
 </ul>
 </li>
-<li><a href="#org2237d2d">5. Useful Functions</a>
+<li><a href="#orgb793798">5. Useful Functions</a>
 <ul>
-<li><a href="#org45bf702">5.1. Copy Full File Path</a></li>
+<li><a href="#org6cb666e">5.1. Copy Full File Path</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org50cbfa1" class="outline-2">
-<h2 id="org50cbfa1"><span class="section-number-2">1.</span> Normal Mode Mappings</h2>
+<div id="outline-container-orgaa68170" class="outline-2">
+<h2 id="orgaa68170"><span class="section-number-2">1.</span> Normal Mode Mappings</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgb6b8c28" class="outline-3">
-<h3 id="orgb6b8c28"><span class="section-number-3">1.1.</span> Basic Keymaps</h3>
+<div id="outline-container-orga772ec3" class="outline-3">
+<h3 id="orga772ec3"><span class="section-number-3">1.1.</span> Basic Keymaps</h3>
 <div class="outline-text-3" id="text-1-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- Normal mode mappings
@@ -77,8 +77,8 @@ vim.keymap.set("n", "Y", "y$", { desc = "Yank to end of line" })
 </div>
 </div>
 
-<div id="outline-container-orgd4d444f" class="outline-3">
-<h3 id="orgd4d444f"><span class="section-number-3">1.2.</span> Navigation with Centering</h3>
+<div id="outline-container-org2f08a3b" class="outline-3">
+<h3 id="org2f08a3b"><span class="section-number-3">1.2.</span> Navigation with Centering</h3>
 <div class="outline-text-3" id="text-1-2">
 <div class="org-src-container">
 <pre class="src src-lua">-- Center screen when jumping
@@ -91,8 +91,8 @@ vim.keymap.set("n", "&lt;C-u&gt;", "&lt;C-u&gt;zz", { desc = "Half page up (cent
 </div>
 </div>
 
-<div id="outline-container-orgce61e92" class="outline-3">
-<h3 id="orgce61e92"><span class="section-number-3">1.3.</span> Buffer Navigation</h3>
+<div id="outline-container-org1976697" class="outline-3">
+<h3 id="org1976697"><span class="section-number-3">1.3.</span> Buffer Navigation</h3>
 <div class="outline-text-3" id="text-1-3">
 <div class="org-src-container">
 <pre class="src src-lua">-- Buffer navigation
@@ -104,8 +104,8 @@ vim.keymap.set("n", "&lt;leader&gt;k", ":bd%&lt;CR&gt;", { desc = "Kill current 
 </div>
 </div>
 
-<div id="outline-container-org0ddb044" class="outline-3">
-<h3 id="org0ddb044"><span class="section-number-3">1.4.</span> Window Management</h3>
+<div id="outline-container-org57b6f43" class="outline-3">
+<h3 id="org57b6f43"><span class="section-number-3">1.4.</span> Window Management</h3>
 <div class="outline-text-3" id="text-1-4">
 <div class="org-src-container">
 <pre class="src src-lua">-- Splitting &amp; Resizing
@@ -120,8 +120,8 @@ vim.keymap.set("n", "&lt;C-Right&gt;", ":vertical resize +2&lt;CR&gt;", { desc =
 </div>
 </div>
 
-<div id="outline-container-orgb12182e" class="outline-3">
-<h3 id="orgb12182e"><span class="section-number-3">1.5.</span> Line Movement</h3>
+<div id="outline-container-orgb9b1607" class="outline-3">
+<h3 id="orgb9b1607"><span class="section-number-3">1.5.</span> Line Movement</h3>
 <div class="outline-text-3" id="text-1-5">
 <div class="org-src-container">
 <pre class="src src-lua">-- Move lines up/down
@@ -132,8 +132,8 @@ vim.keymap.set("n", "&lt;A-k&gt;", ":m .-2&lt;CR&gt;==", { desc = "Move line up"
 </div>
 </div>
 
-<div id="outline-container-orge05ef49" class="outline-3">
-<h3 id="orge05ef49"><span class="section-number-3">1.6.</span> File Operations</h3>
+<div id="outline-container-org35d7f59" class="outline-3">
+<h3 id="org35d7f59"><span class="section-number-3">1.6.</span> File Operations</h3>
 <div class="outline-text-3" id="text-1-6">
 <div class="org-src-container">
 <pre class="src src-lua">-- Quick file navigation
@@ -147,8 +147,8 @@ vim.keymap.set("n", "&lt;leader&gt;rc", ":e ~/.config/nvim/init.lua&lt;CR&gt;", 
 </div>
 </div>
 
-<div id="outline-container-org2bd2e76" class="outline-3">
-<h3 id="org2bd2e76"><span class="section-number-3">1.7.</span> Miscellaneous</h3>
+<div id="outline-container-org0140ee5" class="outline-3">
+<h3 id="org0140ee5"><span class="section-number-3">1.7.</span> Miscellaneous</h3>
 <div class="outline-text-3" id="text-1-7">
 <div class="org-src-container">
 <pre class="src src-lua">-- Better J behavior
@@ -163,12 +163,12 @@ vim.keymap.set("n", "&lt;C-g&gt;", "&lt;ESC&gt;", opts)
 </div>
 </div>
 
-<div id="outline-container-org353f70c" class="outline-2">
-<h2 id="org353f70c"><span class="section-number-2">2.</span> Visual Mode Mappings</h2>
+<div id="outline-container-orgfbe7e85" class="outline-2">
+<h2 id="orgfbe7e85"><span class="section-number-2">2.</span> Visual Mode Mappings</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgc9ad0d1" class="outline-3">
-<h3 id="orgc9ad0d1"><span class="section-number-3">2.1.</span> Paste and Delete</h3>
+<div id="outline-container-orgbe8e357" class="outline-3">
+<h3 id="orgbe8e357"><span class="section-number-3">2.1.</span> Paste and Delete</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- Better paste behavior
@@ -181,8 +181,8 @@ vim.keymap.set({ "n", "v" }, "&lt;leader&gt;d", '"_d', { desc = "Delete without 
 </div>
 </div>
 
-<div id="outline-container-orgda182ee" class="outline-3">
-<h3 id="orgda182ee"><span class="section-number-3">2.2.</span> Line Movement in Visual Mode</h3>
+<div id="outline-container-orge16fdb0" class="outline-3">
+<h3 id="orge16fdb0"><span class="section-number-3">2.2.</span> Line Movement in Visual Mode</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("v", "&lt;A-j&gt;", ":m '&gt;+1&lt;CR&gt;gv=gv", { desc = "Move selection down" })
@@ -192,8 +192,8 @@ vim.keymap.set("v", "&lt;A-k&gt;", ":m '&lt;-2&lt;CR&gt;gv=gv", { desc = "Move s
 </div>
 </div>
 
-<div id="outline-container-org183c08a" class="outline-3">
-<h3 id="org183c08a"><span class="section-number-3">2.3.</span> Indentation</h3>
+<div id="outline-container-org0ab802f" class="outline-3">
+<h3 id="org0ab802f"><span class="section-number-3">2.3.</span> Indentation</h3>
 <div class="outline-text-3" id="text-2-3">
 <div class="org-src-container">
 <pre class="src src-lua">-- Better indenting in visual mode
@@ -204,8 +204,8 @@ vim.keymap.set("v", "&gt;", "&gt;gv", { desc = "Indent right and reselect" })
 </div>
 </div>
 
-<div id="outline-container-org353c9d3" class="outline-3">
-<h3 id="org353c9d3"><span class="section-number-3">2.4.</span> Escape in Visual Mode</h3>
+<div id="outline-container-org69981b0" class="outline-3">
+<h3 id="org69981b0"><span class="section-number-3">2.4.</span> Escape in Visual Mode</h3>
 <div class="outline-text-3" id="text-2-4">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("v", "&lt;C-g&gt;", "&lt;ESC&gt;", opts)
@@ -215,12 +215,12 @@ vim.keymap.set("v", "&gt;", "&gt;gv", { desc = "Indent right and reselect" })
 </div>
 </div>
 
-<div id="outline-container-orgeaf67d0" class="outline-2">
-<h2 id="orgeaf67d0"><span class="section-number-2">3.</span> Insert Mode Mappings</h2>
+<div id="outline-container-orgf693ea7" class="outline-2">
+<h2 id="orgf693ea7"><span class="section-number-2">3.</span> Insert Mode Mappings</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org06682b0" class="outline-3">
-<h3 id="org06682b0"><span class="section-number-3">3.1.</span> Quick Escape</h3>
+<div id="outline-container-org91521d7" class="outline-3">
+<h3 id="org91521d7"><span class="section-number-3">3.1.</span> Quick Escape</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- Motions in insert mode
@@ -231,8 +231,8 @@ vim.keymap.set("i", "&lt;C-g&gt;", "&lt;ESC&gt;", opts)
 </div>
 </div>
 
-<div id="outline-container-org13718cb" class="outline-3">
-<h3 id="org13718cb"><span class="section-number-3">3.2.</span> Emacs-style Navigation</h3>
+<div id="outline-container-org25419ea" class="outline-3">
+<h3 id="org25419ea"><span class="section-number-3">3.2.</span> Emacs-style Navigation</h3>
 <div class="outline-text-3" id="text-3-2">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("i", "&lt;C-f&gt;", "&lt;Right&gt;", opts)
@@ -248,8 +248,8 @@ vim.keymap.set("i", "&lt;C-d&gt;", "&lt;Del&gt;", opts)
 </div>
 </div>
 
-<div id="outline-container-org4487d55" class="outline-3">
-<h3 id="org4487d55"><span class="section-number-3">3.3.</span> Word Navigation</h3>
+<div id="outline-container-orge3fb43e" class="outline-3">
+<h3 id="orge3fb43e"><span class="section-number-3">3.3.</span> Word Navigation</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("i", "&lt;M-Right&gt;", "&lt;C-o&gt;w", opts)
@@ -261,8 +261,8 @@ vim.keymap.set("i", "&lt;M-b&gt;", "&lt;C-o&gt;b", opts)
 </div>
 </div>
 
-<div id="outline-container-orgf0c5901" class="outline-3">
-<h3 id="orgf0c5901"><span class="section-number-3">3.4.</span> Word Deletion</h3>
+<div id="outline-container-orge2f793f" class="outline-3">
+<h3 id="orge2f793f"><span class="section-number-3">3.4.</span> Word Deletion</h3>
 <div class="outline-text-3" id="text-3-4">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("i", "&lt;M-BS&gt;", "&lt;C-o&gt;db", opts)
@@ -274,12 +274,12 @@ vim.keymap.set("i", "&lt;M-d&gt;", "&lt;C-o&gt;dw", opts)
 </div>
 </div>
 
-<div id="outline-container-org5b99773" class="outline-2">
-<h2 id="org5b99773"><span class="section-number-2">4.</span> Command Mode Mappings</h2>
+<div id="outline-container-org1f55ca5" class="outline-2">
+<h2 id="org1f55ca5"><span class="section-number-2">4.</span> Command Mode Mappings</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org0fde1e7" class="outline-3">
-<h3 id="org0fde1e7"><span class="section-number-3">4.1.</span> Navigation</h3>
+<div id="outline-container-orgd8578f2" class="outline-3">
+<h3 id="orgd8578f2"><span class="section-number-3">4.1.</span> Navigation</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- Motions in minibuffer
@@ -294,8 +294,8 @@ vim.keymap.set("c", "&lt;M-n&gt;", "&lt;Down&gt;")
 </div>
 </div>
 
-<div id="outline-container-org6341116" class="outline-3">
-<h3 id="org6341116"><span class="section-number-3">4.2.</span> Word Movement</h3>
+<div id="outline-container-org7f224c7" class="outline-3">
+<h3 id="org7f224c7"><span class="section-number-3">4.2.</span> Word Movement</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("c", "&lt;M-f&gt;", "&lt;C-Right&gt;")
@@ -307,8 +307,8 @@ vim.keymap.set("c", "&lt;C-e&gt;", "&lt;End&gt;")
 </div>
 </div>
 
-<div id="outline-container-org58118ed" class="outline-3">
-<h3 id="org58118ed"><span class="section-number-3">4.3.</span> Deletion</h3>
+<div id="outline-container-org040980d" class="outline-3">
+<h3 id="org040980d"><span class="section-number-3">4.3.</span> Deletion</h3>
 <div class="outline-text-3" id="text-4-3">
 <div class="org-src-container">
 <pre class="src src-lua">vim.keymap.set("c", "&lt;C-d&gt;", "&lt;Del&gt;")
@@ -321,12 +321,12 @@ vim.keymap.set("c", "&lt;C-g&gt;", "&lt;ESC&gt;")
 </div>
 </div>
 
-<div id="outline-container-org2237d2d" class="outline-2">
-<h2 id="org2237d2d"><span class="section-number-2">5.</span> Useful Functions</h2>
+<div id="outline-container-orgb793798" class="outline-2">
+<h2 id="orgb793798"><span class="section-number-2">5.</span> Useful Functions</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org45bf702" class="outline-3">
-<h3 id="org45bf702"><span class="section-number-3">5.1.</span> Copy Full File Path</h3>
+<div id="outline-container-org6cb666e" class="outline-3">
+<h3 id="org6cb666e"><span class="section-number-3">5.1.</span> Copy Full File Path</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="org-src-container">
 <pre class="src src-lua">-- ============================================================================

@@ -16,51 +16,51 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcfec9fb">1. Evil Core</a>
+<li><a href="#org2acbeb8">1. Evil Core</a>
 <ul>
-<li><a href="#org895f8ac">1.1. Evil Mode</a></li>
-<li><a href="#org900df14">1.2. Evil Collection</a></li>
-<li><a href="#orge70ceb1">1.3. Evil Commentary</a></li>
-<li><a href="#org16ffd7d">1.4. Evil Surround</a></li>
-<li><a href="#orgc1c7ef5">1.5. Evil Matchit</a></li>
+<li><a href="#org872f0a8">1.1. Evil Mode</a></li>
+<li><a href="#org1755846">1.2. Evil Collection</a></li>
+<li><a href="#orgaca6894">1.3. Evil Commentary</a></li>
+<li><a href="#org03479e0">1.4. Evil Surround</a></li>
+<li><a href="#orgeb0d3bc">1.5. Evil Matchit</a></li>
 </ul>
 </li>
-<li><a href="#org4a0e431">2. Leader Key Setup</a></li>
-<li><a href="#org71ae376">3. Basic Keybindings</a>
+<li><a href="#org2530abd">2. Leader Key Setup</a></li>
+<li><a href="#org396791f">3. Basic Keybindings</a>
 <ul>
-<li><a href="#orgb086f6b">3.1. Normal Mode Keybindings</a></li>
-<li><a href="#org9ceeeca">3.2. Insert Mode - Emacs Style</a></li>
-<li><a href="#orgf3e0377">3.3. Visual Mode</a></li>
-<li><a href="#org227efc8">3.4. Move Lines (Normal Mode)</a></li>
+<li><a href="#orgfa70d25">3.1. Normal Mode Keybindings</a></li>
+<li><a href="#org0c041b8">3.2. Insert Mode - Emacs Style</a></li>
+<li><a href="#org290ee48">3.3. Visual Mode</a></li>
+<li><a href="#org5f56531">3.4. Move Lines (Normal Mode)</a></li>
 </ul>
 </li>
-<li><a href="#orgd8405f1">4. Leader Key Bindings</a>
+<li><a href="#org1c80720">4. Leader Key Bindings</a>
 <ul>
-<li><a href="#orgd1cf835">4.1. Buffer Management</a></li>
-<li><a href="#orge4fe1af">4.2. Window/Split Management</a></li>
-<li><a href="#orgcd82b1c">4.3. File Operations</a></li>
-<li><a href="#org83895c6">4.4. Search (Consult/Vertico)</a></li>
-<li><a href="#orgacf5168">4.5. Code/LSP Actions</a></li>
-<li><a href="#orge91953a">4.6. LSP/Goto Keybindings</a></li>
-<li><a href="#org475c992">4.7. Diagnostics Navigation</a></li>
-<li><a href="#orgb44fce6">4.8. Toggle Commands</a></li>
-<li><a href="#orgcd22142">4.9. Utility Commands</a></li>
-<li><a href="#org524aa50">4.10. Delete/Paste Without Yanking</a></li>
+<li><a href="#orgf6cbcef">4.1. Buffer Management</a></li>
+<li><a href="#org5b5b8f3">4.2. Window/Split Management</a></li>
+<li><a href="#org72623f0">4.3. File Operations</a></li>
+<li><a href="#orgd8826eb">4.4. Search (Consult/Vertico)</a></li>
+<li><a href="#org732bfac">4.5. Code/LSP Actions</a></li>
+<li><a href="#org399ffb8">4.6. LSP/Goto Keybindings</a></li>
+<li><a href="#orgaaed007">4.7. Diagnostics Navigation</a></li>
+<li><a href="#orgaee7ff3">4.8. Toggle Commands</a></li>
+<li><a href="#org1ec57b5">4.9. Utility Commands</a></li>
+<li><a href="#org114f336">4.10. Delete/Paste Without Yanking</a></li>
 </ul>
 </li>
-<li><a href="#org24f82de">5. Additional Packages</a>
+<li><a href="#org6d1197c">5. Additional Packages</a>
 <ul>
-<li><a href="#org4131033">5.1. Which-Key Integration</a></li>
-<li><a href="#org419a30c">5.2. Avy (Like Leap in Neovim)</a></li>
+<li><a href="#orgd85bdc5">5.1. Which-Key Integration</a></li>
+<li><a href="#org2ec4d78">5.2. Avy (Like Leap in Neovim)</a></li>
 </ul>
 </li>
-<li><a href="#org72bee45">6. File Explorer</a></li>
-<li><a href="#orgce749a5">7. Terminal Toggle</a></li>
-<li><a href="#org4bc16c8">8. Project Management</a></li>
-<li><a href="#orgf471d25">9. Git Integration</a></li>
-<li><a href="#orgfd67db5">10. Provide Feature</a></li>
-<li><a href="#orgf3b8557">11. Usage</a></li>
-<li><a href="#org433493e">12. Key Reference</a></li>
+<li><a href="#orgdf69811">6. File Explorer</a></li>
+<li><a href="#org219468f">7. Terminal Toggle</a></li>
+<li><a href="#orgc716ca4">8. Project Management</a></li>
+<li><a href="#org302b371">9. Git Integration</a></li>
+<li><a href="#orgf903c44">10. Provide Feature</a></li>
+<li><a href="#org05a0f5a">11. Usage</a></li>
+<li><a href="#orga8aa48e">12. Key Reference</a></li>
 </ul>
 </div>
 </div>
@@ -76,12 +76,12 @@ Evil mode configuration mirroring my Neovim setup. This is a standalone file for
 <b>Warning</b>: This will override many default Emacs keybindings. Test before integrating!
 </p>
 
-<div id="outline-container-orgcfec9fb" class="outline-2">
-<h2 id="orgcfec9fb"><span class="section-number-2">1.</span> Evil Core</h2>
+<div id="outline-container-org2acbeb8" class="outline-2">
+<h2 id="org2acbeb8"><span class="section-number-2">1.</span> Evil Core</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org895f8ac" class="outline-3">
-<h3 id="org895f8ac"><span class="section-number-3">1.1.</span> Evil Mode</h3>
+<div id="outline-container-org872f0a8" class="outline-3">
+<h3 id="org872f0a8"><span class="section-number-3">1.1.</span> Evil Mode</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The foundation of Vim emulation in Emacs.
@@ -142,8 +142,8 @@ The foundation of Vim emulation in Emacs.
 </div>
 </div>
 
-<div id="outline-container-org900df14" class="outline-3">
-<h3 id="org900df14"><span class="section-number-3">1.2.</span> Evil Collection</h3>
+<div id="outline-container-org1755846" class="outline-3">
+<h3 id="org1755846"><span class="section-number-3">1.2.</span> Evil Collection</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Provides Evil bindings for many Emacs modes.
@@ -160,8 +160,8 @@ Provides Evil bindings for many Emacs modes.
 </div>
 </div>
 
-<div id="outline-container-orge70ceb1" class="outline-3">
-<h3 id="orge70ceb1"><span class="section-number-3">1.3.</span> Evil Commentary</h3>
+<div id="outline-container-orgaca6894" class="outline-3">
+<h3 id="orgaca6894"><span class="section-number-3">1.3.</span> Evil Commentary</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 Comment/uncomment like <code>gcc</code> and <code>gc</code> in Vim.
@@ -179,8 +179,8 @@ Comment/uncomment like <code>gcc</code> and <code>gc</code> in Vim.
 </div>
 </div>
 
-<div id="outline-container-org16ffd7d" class="outline-3">
-<h3 id="org16ffd7d"><span class="section-number-3">1.4.</span> Evil Surround</h3>
+<div id="outline-container-org03479e0" class="outline-3">
+<h3 id="org03479e0"><span class="section-number-3">1.4.</span> Evil Surround</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 Surround text objects with pairs (like vim-surround).
@@ -197,8 +197,8 @@ Surround text objects with pairs (like vim-surround).
 </div>
 </div>
 
-<div id="outline-container-orgc1c7ef5" class="outline-3">
-<h3 id="orgc1c7ef5"><span class="section-number-3">1.5.</span> Evil Matchit</h3>
+<div id="outline-container-orgeb0d3bc" class="outline-3">
+<h3 id="orgeb0d3bc"><span class="section-number-3">1.5.</span> Evil Matchit</h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 Enhanced <code>%=</code> jumping for various languages.
@@ -216,8 +216,8 @@ Enhanced <code>%=</code> jumping for various languages.
 </div>
 </div>
 
-<div id="outline-container-org4a0e431" class="outline-2">
-<h2 id="org4a0e431"><span class="section-number-2">2.</span> Leader Key Setup</h2>
+<div id="outline-container-org2530abd" class="outline-2">
+<h2 id="org2530abd"><span class="section-number-2">2.</span> Leader Key Setup</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Setting up <code>SPC</code> as leader key, similar to Neovim config.
@@ -246,12 +246,12 @@ Setting up <code>SPC</code> as leader key, similar to Neovim config.
 </div>
 </div>
 
-<div id="outline-container-org71ae376" class="outline-2">
-<h2 id="org71ae376"><span class="section-number-2">3.</span> Basic Keybindings</h2>
+<div id="outline-container-org396791f" class="outline-2">
+<h2 id="org396791f"><span class="section-number-2">3.</span> Basic Keybindings</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgb086f6b" class="outline-3">
-<h3 id="orgb086f6b"><span class="section-number-3">3.1.</span> Normal Mode Keybindings</h3>
+<div id="outline-container-orgfa70d25" class="outline-3">
+<h3 id="orgfa70d25"><span class="section-number-3">3.1.</span> Normal Mode Keybindings</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Mirroring Neovim navigation and editing commands.
@@ -286,8 +286,8 @@ Mirroring Neovim navigation and editing commands.
 </div>
 </div>
 
-<div id="outline-container-org9ceeeca" class="outline-3">
-<h3 id="org9ceeeca"><span class="section-number-3">3.2.</span> Insert Mode - Emacs Style</h3>
+<div id="outline-container-org0c041b8" class="outline-3">
+<h3 id="org0c041b8"><span class="section-number-3">3.2.</span> Insert Mode - Emacs Style</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Your Neovim config has Emacs-style keybindings in insert mode. Here we preserve them.
@@ -322,8 +322,8 @@ Your Neovim config has Emacs-style keybindings in insert mode. Here we preserve 
 </div>
 </div>
 
-<div id="outline-container-orgf3e0377" class="outline-3">
-<h3 id="orgf3e0377"><span class="section-number-3">3.3.</span> Visual Mode</h3>
+<div id="outline-container-org290ee48" class="outline-3">
+<h3 id="org290ee48"><span class="section-number-3">3.3.</span> Visual Mode</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Keep selection after indent like your Neovim config.
@@ -351,8 +351,8 @@ Keep selection after indent like your Neovim config.
 </div>
 </div>
 
-<div id="outline-container-org227efc8" class="outline-3">
-<h3 id="org227efc8"><span class="section-number-3">3.4.</span> Move Lines (Normal Mode)</h3>
+<div id="outline-container-org5f56531" class="outline-3">
+<h3 id="org5f56531"><span class="section-number-3">3.4.</span> Move Lines (Normal Mode)</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Move lines up/down with Alt-j/k.
@@ -389,12 +389,12 @@ Move lines up/down with Alt-j/k.
 </div>
 </div>
 
-<div id="outline-container-orgd8405f1" class="outline-2">
-<h2 id="orgd8405f1"><span class="section-number-2">4.</span> Leader Key Bindings</h2>
+<div id="outline-container-org1c80720" class="outline-2">
+<h2 id="org1c80720"><span class="section-number-2">4.</span> Leader Key Bindings</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgd1cf835" class="outline-3">
-<h3 id="orgd1cf835"><span class="section-number-3">4.1.</span> Buffer Management</h3>
+<div id="outline-container-orgf6cbcef" class="outline-3">
+<h3 id="orgf6cbcef"><span class="section-number-3">4.1.</span> Buffer Management</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -416,8 +416,8 @@ Move lines up/down with Alt-j/k.
 </div>
 </div>
 
-<div id="outline-container-orge4fe1af" class="outline-3">
-<h3 id="orge4fe1af"><span class="section-number-3">4.2.</span> Window/Split Management</h3>
+<div id="outline-container-org5b5b8f3" class="outline-3">
+<h3 id="org5b5b8f3"><span class="section-number-3">4.2.</span> Window/Split Management</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -452,8 +452,8 @@ Move lines up/down with Alt-j/k.
 </div>
 </div>
 
-<div id="outline-container-orgcd82b1c" class="outline-3">
-<h3 id="orgcd82b1c"><span class="section-number-3">4.3.</span> File Operations</h3>
+<div id="outline-container-org72623f0" class="outline-3">
+<h3 id="org72623f0"><span class="section-number-3">4.3.</span> File Operations</h3>
 <div class="outline-text-3" id="text-4-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -469,8 +469,8 @@ Move lines up/down with Alt-j/k.
 </div>
 </div>
 
-<div id="outline-container-org83895c6" class="outline-3">
-<h3 id="org83895c6"><span class="section-number-3">4.4.</span> Search (Consult/Vertico)</h3>
+<div id="outline-container-orgd8826eb" class="outline-3">
+<h3 id="orgd8826eb"><span class="section-number-3">4.4.</span> Search (Consult/Vertico)</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 These bindings mirror Telescope from Neovim. Requires consult package.
@@ -498,8 +498,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-orgacf5168" class="outline-3">
-<h3 id="orgacf5168"><span class="section-number-3">4.5.</span> Code/LSP Actions</h3>
+<div id="outline-container-org732bfac" class="outline-3">
+<h3 id="org732bfac"><span class="section-number-3">4.5.</span> Code/LSP Actions</h3>
 <div class="outline-text-3" id="text-4-5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -519,8 +519,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-orge91953a" class="outline-3">
-<h3 id="orge91953a"><span class="section-number-3">4.6.</span> LSP/Goto Keybindings</h3>
+<div id="outline-container-org399ffb8" class="outline-3">
+<h3 id="org399ffb8"><span class="section-number-3">4.6.</span> LSP/Goto Keybindings</h3>
 <div class="outline-text-3" id="text-4-6">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Go to bindings (like Neovim g prefix)
@@ -535,8 +535,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-org475c992" class="outline-3">
-<h3 id="org475c992"><span class="section-number-3">4.7.</span> Diagnostics Navigation</h3>
+<div id="outline-container-orgaaed007" class="outline-3">
+<h3 id="orgaaed007"><span class="section-number-3">4.7.</span> Diagnostics Navigation</h3>
 <div class="outline-text-3" id="text-4-7">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">Diagnostic navigation (like Neovim ]d [d)
@@ -555,8 +555,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-orgb44fce6" class="outline-3">
-<h3 id="orgb44fce6"><span class="section-number-3">4.8.</span> Toggle Commands</h3>
+<div id="outline-container-orgaee7ff3" class="outline-3">
+<h3 id="orgaee7ff3"><span class="section-number-3">4.8.</span> Toggle Commands</h3>
 <div class="outline-text-3" id="text-4-8">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -573,8 +573,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-orgcd22142" class="outline-3">
-<h3 id="orgcd22142"><span class="section-number-3">4.9.</span> Utility Commands</h3>
+<div id="outline-container-org1ec57b5" class="outline-3">
+<h3 id="org1ec57b5"><span class="section-number-3">4.9.</span> Utility Commands</h3>
 <div class="outline-text-3" id="text-4-9">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -597,8 +597,8 @@ These bindings mirror Telescope from Neovim. Requires consult package.
 </div>
 </div>
 
-<div id="outline-container-org524aa50" class="outline-3">
-<h3 id="org524aa50"><span class="section-number-3">4.10.</span> Delete/Paste Without Yanking</h3>
+<div id="outline-container-org114f336" class="outline-3">
+<h3 id="org114f336"><span class="section-number-3">4.10.</span> Delete/Paste Without Yanking</h3>
 <div class="outline-text-3" id="text-4-10">
 <p>
 Like your Neovim <code>&lt;leader&gt;d</code> and <code>&lt;leader&gt;p</code> bindings.
@@ -631,12 +631,12 @@ Like your Neovim <code>&lt;leader&gt;d</code> and <code>&lt;leader&gt;p</code> b
 </div>
 </div>
 
-<div id="outline-container-org24f82de" class="outline-2">
-<h2 id="org24f82de"><span class="section-number-2">5.</span> Additional Packages</h2>
+<div id="outline-container-org6d1197c" class="outline-2">
+<h2 id="org6d1197c"><span class="section-number-2">5.</span> Additional Packages</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org4131033" class="outline-3">
-<h3 id="org4131033"><span class="section-number-3">5.1.</span> Which-Key Integration</h3>
+<div id="outline-container-orgd85bdc5" class="outline-3">
+<h3 id="orgd85bdc5"><span class="section-number-3">5.1.</span> Which-Key Integration</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 Shows available keybindings in a popup.
@@ -658,8 +658,8 @@ Shows available keybindings in a popup.
 </div>
 </div>
 
-<div id="outline-container-org419a30c" class="outline-3">
-<h3 id="org419a30c"><span class="section-number-3">5.2.</span> Avy (Like Leap in Neovim)</h3>
+<div id="outline-container-org2ec4d78" class="outline-3">
+<h3 id="org2ec4d78"><span class="section-number-3">5.2.</span> Avy (Like Leap in Neovim)</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 Quick navigation with <code>s</code> and <code>S</code>.
@@ -689,8 +689,8 @@ Quick navigation with <code>s</code> and <code>S</code>.
 </div>
 </div>
 
-<div id="outline-container-org72bee45" class="outline-2">
-<h2 id="org72bee45"><span class="section-number-2">6.</span> File Explorer</h2>
+<div id="outline-container-orgdf69811" class="outline-2">
+<h2 id="orgdf69811"><span class="section-number-2">6.</span> File Explorer</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Dired or Treemacs toggle with <code>&lt;leader&gt;e</code>.
@@ -712,8 +712,8 @@ Dired or Treemacs toggle with <code>&lt;leader&gt;e</code>.
 </div>
 </div>
 
-<div id="outline-container-orgce749a5" class="outline-2">
-<h2 id="orgce749a5"><span class="section-number-2">7.</span> Terminal Toggle</h2>
+<div id="outline-container-org219468f" class="outline-2">
+<h2 id="org219468f"><span class="section-number-2">7.</span> Terminal Toggle</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Floating/popup terminal like your Neovim config.
@@ -748,8 +748,8 @@ Floating/popup terminal like your Neovim config.
 </div>
 </div>
 
-<div id="outline-container-org4bc16c8" class="outline-2">
-<h2 id="org4bc16c8"><span class="section-number-2">8.</span> Project Management</h2>
+<div id="outline-container-orgc716ca4" class="outline-2">
+<h2 id="orgc716ca4"><span class="section-number-2">8.</span> Project Management</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 Projectile-style bindings with <code>&lt;leader&gt;p</code>.
@@ -770,8 +770,8 @@ Projectile-style bindings with <code>&lt;leader&gt;p</code>.
 </div>
 </div>
 
-<div id="outline-container-orgf471d25" class="outline-2">
-<h2 id="orgf471d25"><span class="section-number-2">9.</span> Git Integration</h2>
+<div id="outline-container-org302b371" class="outline-2">
+<h2 id="org302b371"><span class="section-number-2">9.</span> Git Integration</h2>
 <div class="outline-text-2" id="text-9">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(my/leader-keys
@@ -788,8 +788,8 @@ Projectile-style bindings with <code>&lt;leader&gt;p</code>.
 </div>
 </div>
 
-<div id="outline-container-orgfd67db5" class="outline-2">
-<h2 id="orgfd67db5"><span class="section-number-2">10.</span> Provide Feature</h2>
+<div id="outline-container-orgf903c44" class="outline-2">
+<h2 id="orgf903c44"><span class="section-number-2">10.</span> Provide Feature</h2>
 <div class="outline-text-2" id="text-10">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">provide</span> '<span class="org-constant">evil-conf</span>)
@@ -799,8 +799,8 @@ Projectile-style bindings with <code>&lt;leader&gt;p</code>.
 </div>
 </div>
 
-<div id="outline-container-orgf3b8557" class="outline-2">
-<h2 id="orgf3b8557"><span class="section-number-2">11.</span> Usage</h2>
+<div id="outline-container-org05a0f5a" class="outline-2">
+<h2 id="org05a0f5a"><span class="section-number-2">11.</span> Usage</h2>
 <div class="outline-text-2" id="text-11">
 <p>
 To test this configuration:
@@ -810,14 +810,14 @@ To test this configuration:
 <li><p>
 <b>Evaluate the whole buffer</b>:
 </p>
-<pre class="example" id="orgb26043a">
+<pre class="example" id="org04a7dd4">
 M-x org-babel-execute-buffer
 </pre></li>
 
 <li><p>
 <b>Tangle to elisp file</b>:
 </p>
-<pre class="example" id="org27a5bee">
+<pre class="example" id="org8066fcd">
 C-c C-v t
 </pre>
 <p>
@@ -836,8 +836,8 @@ Add this line to your <code>init.el</code> after other requires:
 </div>
 </div>
 
-<div id="outline-container-org433493e" class="outline-2">
-<h2 id="org433493e"><span class="section-number-2">12.</span> Key Reference</h2>
+<div id="outline-container-orga8aa48e" class="outline-2">
+<h2 id="orga8aa48e"><span class="section-number-2">12.</span> Key Reference</h2>
 <div class="outline-text-2" id="text-12">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
