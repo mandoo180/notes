@@ -48,6 +48,18 @@ My complete Emacs configuration written in literate programming style. The confi
 
 See also: [[file:emacs/configs/README.org][Configuration Guide]] | [[file:emacs/configs/programming/README.org][Programming Config Guide]]
 
+** [[file:emacs/writing-config.org][Writing & Coding Config (Lightweight)]]
+
+A lighter, single-file Emacs configuration focused on writing with enough coding support for embedded code in documents.
+
+*Highlights*:
+- Distraction-free writing with Olivetti, flyspell, and word count
+- Org-mode with org-modern and full babel language support
+- Doom-like workspace management (M-1 to M-9)
+- Tree-sitter highlighting and Eglot LSP
+- Only 8 external packages, everything else built-in
+- Tangles to =~/.emacs-writing.d/= (separate from main config)
+
 ** [[file:neovim/configs/README.org][Neovim Configurations]]
 
 Minimal, efficient Neovim configuration following suckless philosophy.
